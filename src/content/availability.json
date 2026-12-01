@@ -1,0 +1,9 @@
+{
+  "_note": "Current intake, shown as a status line under the hero CTA. It EXPIRES ITSELF: past validUntil the line disappears instead of going stale. Set slots to 0 to hide it immediately. Nothing here can go wrong on the page, only go absent.",
+
+  "slots": 2,
+  "period": "Q1 2027",
+
+  "_validUntil": "Last day this is true, inclusive, YYYY-MM-DD. Checked twice: at build, and again in the visitor's browser, because a static page can sit in a CDN cache long after it was built.",
+  "validUntil": "2027-03-31"
+}

@@ -20,7 +20,13 @@ The homepage was rebuilt from `TheGrowthPMM homepage copy v2.md`. **Anything bel
 
 **Section order now:** Hero → logo strip → `#problems` → `#pov` → `#how-we-work` → `#proof` → `#testimonials` → `#about` → `#fit` → `#report` (Growth Audit) → closing band.
 
-- **Hero:** H1 "I make growth repeatable for startups past product-market fit." (lime `.marker` on "repeatable"), one subhead, two badges (the Top 100 award **and** a "2 slots open for Q1 2027" scarcity tag). **Update the slot count each month.**
+- **Hero:** H1 "I make growth repeatable for startups past product-market fit." (lime `.marker` on "repeatable"), one subhead, **one** badge (the Top 100 award).
+- **Intake status, `.availability` (changed 2026-12-01).** The scarcity claim used to be a second near-black sticky tag beside the lime award badge. Two stickers competed above the headline, and "2 slots open for Q1 2027" silently became false on a date nobody was watching. It is now a quiet status line with a green dot **under the hero CTA**, where scarcity argues for acting rather than just decorating the top of the page.
+  - Driven by **`src/content/availability.json`** (`slots`, `period`, `validUntil`). It **expires itself**: past `validUntil`, or at `slots: 0`, the line disappears instead of going stale. It can be absent, never wrong.
+  - Checked **twice**: in the frontmatter so an expired line is never built, and again in the browser, because this is a static page that can sit in a CDN cache long after its build. Do not drop the runtime check.
+  - Pluralises ("1 slot" / "2 slots"), so changing the number cannot produce "1 slots".
+  - The dot is `#7a9a00`, the audit's "healthy" green, not lime: lime would vanish on the pale hero background. The pulse is off under `prefers-reduced-motion`.
+  - **Still the only capacity signal on the site.** The old "three clients a month" line is gone from the About bio, and the records disagree on the number anyway (this file said three, the call-led note said four). If a permanent capacity line is ever wanted, settle that number first.
 - **`#problems`** replaces the Before/After ledger: three `.problem-card`s, each ending in a coral "WHAT IT COSTS" line. Coral is the site's drop-off colour, same as the audit's leaking bars.
 - **`#pov`** is new: a single narrow column arguing that growth is repeatable. No photo, no cards.
 - **`#how-we-work`** replaces BOTH Services and How-it-works: three `.tier` cards driven by **`src/content/pricing.json`**. Positioning Sprint is `.tier--featured` with a "start here" sticky tag.

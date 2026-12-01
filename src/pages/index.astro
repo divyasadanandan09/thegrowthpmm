@@ -4,6 +4,7 @@ import Logo from "../components/Logo.astro";
 import LogoCarousel from "../components/LogoCarousel.astro";
 import GrowthAuditQuiz from "../components/GrowthAuditQuiz.astro";
 import pricing from "../content/pricing.json";
+import availability from "../content/availability.json";
 const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 
 // Prices are held until Divya confirms them (the AED/EUR/USD figures were
@@ -11,6 +12,13 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 // has no number yet). While pricesConfirmed is false every tier shows
 // unpricedLabel instead, so nothing unconfirmed can reach the page.
 const showPrices = pricing.pricesConfirmed;
+
+// Current intake. Checked here so an already-expired line is never built into
+// the page at all, and checked again in the browser further down, because a
+// static page can sit in a CDN cache long after the build that made it.
+const openSlots = Number(availability.slots) || 0;
+const availableUntil = Date.parse(availability.validUntil + "T23:59:59");
+const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Date.now() <= availableUntil;
 ---
 
 <Layout>
@@ -84,7 +92,6 @@ const showPrices = pricing.pricesConfirmed;
     <div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
         <span class="sticky-tag purple">Top 100 Global PMM, 2025</span>
-        <span class="sticky-tag gold">2 slots open for Q1 2027</span>
       </div>
       <h1 class="hero-h1" style="font-size:34px;font-weight:800;line-height:1.2;letter-spacing:-0.7px;margin:0;max-width:800px;color:var(--ink);">I make growth <span class="marker">repeatable</span> for startups past product-market fit.</h1>
       <p style="font-size:20px;font-weight:500;line-height:1.5;color:var(--ink);margin:20px 0 0;max-width:707px;text-align:left;">I find what's already driving your growth, build your story and channels around it, and hand your team a system that keeps working.</p>
@@ -92,6 +99,12 @@ const showPrices = pricing.pricesConfirmed;
         <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:16px;padding:14px 26px;box-shadow:0 6px 22px rgba(22,24,15,0.22);">Book free consultation</a>
         <span style="font-size:14px;color:var(--ink-mute);line-height:1.4;max-width:220px;">A 20-minute call. You'll leave with a clear first move.</span>
       </div>
+      {showAvailability && (
+        <p class="availability" data-valid-until={availability.validUntil}>
+          <span class="availability-dot" aria-hidden="true"></span>
+          <span>{openSlots} {openSlots === 1 ? "slot" : "slots"} open for {availability.period}</span>
+        </p>
+      )}
     </div>
 
     <!-- positioning diagram: PMM as the connective function between PMF and scalable growth -->
@@ -171,8 +184,7 @@ const showPrices = pricing.pricesConfirmed;
 <section id="pov" style="background:var(--canvas);">
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
     <div class="pov-wrap">
-      <span class="handwritten" style="font-size:24px;display:block;">the whole premise</span>
-      <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.7px;margin:10px 0 0;">Why I think growth is repeatable</h2>
+      <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.7px;margin:0;">Why I think growth is repeatable</h2>
       <p class="pov-lead">Every startup past product-market fit has something that works. A channel, a message, a type of customer who buys faster than the rest. <span class="marker">Most teams can't say which one,</span> so they can't do it again on purpose.</p>
       <p class="pov-body">That's the work I do. I find what's driving your growth, build your story and channels around it, and test it until the numbers hold. I've done this at Fi Money, Practo and redBus, and each time the reason customers bought was already there. Someone had to find it, prove it and write it down.</p>
       <p class="pov-body">AI runs the always-on part: research, competitor tracking and testing. My hours go to the decisions that need a senior person, and the system keeps running after I leave.</p>
@@ -442,6 +454,20 @@ const showPrices = pricing.pricesConfirmed;
 </main>
 
 <script>
+  /**
+   * Second expiry check on the intake line.
+   *
+   * The build already refuses to emit an expired line, but this page is static
+   * and can be served from a CDN cache long after the build that made it. A
+   * visitor could otherwise read "2 slots open for Q1 2027" in June. Removing
+   * it is the right failure: absent beats wrong on a page selling trust.
+   */
+  const intake = document.querySelector<HTMLElement>(".availability[data-valid-until]");
+  if (intake) {
+    const until = Date.parse(intake.dataset.validUntil + "T23:59:59");
+    if (Number.isFinite(until) && Date.now() > until) intake.remove();
+  }
+
   /**
    * One price per tier, picked by the visitor's country.
    *
