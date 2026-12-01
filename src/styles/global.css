@@ -1036,44 +1036,12 @@ body.scrolled #nav-cta-corner {
   margin-bottom: 5px;
 }
 
-.tier-notes {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 20px;
-  margin-top: 20px;
-}
-
-.tier-note {
-  background: var(--blue-tint);
-  border: 1px solid var(--hairline);
-  border-radius: 16px;
-  padding: 22px 26px;
-}
-
-.tier-note-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-  margin: 0 0 7px;
-}
-
-.tier-note-body {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--ink);
-  margin: 0;
-  text-align: left;
-}
-
 @media (max-width: 900px) {
   .tier-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
   .tier { padding: 22px 20px 20px; }
   .tier-tag { right: 14px; }
   .pov-lead { font-size: 19px; }
   .pov-body { font-size: 16.5px; }
-  .tier-notes { grid-template-columns: 1fr; gap: 12px; }
 
   /* Mobile length trim for the tiers (2026-12-01, client-directed).
      The section ran 2,354px on a phone, 17% of the page.
@@ -1090,8 +1058,6 @@ body.scrolled #nav-cta-corner {
   .tier-points { gap: 8px; margin-top: 16px; }
   .tier-points li { font-size: 14.5px; line-height: 1.45; gap: 9px; }
   .tier-for { display: none; }
-  .tier-note { padding: 18px 20px; }
-  .tier-note-body { font-size: 14.5px; line-height: 1.55; }
 }
 /* ---------------------------------------------------------------------------
    Intake status under the hero CTA (2026-12-01), replacing the second sticky
