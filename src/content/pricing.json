@@ -1,0 +1,62 @@
+{
+  "_note": "Single source for the How-we-work tiers. NOTHING here renders as a price while pricesConfirmed is false: the page shows unpricedLabel instead. Flip the flag once the figures below are confirmed and the geo logic in index.astro takes over.",
+
+  "pricesConfirmed": false,
+  "unpricedLabel": "Pricing on the call",
+
+  "_confirmStatus": {
+    "IN": "CONFIRMED. Positioning Sprint 3 lakh and Advisory 1.5 lakh/month both come straight from the 1 Dec 2026 copy doc.",
+    "AE_EU_DEFAULT": "NOT CONFIRMED. These were worked out from a 4 lakh India price, before it dropped to 3 lakh. Divya has to re-derive them.",
+    "growthSprint": "NOT PRICED AT ALL. The copy doc says 'per lever, against the number it moves', with a playbook anchor near $15K for a 3-month project."
+  },
+
+  "regions": {
+    "_how": "Resolved from the visitor's country via Cloudflare /cdn-cgi/trace, the same lookup the consent banner already makes. Anything not listed falls to DEFAULT.",
+    "IN": ["IN"],
+    "AE": ["AE"],
+    "EU": ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","CH","GB"]
+  },
+
+  "tiers": [
+    {
+      "id": "positioning-sprint",
+      "name": "Positioning Sprint",
+      "duration": "3 to 4 weeks",
+      "featured": true,
+      "stickyTag": "start here",
+      "prices": { "IN": "₹3 lakh", "AE": "AED 16,500", "EU": "€4,000", "DEFAULT": "US$4,500" },
+      "points": [
+        "Know the real reason customers buy, and why the rest don't",
+        "Positioning and a message house your team signs off on",
+        "A rewritten homepage hero you can ship this month"
+      ],
+      "forWho": "Every engagement starts here. It's complete on its own if your team will run the rest."
+    },
+    {
+      "id": "growth-sprint",
+      "name": "Growth Sprint",
+      "duration": "6 to 8 weeks per lever",
+      "featured": false,
+      "prices": null,
+      "points": [
+        "One lever: attention, activation or monetization",
+        "One number and its target, agreed before work starts",
+        "The story tested where that number moves: ads, site, onboarding or pricing",
+        "A weekly readout on the number, not on activity"
+      ],
+      "forWho": "Teams that finished the Positioning Sprint and want proof it pays. One lever at a time."
+    },
+    {
+      "id": "advisory",
+      "name": "Advisory",
+      "duration": "Monthly",
+      "featured": false,
+      "prices": { "IN": "₹1.5 lakh/month", "AE": null, "EU": null, "DEFAULT": null },
+      "points": [
+        "Every launch reviewed before it ships",
+        "A quarterly story refresh as customers and competitors move"
+      ],
+      "forWho": "Teams that want a senior growth and product marketing lead on call, without the headcount."
+    }
+  ]
+}

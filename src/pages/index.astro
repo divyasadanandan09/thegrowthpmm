@@ -3,7 +3,14 @@ import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import LogoCarousel from "../components/LogoCarousel.astro";
 import GrowthAuditQuiz from "../components/GrowthAuditQuiz.astro";
+import pricing from "../content/pricing.json";
 const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
+
+// Prices are held until Divya confirms them (the AED/EUR/USD figures were
+// derived from a 4 lakh India price that is now 3 lakh, and the Growth Sprint
+// has no number yet). While pricesConfirmed is false every tier shows
+// unpricedLabel instead, so nothing unconfirmed can reach the page.
+const showPrices = pricing.pricesConfirmed;
 ---
 
 <Layout>
@@ -15,7 +22,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
       <Logo size={28} wordSize={16} />
     </a>
     <div id="nav-links">
-      <a href="#services">Services</a>
+      <a href="#how-we-work">How we work</a>
       <a href="#report">Free Growth Audit</a>
       <a href="#about">About me</a>
     </div>
@@ -26,7 +33,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
   </div>
 </div>
 <div id="mobile-menu">
-  <a href="#services">Services</a>
+  <a href="#how-we-work">How we work</a>
   <a href="#report">Free Growth Audit</a>
   <a href="#about">About me</a>
   <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="text-align:center;margin-top:8px;padding:12px;">Book free consultation</a>
@@ -77,10 +84,10 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
     <div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
         <span class="sticky-tag purple">Top 100 Global PMM, 2025</span>
+        <span class="sticky-tag gold">2 slots open for Q1 2027</span>
       </div>
-      <h1 class="hero-h1" style="font-size:34px;font-weight:800;line-height:1.2;letter-spacing:-0.7px;margin:0;max-width:800px;color:var(--ink);">Turning early traction into <span class="marker">scalable growth.</span></h1>
-      <p style="font-size:20px;font-weight:600;line-height:1.4;color:var(--ink);margin:18px 0 0;max-width:707px;text-align:justify;text-justify:inter-word;">The first Product Marketing leader you need today, before you're ready to hire a full-time one.</p>
-      <p style="font-size:17px;line-height:1.6;color:var(--ink-mute);margin:16px 0 0;max-width:707px;text-align:justify;text-justify:inter-word;">I partner with post-product-market-fit startups to clarify positioning, sharpen messaging, and execute GTM strategies that grow adoption and revenue, and prepare you for your next stage of growth.</p>
+      <h1 class="hero-h1" style="font-size:34px;font-weight:800;line-height:1.2;letter-spacing:-0.7px;margin:0;max-width:800px;color:var(--ink);">I make growth <span class="marker">repeatable</span> for startups past product-market fit.</h1>
+      <p style="font-size:20px;font-weight:500;line-height:1.5;color:var(--ink);margin:20px 0 0;max-width:707px;text-align:left;">I find what's already driving your growth, build your story and channels around it, and hand your team a system that keeps working.</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;">
         <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:16px;padding:14px 26px;box-shadow:0 6px 22px rgba(22,24,15,0.22);">Book free consultation</a>
         <span style="font-size:14px;color:var(--ink-mute);line-height:1.4;max-width:220px;">A 20-minute call. You'll leave with a clear first move.</span>
@@ -136,126 +143,88 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 
 <LogoCarousel />
 
-<!-- PROBLEM -> TRANSFORMATION: the complexity shift resolved by the before/after -->
-<section style="background:var(--cream);">
+<!-- THE THREE BUSINESS PROBLEMS -->
+<section id="problems" style="background:var(--cream);">
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
-    <div>
-      <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;">Growth didn't get harder. Your company got more complex.</h2>
-      <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:22px 0 0;">When you're building toward product-market fit, founders own positioning, messaging, launches, and GTM. As you scale, those jobs become too complex to stay founder-led, and <span class="marker">nobody owns the story that connects them.</span> That's when growth slows.</p>
-      <p style="font-size:18px;line-height:1.6;color:var(--ink-deep);font-weight:600;margin:26px 0 0;text-align:center;">Here's the shift once Product Marketing has an owner.</p>
-    </div>
-    <div class="ba-wrap">
-      <span class="sticky-tag gold ba-stamp" aria-hidden="true">Resolved</span>
-      <div class="ba-table">
-        <div class="ba-row ba-head">
-          <div class="ba-before">Before</div>
-          <div class="ba-after">After</div>
-        </div>
-        <div class="ba-row">
-          <div class="ba-before"><span>Founder owns positioning</span></div>
-          <div class="ba-after"><span>Clear Product Marketing ownership</span></div>
-        </div>
-        <div class="ba-row">
-          <div class="ba-before"><span>Every launch is improvised</span></div>
-          <div class="ba-after"><span>A repeatable launch process</span></div>
-        </div>
-        <div class="ba-row">
-          <div class="ba-before"><span>Sales writes its own messaging</span></div>
-          <div class="ba-after"><span>One consistent narrative</span></div>
-        </div>
-        <div class="ba-row">
-          <div class="ba-before"><span>Product builds without GTM input</span></div>
-          <div class="ba-after"><span>Product and GTM move together</span></div>
-        </div>
-        <div class="ba-row">
-          <div class="ba-before"><span>Growth decisions are reactive</span></div>
-          <div class="ba-after"><span>A prioritized growth roadmap</span></div>
-        </div>
+    <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;max-width:900px;">Post-PMF growth rarely stalls on product. It stalls on <span class="marker">the story.</span></h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h3 class="problem-title">Launches that don't move pipeline</h3>
+        <p class="problem-body">You ship, and the market shrugs. Sales keeps running last quarter's deck because the launch never changed how buyers think about you.</p>
+        <p class="problem-cost"><span>What it costs</span>Flat pipeline after every release, and a sales team that stops trusting launches.</p>
+      </div>
+      <div class="problem-card">
+        <h3 class="problem-title">Deals lost to "no decision"</h3>
+        <p class="problem-body">Your real competitor is the status quo. Deals stall late because your champion can't explain why you, why now, to the people who sign.</p>
+        <p class="problem-cost"><span>What it costs</span>Longer sales cycles, a falling win rate, and a forecast full of deals that never close.</p>
+      </div>
+      <div class="problem-card">
+        <h3 class="problem-title">Stalled activation</h3>
+        <p class="problem-body">Users sign up, click around and disappear. The value is in the product, but nothing tells them where to find it first.</p>
+        <p class="problem-cost"><span>What it costs</span>Low activation, higher CAC per active user, and acquisition spend that leaks out the bottom.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES: what we'll build together -->
-<section id="services" style="background:var(--canvas);">
+<!-- POV: growth is repeatable -->
+<section id="pov" style="background:var(--canvas);">
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
-    <div>
-      <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;">What we'll build together.</h2>
-      <p style="font-size:18px;line-height:1.6;color:var(--ink-mute);margin:16px 0 0;max-width:820px;">Four foundations that turn early traction into growth you can repeat.</p>
-    </div>
-    <div style="margin-top:36px;">
-      <div class="module module--featured">
-        <div class="module-head">
-          <span class="module-icon" style="background:#eef6c8;" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16180f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 3 3 7-8"/><path d="M17 8h4v4"/></svg>
-          </span>
-          <h3 class="module-title" style="font-size:24px;">A repeatable growth engine</h3>
-        </div>
-        <p class="module-desc" style="font-size:16px;">Prioritize the highest-impact opportunities across activation, lifecycle, experimentation, and GTM, so growth becomes intentional, not reactive.</p>
-      </div>
-      <div class="other-services" style="grid-template-columns:repeat(3,1fr);margin-top:18px;">
-        <div class="module">
-          <div class="module-head">
-            <span class="module-icon" style="background:#eef6c8;" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16180f" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
-            </span>
-            <h3 class="module-title">Positioning customers instantly understand</h3>
-          </div>
-          <p class="module-desc">We'll define exactly who you're for, why customers choose you, and how to communicate your value consistently across every touchpoint.</p>
-        </div>
-        <div class="module">
-          <div class="module-head">
-            <span class="module-icon" style="background:#eef6c8;" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16180f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5"/><path d="M6 11l6-6 6 6"/></svg>
-            </span>
-            <h3 class="module-title">Product launches that drive adoption</h3>
-          </div>
-          <p class="module-desc">Move beyond feature announcements with launch strategies that create customer understanding, internal alignment, and measurable business impact.</p>
-        </div>
-        <div class="module">
-          <div class="module-head">
-            <span class="module-icon" style="background:#eef6c8;" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16180f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14a2 2 0 0 1-2 2H9l-4 3V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2z"/></svg>
-            </span>
-            <h3 class="module-title">Messaging that helps Sales close faster</h3>
-          </div>
-          <p class="module-desc">Equip your team with messaging, competitive positioning, and sales enablement that turns customer conversations into revenue.</p>
-        </div>
-      </div>
+    <div class="pov-wrap">
+      <span class="handwritten" style="font-size:24px;display:block;">the whole premise</span>
+      <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.7px;margin:10px 0 0;">Why I think growth is repeatable</h2>
+      <p class="pov-lead">Every startup past product-market fit has something that works. A channel, a message, a type of customer who buys faster than the rest. <span class="marker">Most teams can't say which one,</span> so they can't do it again on purpose.</p>
+      <p class="pov-body">That's the work I do. I find what's driving your growth, build your story and channels around it, and test it until the numbers hold. I've done this at Fi Money, Practo and redBus, and each time the reason customers bought was already there. Someone had to find it, prove it and write it down.</p>
+      <p class="pov-body">AI runs the always-on part: research, competitor tracking and testing. My hours go to the decisions that need a senior person, and the system keeps running after I leave.</p>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section id="how-it-works" style="background:var(--cream);">
+<!-- HOW WE WORK: the three tiers -->
+<section id="how-we-work" style="background:var(--cream);">
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
     <div>
-      <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;">How we'd actually work.</h2>
-      <p style="font-size:15px;line-height:1.6;color:var(--ink-mute);margin:16px 0 0;max-width:1150px;">Diagnose the constraint, build the foundation, then embed it with your team. Practical recommendations, not a deck that sits unused.</p>
+      <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;max-width:900px;">Fix the story. Move one number. Make it repeatable.</h2>
+      <p style="font-size:18px;line-height:1.6;color:var(--ink-mute);margin:16px 0 0;max-width:820px;">Positioning always comes first, because a growth project built on the wrong story only scales the wrong thing.</p>
     </div>
-    <div class="process-grid">
-      <div class="process-step" style="--tilt:-1.4deg;">
-        <span class="process-num" style="--badge-tilt:-6deg;">1</span>
-        <h3 class="process-title">Understand your growth constraints</h3>
-        <p class="process-desc">We review your customers, positioning, messaging, funnel, GTM motion, and business goals to identify where growth is slowing.</p>
+
+    <div class="tier-grid">
+      {pricing.tiers.map((tier, i) => (
+        <div class:list={["tier", tier.featured && "tier--featured"]}>
+          {tier.stickyTag && <span class="sticky-tag purple tier-tag">{tier.stickyTag}</span>}
+          <span class="tier-num">{i + 1}</span>
+          <h3 class="tier-name">{tier.name}</h3>
+          <p class="tier-meta">
+            <span class="tier-duration">{tier.duration}</span>
+            {/* data-prices is only emitted once the figures are confirmed. Until
+                then there is nothing for the geo script to swap in, which is the
+                point: an unconfirmed price cannot reach the page by accident. */}
+            <span
+              class="tier-price"
+              data-prices={showPrices && tier.prices ? JSON.stringify(tier.prices) : undefined}
+            >{showPrices && tier.prices ? tier.prices.DEFAULT : pricing.unpricedLabel}</span>
+          </p>
+          <ul class="tier-points">
+            {tier.points.map((point) => (
+              <li><span class="tier-mark" aria-hidden="true">&#10003;</span><span>{point}</span></li>
+            ))}
+          </ul>
+          <p class="tier-for"><span>For</span>{tier.forWho}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="tier-notes">
+      <div class="tier-note">
+        <p class="tier-note-label">The handover</p>
+        <p class="tier-note-body">You don't get a deck that sits in a drive. I set up the AI workflows that keep research, competitor tracking and testing running, and train one person on your team to own them.</p>
       </div>
-      <div class="process-connector" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink-mute)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M13 6l6 6-6 6"/></svg>
-      </div>
-      <div class="process-step" style="--tilt:1.1deg;">
-        <span class="process-num" style="--badge-tilt:5deg;">2</span>
-        <h3 class="process-title">Build the Product Marketing foundation</h3>
-        <p class="process-desc">Together we'll prioritize the positioning, launches, messaging, and growth initiatives that create the biggest business impact.</p>
-      </div>
-      <div class="process-connector" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink-mute)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M13 6l6 6-6 6"/></svg>
-      </div>
-      <div class="process-step" style="--tilt:-0.8deg;">
-        <span class="process-num" style="--badge-tilt:-4deg;">3</span>
-        <h3 class="process-title">Enable your team to scale</h3>
-        <p class="process-desc">I work alongside Product, Sales, and Marketing to ensure every initiative is adopted, measured, and continuously improved.</p>
+      <div class="tier-note">
+        <p class="tier-note-label">On price</p>
+        <p class="tier-note-body">Need it smaller? I cut scope, not price.</p>
       </div>
     </div>
+
     <div style="margin-top:32px;">
       <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:16px;padding:14px 26px;">Book free consultation</a>
     </div>
@@ -351,7 +320,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 <section id="testimonials" style="background:var(--canvas);">
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
     <div>
-      <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;max-width:900px;">Trusted by founders and growth teams.</h2>
+      <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;max-width:900px;">From founders and leaders who saw the work up close</h2>
     </div>
     <div class="testimonials">
       <!-- Lead: Sumit Gwalani, approved testimonial (Nov 2026). Quote used verbatim. -->
@@ -409,28 +378,34 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
       </div>
     </div>
 
-    <!-- is fractional the right fit? -->
-    <div class="fit-head" style="margin:80px 0 0;">
-      <h3 style="font-size:30px;font-weight:800;line-height:1.18;letter-spacing:-0.5px;margin:0;text-wrap:balance;">Are we a good fit?</h3>
+  </div>
+</section>
+
+<!-- FIT CHECK -->
+<section id="fit" style="background:var(--canvas);">
+  <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
+    <div class="fit-head">
+      <span class="handwritten" style="font-size:24px;display:block;">let's be honest</span>
+      <h2 style="font-size:36px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:10px 0 0;text-wrap:balance;">Is this a fit?</h2>
     </div>
     <div class="compare-grid fit-grid" style="grid-template-columns:1fr 1fr;margin:28px 0 0;">
       <div class="compare-card compare-card--me">
-        <p class="compare-head">Yes, if</p>
+        <p class="compare-head">Good fit if</p>
         <ul>
-          <li><span class="compare-mark">&#10003;</span><span>You're growing, but growth has become less predictable.</span></li>
-          <li><span class="compare-mark">&#10003;</span><span>You have paying customers but want stronger product adoption.</span></li>
-          <li><span class="compare-mark">&#10003;</span><span>Your Product, Sales, and Marketing teams need better alignment.</span></li>
-          <li><span class="compare-mark">&#10003;</span><span>You're preparing for your next stage of growth.</span></li>
-          <li><span class="compare-mark">&#10003;</span><span>You know Product Marketing matters, you just don't need a full-time executive yet.</span></li>
+          <li><span class="compare-mark">&#10003;</span><span>You're post-PMF, with paying customers and a sales motion starting to form.</span></li>
+          <li><span class="compare-mark">&#10003;</span><span>You, the founder, still own the story, and it's starting to cost you deals.</span></li>
+          <li><span class="compare-mark">&#10003;</span><span>You need senior PMM calls now, but not a full-time Head of PMM yet.</span></li>
+          <li><span class="compare-mark">&#10003;</span><span>You want launches judged by pipeline, not by posts and press.</span></li>
+          <li><span class="compare-mark">&#10003;</span><span>Your team can ship once the story and plan are clear.</span></li>
         </ul>
       </div>
       <div class="compare-card">
-        <p class="compare-head">Probably not, if</p>
+        <p class="compare-head">Not a fit if</p>
         <ul>
-          <li><span class="compare-mark">&#10007;</span><span>You're still searching for product-market fit.</span></li>
-          <li><span class="compare-mark">&#10007;</span><span>You're looking for an execution agency.</span></li>
-          <li><span class="compare-mark">&#10007;</span><span>You only need campaign management.</span></li>
-          <li><span class="compare-mark">&#10007;</span><span>You're hiring a permanent Head of Product Marketing today.</span></li>
+          <li><span class="compare-mark">&#10007;</span><span>You're pre-PMF and still finding a repeatable customer.</span></li>
+          <li><span class="compare-mark">&#10007;</span><span>You want an agency, or a team of juniors to manage.</span></li>
+          <li><span class="compare-mark">&#10007;</span><span>You want copy without making positioning decisions.</span></li>
+          <li><span class="compare-mark">&#10007;</span><span>You're hiring a permanent Head of PMM right now.</span></li>
         </ul>
         <p class="fit-note">Not sure where you land? A 20-minute call will make it clear, either way.</p>
       </div>
@@ -454,15 +429,68 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 <!-- CLOSING CTA BAND -->
 <section style="background:var(--ink-deep);color:#fff;">
   <div style="max-width:1000px;margin:0 auto;padding:104px 24px;text-align:center;">
-    <h2 style="font-size:40px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0 auto;max-width:820px;">You don't need a full-time Head of Product Marketing yet.</h2>
-    <p style="font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-0.4px;color:var(--navy);margin:14px auto 0;max-width:760px;text-align:center;">You probably do need someone thinking like one.</p>
-    <p style="font-size:19px;line-height:1.55;color:var(--on-navy-mute);margin:22px auto 0;max-width:620px;text-align:center;">Let's identify what's slowing your growth and build the Product Marketing foundation your company needs next.</p>
+    <h2 style="font-size:40px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0 auto;max-width:820px;">Let's make your growth repeatable.</h2>
+    <p style="font-size:19px;line-height:1.55;color:var(--on-navy-mute);margin:22px auto 0;max-width:640px;text-align:center;">Book a free 20-minute call. We go through your homepage and your numbers together, and you leave with the two or three things worth repeating first.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px;">
       <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:16px;padding:15px 30px;box-shadow:0 8px 30px rgba(0,0,0,0.25);">Book free consultation</a>
+      {/* Reads "See pricing" only once the figures are live. Until then it would
+          promise numbers the section does not show. Same flag, one source. */}
+      <a href="#how-we-work" class="btn-ghost-dark" style="font-size:16px;padding:15px 30px;">{showPrices ? "See pricing" : "See how we work"}</a>
     </div>
   </div>
 </section>
 </main>
+
+<script>
+  /**
+   * One price per tier, picked by the visitor's country.
+   *
+   * The server renders the DEFAULT price, so the page is correct before any JS
+   * runs and for anyone who blocks it. This only narrows it for India, the UAE
+   * and Europe.
+   *
+   * While pricing.json has pricesConfirmed:false no tier carries data-prices at
+   * all, so this exits immediately and the page keeps showing "Pricing on the
+   * call". That is deliberate: an unconfirmed figure cannot reach the page by
+   * flipping a flag in the wrong order.
+   *
+   * The country comes from Cloudflare's /cdn-cgi/trace, the same free lookup
+   * the consent banner already makes, so it costs no extra third party.
+   */
+  const priced = Array.from(document.querySelectorAll<HTMLElement>(".tier-price[data-prices]"));
+  if (priced.length) {
+    const REGIONS: Record<string, string[]> = {
+      AE: ["AE"],
+      EU: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","CH","GB"],
+      IN: ["IN"],
+    };
+
+    (async () => {
+      let country: string | null = null;
+      try {
+        const res = await fetch("/cdn-cgi/trace", { cache: "no-store" });
+        country = (await res.text()).match(/^loc=(\w+)/m)?.[1] ?? null;
+      } catch {
+        // Offline, blocked, or not behind Cloudflare. The rendered DEFAULT
+        // price stands, which is the safe answer rather than a blank.
+        return;
+      }
+      if (!country) return;
+
+      const region = Object.keys(REGIONS).find((key) => REGIONS[key].includes(country!)) ?? "DEFAULT";
+      if (region === "DEFAULT") return;
+
+      priced.forEach((el) => {
+        let prices: Record<string, string | null>;
+        try { prices = JSON.parse(el.dataset.prices || "{}"); } catch { return; }
+        // A null means that region's figure is not worked out yet. Leave the
+        // rendered DEFAULT rather than blanking the price.
+        const value = prices[region];
+        if (value) el.textContent = value;
+      });
+    })();
+  }
+</script>
 
 <!-- FOOTER -->
 <footer style="background:var(--ink-deep);color:#fff;border-top:1px solid var(--navy-tint);">
@@ -475,7 +503,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
       <p style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--on-navy-mute);margin:0 0 14px;">Offer</p>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">
         <a href="#report">Growth Audit</a>
-        <a href="#services">Services</a>
+        <a href="#how-we-work">How we work</a>
       </div>
     </div>
     <div>
