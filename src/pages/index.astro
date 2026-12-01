@@ -9,8 +9,8 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 
 // Prices are held until Divya confirms them (the AED/EUR/USD figures were
 // derived from a 4 lakh India price that is now 3 lakh, and the Growth Sprint
-// has no number yet). While pricesConfirmed is false every tier shows
-// unpricedLabel instead, so nothing unconfirmed can reach the page.
+// has no number yet). While pricesConfirmed is false the tier cards carry no
+// price line at all, so nothing unconfirmed can reach the page.
 const showPrices = pricing.pricesConfirmed;
 
 // Current intake. Checked here so an already-expired line is never built into
@@ -184,13 +184,13 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
           <h3 class="tier-name">{tier.name}</h3>
           <p class="tier-meta">
             <span class="tier-duration">{tier.duration}</span>
-            {/* data-prices is only emitted once the figures are confirmed. Until
-                then there is nothing for the geo script to swap in, which is the
-                point: an unconfirmed price cannot reach the page by accident. */}
-            <span
-              class="tier-price"
-              data-prices={showPrices && tier.prices ? JSON.stringify(tier.prices) : undefined}
-            >{showPrices && tier.prices ? tier.prices.DEFAULT : pricing.unpricedLabel}</span>
+            {/* No price element at all while the figures are unconfirmed: the
+                card shows its duration and stops. Once pricesConfirmed flips,
+                the span appears carrying data-prices and the geo script in the
+                footer narrows it to the visitor's region. */}
+            {showPrices && tier.prices && (
+              <span class="tier-price" data-prices={JSON.stringify(tier.prices)}>{tier.prices.DEFAULT}</span>
+            )}
           </p>
           <ul class="tier-points">
             {tier.points.map((point) => (

@@ -1,8 +1,7 @@
 {
-  "_note": "Single source for the How-we-work tiers. NOTHING here renders as a price while pricesConfirmed is false: the page shows unpricedLabel instead. Flip the flag once the figures below are confirmed and the geo logic in index.astro takes over.",
+  "_note": "Single source for the How-we-work tiers. NOTHING here renders as a price while pricesConfirmed is false: the tier cards show their duration and no price line at all. Flip the flag once the figures below are confirmed and the geo logic in index.astro takes over.",
 
   "pricesConfirmed": false,
-  "unpricedLabel": "Pricing on the call",
 
   "_confirmStatus": {
     "IN": "CONFIRMED. Positioning Sprint 3 lakh and Advisory 1.5 lakh/month both come straight from the 1 Dec 2026 copy doc.",
