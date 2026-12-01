@@ -839,6 +839,14 @@ body.scrolled #nav-cta-corner {
   .proof-bottom > div:last-child { border-left: none !important; padding-left: 0 !important; border-top: 1px solid var(--hairline); padding-top: 24px; margin-top: 8px; }
   .recognition-band { flex-direction: column !important; align-items: flex-start !important; }
   .recognition-band > div:nth-child(3) { display: none !important; }
+  /* The justified hero is desktop only. Divya asked for justify on 2026-12-01,
+     and at full width it reads well. In a phone-width column the same setting
+     opens word-gaps wide enough to look broken ("I   make   growth" across one
+     line), which is why justify was taken off the hero in the first place on
+     2026-07-05. Wide column keeps it, narrow column does not.
+     !important because both are set inline. */
+  .hero-h1, .hero-sub { text-align: left !important; }
+
   /* Clear the bottom-docked corner CTA so it doesn't sit over the copyright line. */
   footer { padding-bottom: 72px; }
   section, header, footer { padding-left: 0; padding-right: 0; }
@@ -886,7 +894,10 @@ body.scrolled #nav-cta-corner {
 
 /* The POV. One column, held narrow so it reads as an argument rather than a
    feature grid. */
-.pov-wrap { max-width: 760px; }
+/* Ran at 760px inside a 1192px column, so every line broke early and left a
+   third of the section empty. Divya asked for it end to end (2026-12-01). */
+.pov-wrap { max-width: none; }
+#pov h2 { text-wrap: wrap; }
 
 .pov-lead {
   font-size: 21px;
