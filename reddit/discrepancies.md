@@ -1,5 +1,10 @@
 # Discrepancies across your public materials
 
+> **Status, 7 Dec 2026.** Divya confirmed the timeline:
+> **Fi Money** to Jan 2026 → **Head of PMM, stealth AI startup** to Aug 2026 → **fractional Head
+> of Product Marketing** (current). So **thegrowthpmm.com was right all along**; the CV and the
+> portfolio are both stale. Items 1 and 2 below are resolved or fixed; §6 lists what is left.
+
 Cross-checked three sources: the **CV** (Dec 2025), the **interview doc** ("Cracking Director PMM
 @ MNC", 9 STAR stories), and the **live portfolio** (divya-the-pmm.super.site). Two of the three
 are public.
@@ -11,7 +16,7 @@ different answers to basic questions.
 
 ---
 
-## 1. What do you currently do? — three live, contradictory answers
+## 1. What do you currently do? — RESOLVED, two documents still stale
 
 | Source | Says |
 |---|---|
@@ -32,7 +37,7 @@ Pick one public story and make all three properties say it.
 
 ---
 
-## 2. The $11M — the consultancy site overstates the CV
+## 2. The $11M — REVIEWED, site left as is (Divya's call, 7 Dec 2026)
 
 | Source | Claim |
 |---|---|
@@ -46,8 +51,21 @@ AUM is assets under management — deposits a neobank holds. It is not revenue, 
 audience the difference is obvious and unflattering to get wrong. This is on the homepage of a
 site whose pitch is honesty, directly above the word "Receipts."
 
-**Fix the site to match the CV.** "Drove ₹100 Cr (~$11M) in incremental AUM in six months" is a
-strong claim and it has the advantage of being true.
+**Divya reviewed this and chose to keep the current wording.** The site still says "$11M+ /
+Annual revenue ... generated through experimentation programs", and still says "12+ years".
+The edits were drafted and reverted; nothing shipped.
+
+Recording the gap so it is not re-litigated every time someone reads the CV next to the site:
+
+- The CV's figure is **AUM**, over **six months**, from **GTM strategy and a lifecycle funnel**.
+- The site frames it as **annual revenue** from **experimentation programs**.
+- "12+ years" counts the TCS pre-sales years (2013-2015), which were not marketing. The CV says
+  "10+ years", and the homepage's own About bio says "more than a decade", so the site
+  disagrees with itself in two places.
+
+**What this means in practice:** don't cite the $11M on Reddit as revenue. The subs where a
+fintech reader will spot the AUM-vs-revenue difference are exactly the subs in the plan. The
+story bank's `Off-limits` section already holds that line.
 
 ---
 
@@ -98,11 +116,49 @@ no visible testimonial text.
 
 1. **Settle the current-role question.** Everything else is cosmetic next to it, and it has a
    potential conflict-of-interest dimension only you can assess.
-2. **Fix the $11M on thegrowthpmm.com** to match the CV. It's one sentence and it's the claim
-   most likely to be challenged.
+2. ~~Fix the $11M on thegrowthpmm.com~~ **Reviewed and declined, 7 Dec 2026.** See §2.
 3. **Pick one 25%.**
 4. Fix the `₹XX` placeholder and the email typo — five minutes, both embarrassing if spotted.
 5. Then start Reddit.
 
 Starting the account before 1 and 2 means building findability on top of contradictions, which
 is the opposite of what the account is for.
+
+
+---
+
+## 6. Still open after the 7 Dec fixes
+
+### Two claims on the homepage I could not source
+
+Neither appears in the CV, the interview doc, or the portfolio. **I have left both untouched** —
+they may be real work that simply isn't written down anywhere I can see.
+
+| Claim | Problem |
+|---|---|
+| **7.35x on incremental spend** — *"Overhauled paid acquisition... turned a loss-making channel profitable in four months, for a Series E healthtech startup."* | Appears in none of your three documents. If it's Practo, it isn't in the Practo CV entry or either Practo case study. |
+| **"10 days to market, 0-to-1"** | Your sources say **15 days** (first-month revenue target, in all three) or **"a week"** (the Practo Spot Award, ideation to GTM). 10 days matches neither, and looks like the two got blended. |
+
+Tell me the real numbers and I'll correct them, or confirm they're right and I'll leave them.
+
+### The 25% still means three things across your documents
+
+The site and the interview doc agree on **qualified conversion**, so the site is fine. But your
+CV calls the same work a **win-rate** lift and your portfolio calls it a **user-engagement** lift.
+Pick one and make the CV and portfolio match the site.
+
+### redBus vs MakeMyTrip
+
+Your CV says **RedBus (MMT)**. The site's logo strip and receipts line say **MakeMyTrip**. Not
+false, since redBus is an MMT company, but redBus is the more precise and (in India) more
+recognisable name, and all four of your strongest travel stories are redBus ones. I left it
+alone rather than create a mismatch with the logo strip. Say the word and I'll change both.
+
+### Portfolio bugs (yours to fix)
+
+1. **`₹XX Mn`** — an unfilled placeholder, live, in your awards list. The CV has the real number:
+   **INR 50L contribution margin**.
+2. **Email mismatch** — CV `divyasadand@gmail.com`, portfolio `divyasadandn@gmail.com`. One is a
+   typo and if it's the portfolio, people are bouncing.
+3. **Every case study's "Project Link" field is empty**, so none of the work carries an external
+   proof link.
