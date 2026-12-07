@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: "What does a fractional PMM engagement cost?",
-    a: "It depends on scope. Most engagements start around $500, month to month, with no long lock-in. Book a call, tell me what's stalled, and I'll give you a straight scope and the cost before you commit.",
+    a: "Most engagements start with a Positioning Sprint: ₹4 lakh in India, US$4,500 elsewhere, which runs three to four weeks and is complete on its own. Ongoing Advisory is monthly, with no long lock-in. A Growth Sprint is scoped against the number it's meant to move. Book a call, tell me what's stalled, and I'll give you a straight scope and the cost before you commit.",
   },
 ];
 
@@ -31,6 +31,69 @@ const faqSchema = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
+
+// DATES ARE HAND-MAINTAINED. They cannot be derived at build time: Cloudflare
+// builds from a shallow clone, so git would report the deploy commit for every
+// file, and the checkout mtime moves on every build. Both would make the page
+// look edited whenever the site is deployed, which is worse than a date that is
+// simply a little old. Bump PAGE_MODIFIED by hand when the copy changes.
+const PAGE_PUBLISHED = "2026-07-03";
+const PAGE_MODIFIED = "2026-12-07";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "The fractional Head of PMM, explained",
+  description:
+    "What the role actually is, the signs you need one, how it compares to a full-time hire, and what it costs.",
+  // Points at the Person node Layout.astro already emits, rather than defining
+  // a second Divya. One entity, referenced twice.
+  author: {
+    "@type": "Person",
+    name: "Divya Sadanandan",
+    jobTitle: "Fractional Head of Product Marketing",
+    url: "https://www.thegrowthpmm.com/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "The Growth PMM",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.thegrowthpmm.com/og-image.png",
+    },
+  },
+  datePublished: PAGE_PUBLISHED,
+  dateModified: PAGE_MODIFIED,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://www.thegrowthpmm.com/fractional-head-of-pmm/",
+  },
+  about: { "@type": "Thing", name: "Fractional product marketing" },
+};
+
+// Supplies the hierarchy the internal links alone do not. Trailing slashes
+// match how Astro builds each page as a directory (see sitemap.xml).
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.thegrowthpmm.com/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.thegrowthpmm.com/blog/" },
+    { "@type": "ListItem", position: 3, name: "The fractional Head of PMM, explained" },
+  ],
+};
+
+// The page's opening sentence IS the category definition. DefinedTerm makes that
+// definition machine-readable so an answer engine can lift it whole. Keep this
+// description in sync with the first paragraph of the page if that copy changes.
+const definedTermSchema = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  name: "Fractional Head of Product Marketing",
+  description:
+    "A senior product marketing leader who owns positioning, messaging, launches and go-to-market on a part-time, embedded basis, without the cost or commitment of a full-time executive hire.",
+  inDefinedTermSet: { "@type": "DefinedTermSet", name: "Product marketing roles" },
+};
 ---
 
 <Layout
@@ -38,6 +101,9 @@ const faqSchema = {
   description="A plain-spoken guide to the fractional Head of Product Marketing: what the role is, the signs you need one, how it compares to a full-time hire, and what it costs. By Divya Sadanandan."
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(definedTermSchema)} />
 
   <!-- top bar -->
   <div style="border-bottom:1px solid var(--hairline);background:#fff;">
@@ -144,6 +210,7 @@ const faqSchema = {
             <p>{item.a}</p>
           </details>
         ))}
+        <p style="max-width:760px;margin:22px auto 0;padding:0 2px;font-size:16px;color:var(--ink-mute);text-align:left;">More of these on the <a href="/faq" style="font-weight:700;color:var(--ink);">questions founders actually ask</a>.</p>
       </div>
     </section>
 
@@ -156,6 +223,7 @@ const faqSchema = {
         <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;">
           <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:17px;padding:16px 34px;">Book free consultation</a>
           <a href="/" style="font-size:15px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;align-self:center;">See the full offer</a>
+          <a href="/ai-product-marketing" style="font-size:15px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;align-self:center;">AI product marketing</a>
         </div>
       </div>
     </section>

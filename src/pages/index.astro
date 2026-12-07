@@ -7,10 +7,12 @@ import pricing from "../content/pricing.json";
 import availability from "../content/availability.json";
 const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 
-// Prices are held until Divya confirms them (the AED/EUR/USD figures were
-// derived from a 4 lakh India price that is now 3 lakh, and the Growth Sprint
-// has no number yet). While pricesConfirmed is false the tier cards carry no
-// price line at all, so nothing unconfirmed can reach the page.
+// Prices were confirmed 7 Dec 2026. Two gates, not one: pricesConfirmed turns
+// the feature on at all, and each tier's own showPrice decides whether that
+// tier renders a number. Divya chose to surface the Positioning Sprint only,
+// so Advisory is fully priced in pricing.json and still shows no price line.
+// A tier needs all three (flag, showPrice, a prices object) to render one,
+// which keeps an unconfirmed or deliberately-withheld figure off the page.
 const showPrices = pricing.pricesConfirmed;
 
 // Current intake. Checked here so an already-expired line is never built into
@@ -44,6 +46,9 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
   <a href="#how-we-work">How we work</a>
   <a href="#report">Free Growth Audit</a>
   <a href="#about">About me</a>
+  <a href="/fractional-head-of-pmm">Fractional Head of PMM</a>
+  <a href="/ai-product-marketing">AI product marketing</a>
+  <a href="/faq">FAQ</a>
   <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="text-align:center;margin-top:8px;padding:12px;">Book free consultation</a>
 </div>
 <div id="nav-cta-corner">
@@ -172,7 +177,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
     <div>
       <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;text-wrap:wrap;">Fix the story. Move one number. Make it repeatable.</h2>
-      <p style="font-size:18px;line-height:1.6;color:var(--ink-mute);margin:16px 0 0;">Positioning always comes first, because a growth project built on the wrong story only scales the wrong thing.</p>
+      <p style="font-size:18px;line-height:1.6;color:var(--ink-mute);margin:16px 0 0;">Positioning always comes first, because a growth project built on the wrong story only scales the wrong thing. If you are still working out whether you need this, start with <a href="/fractional-head-of-pmm" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">what a fractional Head of PMM actually does</a>.</p>
     </div>
 
     <div class="tier-grid">
@@ -183,11 +188,11 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
           <h3 class="tier-name">{tier.name}</h3>
           <p class="tier-meta">
             <span class="tier-duration">{tier.duration}</span>
-            {/* No price element at all while the figures are unconfirmed: the
-                card shows its duration and stops. Once pricesConfirmed flips,
-                the span appears carrying data-prices and the geo script in the
-                footer narrows it to the visitor's region. */}
-            {showPrices && tier.prices && (
+            {/* A tier with showPrice false renders no price element at all, so
+                the card shows its duration and stops. Where it does render, the
+                span carries data-prices and the geo script in the footer narrows
+                it to the visitor's region. */}
+            {showPrices && tier.showPrice && tier.prices && (
               <span class="tier-price" data-prices={JSON.stringify(tier.prices)}>{tier.prices.DEFAULT}</span>
             )}
           </p>
@@ -409,9 +414,11 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
     <p style="font-size:19px;line-height:1.55;color:var(--on-navy-mute);margin:22px auto 0;max-width:640px;text-align:center;">Book a free 20-minute call. We go through your homepage and your numbers together, and you leave with the two or three things worth repeating first.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px;">
       <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:16px;padding:15px 30px;box-shadow:0 8px 30px rgba(0,0,0,0.25);">Book free consultation</a>
-      {/* Reads "See pricing" only once the figures are live. Until then it would
-          promise numbers the section does not show. Same flag, one source. */}
-      <a href="#how-we-work" class="btn-ghost-dark" style="font-size:16px;padding:15px 30px;">{showPrices ? "See pricing" : "See how we work"}</a>
+      {/* Deliberately NOT "See pricing", even though prices are now confirmed.
+          One tier of three renders a number, so that label would promise a price
+          list and deliver a single figure. Revisit if Advisory's showPrice goes
+          true; with two of three priced, "See pricing" earns its keep. */}
+      <a href="#how-we-work" class="btn-ghost-dark" style="font-size:16px;padding:15px 30px;">See how we work</a>
     </div>
   </div>
 </section>
@@ -439,10 +446,11 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
    * runs and for anyone who blocks it. This only narrows it for India, the UAE
    * and Europe.
    *
-   * While pricing.json has pricesConfirmed:false no tier carries data-prices at
-   * all, so this exits immediately and the page keeps showing "Pricing on the
-   * call". That is deliberate: an unconfirmed figure cannot reach the page by
-   * flipping a flag in the wrong order.
+   * Only tiers with showPrice true carry data-prices, so this currently finds
+   * one element (the Positioning Sprint) and leaves the rest alone. If no tier
+   * is priced it exits immediately. That is deliberate: a figure that is
+   * unconfirmed, or withheld on purpose, cannot reach the page by flipping a
+   * single flag in the wrong order.
    *
    * The country comes from Cloudflare's /cdn-cgi/trace, the same free lookup
    * the consent banner already makes, so it costs no extra third party.
@@ -494,6 +502,8 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
       <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">
         <a href="#report">Growth Audit</a>
         <a href="#how-we-work">How we work</a>
+        <a href="/fractional-head-of-pmm">Fractional Head of PMM</a>
+        <a href="/ai-product-marketing">AI product marketing</a>
       </div>
     </div>
     <div>

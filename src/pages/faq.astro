@@ -8,14 +8,16 @@ const faqs = [
   {
     q: "Why not just hire a full-time PMM?",
     a: "If you can find a senior one, afford the salary, equity, and severance, and wait three to six months for them to ramp, do it. Most post-PMF teams can't justify that yet. With me you get that senior thinking now, on the exact problem stalling growth. I do the work myself instead of handing it to a junior, I start in days rather than months, and it's a flat monthly fee with no full-time commitment.",
+    more: { href: "/fractional-head-of-pmm", text: "The full comparison of fractional and full-time" },
   },
   {
     q: "How do we actually work together?",
     a: "I work as your extended team. We start by finding where growth is breaking, agree on the first fix, and I do the work. Hands-on, not just a strategy deck.",
+    more: { href: "/ai-product-marketing", text: "How AI fits into the way I work" },
   },
   {
     q: "What does it cost?",
-    a: "As cliche as it sounds, it depends. Most engagements start around $500. Book a call, tell me what's stalled, and I'll give you a straight scope and the exact cost.",
+    a: "Most engagements start with a Positioning Sprint: ₹4 lakh in India, US$4,500 elsewhere, for three to four weeks. Advisory is monthly, and a Growth Sprint is scoped against the number it's meant to move, so that one depends on your stage. Book a call, tell me what's stalled, and I'll give you a straight scope and the exact cost.",
   },
   {
     q: "What if it's not working out?",
@@ -70,6 +72,9 @@ const faqSchema = {
           <details class="faq-item">
             <summary>{item.q}</summary>
             <p>{item.a}</p>
+            {item.more && (
+              <p style="margin:10px 0 0;"><a href={item.more.href} style="font-size:15px;font-weight:700;color:var(--ink);">{item.more.text} &rarr;</a></p>
+            )}
           </details>
         ))}
       </div>

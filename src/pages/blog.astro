@@ -20,12 +20,32 @@ const posts = [
       "What AI actually changes in product marketing, the workflows worth running, and where AI quietly breaks your positioning.",
   },
 ];
+
+// Generated from the posts array above, so the markup and the visible list
+// cannot drift apart. Adding a post to that array is the only edit needed.
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "The Growth PMM Blog",
+  description:
+    "Notes on product marketing, positioning, GTM, and AI PMM for post-PMF startups.",
+  url: "https://www.thegrowthpmm.com/blog/",
+  author: { "@type": "Person", name: "Divya Sadanandan" },
+  blogPost: posts.map((post, i) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    url: `https://www.thegrowthpmm.com${post.href}/`,
+    position: i + 1,
+  })),
+};
 ---
 
 <Layout
   title="Blog | The Growth PMM"
   description="Notes on product marketing, positioning, GTM, and AI PMM for post-PMF startups. By Divya Sadanandan, fractional Head of Product Marketing."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
   <!-- top bar -->
   <div style="border-bottom:1px solid var(--hairline);background:#fff;">
     <div style="max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">

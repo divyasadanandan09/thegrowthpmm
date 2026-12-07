@@ -31,6 +31,57 @@ const faqSchema = {
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
+
+// DATES ARE HAND-MAINTAINED. They cannot be derived at build time: Cloudflare
+// builds from a shallow clone, so git would report the deploy commit for every
+// file, and the checkout mtime moves on every build. Both would make the page
+// look edited whenever the site is deployed, which is worse than a date that is
+// simply a little old. Bump PAGE_MODIFIED by hand when the copy changes.
+const PAGE_PUBLISHED = "2026-06-30";
+const PAGE_MODIFIED = "2026-12-07";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "AI product marketing, minus the hype",
+  description:
+    "What AI actually changes in product marketing, the workflows worth running, and where AI quietly breaks your positioning.",
+  // Points at the Person node Layout.astro already emits, rather than defining
+  // a second Divya. One entity, referenced twice.
+  author: {
+    "@type": "Person",
+    name: "Divya Sadanandan",
+    jobTitle: "Fractional Head of Product Marketing",
+    url: "https://www.thegrowthpmm.com/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "The Growth PMM",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.thegrowthpmm.com/og-image.png",
+    },
+  },
+  datePublished: PAGE_PUBLISHED,
+  dateModified: PAGE_MODIFIED,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": "https://www.thegrowthpmm.com/ai-product-marketing/",
+  },
+  about: { "@type": "Thing", name: "AI in product marketing" },
+};
+
+// Supplies the hierarchy the internal links alone do not. Trailing slashes
+// match how Astro builds each page as a directory (see sitemap.xml).
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.thegrowthpmm.com/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.thegrowthpmm.com/blog/" },
+    { "@type": "ListItem", position: 3, name: "AI product marketing, minus the hype" },
+  ],
+};
 ---
 
 <Layout
@@ -38,6 +89,8 @@ const faqSchema = {
   description="A working AI PMM's take on what AI changes in product marketing, the workflows worth running, and where AI quietly breaks your positioning. By Divya Sadanandan, fractional Head of Product Marketing."
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <!-- top bar -->
   <div style="border-bottom:1px solid var(--hairline);background:#fff;">
@@ -143,6 +196,7 @@ const faqSchema = {
             <p>{item.a}</p>
           </details>
         ))}
+        <p style="max-width:760px;margin:22px auto 0;padding:0 2px;font-size:16px;color:var(--ink-mute);text-align:left;">More of these on the <a href="/faq" style="font-weight:700;color:var(--ink);">questions founders actually ask</a>.</p>
       </div>
     </section>
 
@@ -155,6 +209,7 @@ const faqSchema = {
         <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;">
           <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:17px;padding:16px 34px;">Book free consultation</a>
           <a href="/" style="font-size:15px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;align-self:center;">See the full offer</a>
+          <a href="/fractional-head-of-pmm" style="font-size:15px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;align-self:center;">What a fractional Head of PMM does</a>
         </div>
       </div>
     </section>

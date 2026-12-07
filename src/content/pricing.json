@@ -1,21 +1,17 @@
 {
-  "_note": "Single source for the How-we-work tiers. NOTHING here renders as a price while pricesConfirmed is false: the tier cards show their duration and no price line at all. Flip the flag once the figures below are confirmed and the geo logic in index.astro takes over.",
-
-  "pricesConfirmed": false,
-
+  "_note": "Single source for the How-we-work tiers. pricesConfirmed gates the whole feature; showPrice gates each tier individually. A tier renders a price only when BOTH are true AND it has a prices object, so a tier can be priced in this file without being priced on the page.",
+  "pricesConfirmed": true,
   "_confirmStatus": {
-    "IN": "CONFIRMED. Positioning Sprint 3 lakh and Advisory 1.5 lakh/month both come straight from the 1 Dec 2026 copy doc.",
-    "AE_EU_DEFAULT": "NOT CONFIRMED. These were worked out from a 4 lakh India price, before it dropped to 3 lakh. Divya has to re-derive them.",
-    "growthSprint": "NOT PRICED AT ALL. The copy doc says 'per lever, against the number it moves', with a playbook anchor near $15K for a 3-month project."
+    "IN": "CONFIRMED 7 Dec 2026 by Divya: Positioning Sprint 4 lakh, Advisory 1 lakh/month for 4 working days. This SUPERSEDES the 3 lakh / 1.5 lakh figures in the 1 Dec 2026 copy doc.",
+    "AE_EU_DEFAULT": "Positioning Sprint: CONFIRMED. Derived from the 4 lakh India price, which is the confirmed price again, so AED 16,500 / EUR 4,000 / US$4,500 line up. Advisory: CONFIRMED 7 Dec 2026 - priced for each market rather than converted from 1 lakh, because a straight conversion lands near US$300/day against a category that charges 1,000-2,000. These are price points per market, not live FX conversions; rate drift does not require re-deriving them.",
+    "growthSprint": "DELIBERATELY UNPRICED. Confirmed 7 Dec 2026: scoped per engagement, varying with company stage and objectives. This is a decision, not a gap - do not fill it in."
   },
-
   "regions": {
     "_how": "Resolved from the visitor's country via Cloudflare /cdn-cgi/trace, the same lookup the consent banner already makes. Anything not listed falls to DEFAULT.",
     "IN": ["IN"],
     "AE": ["AE"],
     "EU": ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","CH","GB"]
   },
-
   "tiers": [
     {
       "id": "positioning-sprint",
@@ -23,13 +19,20 @@
       "duration": "3 to 4 weeks",
       "featured": true,
       "stickyTag": "start here",
-      "prices": { "IN": "₹3 lakh", "AE": "AED 16,500", "EU": "€4,000", "DEFAULT": "US$4,500" },
+      "prices": {
+        "IN": "₹4 lakh",
+        "AE": "AED 16,500",
+        "EU": "€4,000",
+        "DEFAULT": "US$4,500"
+      },
       "points": [
         "Know the real reason customers buy, and why the rest don't",
         "Positioning and a message house your team signs off on",
         "A rewritten homepage hero you can ship this month"
       ],
-      "forWho": "Every engagement starts here. It's complete on its own if your team will run the rest."
+      "forWho": "Every engagement starts here. It's complete on its own if your team will run the rest.",
+      "showPrice": true,
+      "_showPriceNote": "The only tier that renders a price line."
     },
     {
       "id": "growth-sprint",
@@ -43,19 +46,28 @@
         "The story tested where that number moves: ads, site, onboarding or pricing",
         "A weekly readout on the number, not on activity"
       ],
-      "forWho": "Teams that finished the Positioning Sprint and want proof it pays. One lever at a time."
+      "forWho": "Teams that finished the Positioning Sprint and want proof it pays. One lever at a time.",
+      "_pricingNote": "Scoped per engagement. prices stays null by design.",
+      "showPrice": false
     },
     {
       "id": "advisory",
       "name": "Advisory",
-      "duration": "Monthly",
+      "duration": "Monthly · 4 working days",
       "featured": false,
-      "prices": { "IN": "₹1.5 lakh/month", "AE": null, "EU": null, "DEFAULT": null },
+      "prices": {
+        "IN": "₹1 lakh/month",
+        "AE": "AED 13,000/month",
+        "EU": "€3,000/month",
+        "DEFAULT": "US$3,500/month"
+      },
       "points": [
         "Every launch reviewed before it ships",
         "A quarterly story refresh as customers and competitors move"
       ],
-      "forWho": "Teams that want a senior growth and product marketing lead on call, without the headcount."
+      "forWho": "Teams that want a senior growth and product marketing lead on call, without the headcount.",
+      "showPrice": false,
+      "_showPriceNote": "Priced in all four markets but NOT rendered: Divya chose 7 Dec 2026 to show the Positioning Sprint price only. Flip showPrice to true to surface it; the geo script needs no change."
     }
   ]
 }
