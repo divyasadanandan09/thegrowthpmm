@@ -1,0 +1,56 @@
+# Free tools API (Cloudflare Pages Functions)
+
+Two tools, served from the same Pages project and the same git push as the site:
+
+| Page | Endpoint | Cost |
+|---|---|---|
+| `/tools/messaging-score/` | `POST /api/messaging-score` | none: rule-based, no model calls |
+| `/tools/ai-visibility/` | `GET /api/visibility/quota`, `POST /api/visibility` | Anthropic API, capped at 20 runs a month |
+
+Lead export: `GET /api/admin/leads` with `Authorization: Bearer <ADMIN_TOKEN>` returns a CSV.
+
+## Layout
+
+- `functions/api/**` : one file per route. Pages turns these into endpoints. Each is three lines that call a handler.
+- `server/handlers.js` : request handling, validation, limits, lead records.
+- `server/lib/safe-fetch.js` : the only code that fetches a visitor-supplied URL.
+- `server/lib/limits.js` : KV counters for the monthly cap, per-email and per-IP limits.
+- `server/lib/email.js` : the work-email gate.
+- `server/tools/` : the two tools' logic, pure enough to unit-test.
+- `server/test/` : `npm run test:tools`.
+
+`wrangler.jsonc` is **not** used. The site is a Pages project, configured in the Cloudflare dashboard.
+
+## One-time setup on the Pages project
+
+In Cloudflare: Workers & Pages > the Pages project > Settings.
+
+1. **KV namespace.** Storage & Databases > KV > Create, name it `thegrowthpmm-tools`. Then in the Pages project, Settings > Bindings > Add > KV namespace: variable name **`TOOLS_KV`**, pick that namespace. Do it for Production and Preview.
+2. **API key.** Settings > Variables and secrets > Add > type **Secret**, name **`ANTHROPIC_API_KEY`**. Encrypted, never in the repo. Without it the visibility check answers "isn't switched on yet" and the messaging score still works.
+3. **Admin token.** Same place, Secret, name **`ADMIN_TOKEN`**, any long random string. Without it the lead export is off.
+4. **Spend limit (the real money stop).** In the Anthropic Console, set a monthly spend limit on the workspace the key belongs to, around US$10. The KV counter keeps runs to 20 a month, but KV has no atomic increment, so a burst of simultaneous runs can overshoot by one or two. The Console limit cannot be overshot.
+5. Redeploy (Deployments > Retry, or push any commit). Bindings only apply to new deployments.
+
+Optional plain variables, with their defaults: `VISIBILITY_MONTHLY_CAP` 20, `VISIBILITY_PER_EMAIL` 1, `VISIBILITY_PER_IP` 2, `MESSAGING_PER_IP_HOUR` 20, `VISIBILITY_MODEL` `claude-opus-5-5`.
+
+## Limits
+
+- **Monthly cap:** 20 visibility runs per calendar month (UTC), shared by everyone. The page shows "N of 20 free checks left this month".
+- **Per email:** 1 run a month. **Per IP:** 2 runs a month. Both are stored as SHA-256 hashes, not raw addresses.
+- A run is counted *before* the model is called, and given back if the call fails, so a failed run never costs the visitor their check.
+- **Messaging score:** 20 checks per IP per hour, because each one fetches a third-party page.
+
+## Work-email gate
+
+Well-formed address, not on the free/disposable provider list in `server/lib/email.js`, and the domain must publish MX records. It doesn't prove the visitor owns the inbox. The limits are what protect the budget.
+
+## URL fetching (messaging score)
+
+`safeFetchHtml` refuses non-http(s), non-standard ports, credentials in the URL, `localhost` / `.internal` / `.local` and single-label names, and any IP literal or DNS answer (A and AAAA) in private, loopback, link-local, CGNAT, multicast or reserved space, including IPv4 hidden in IPv6. Redirects are followed by hand (max 4) and every hop is checked again. One 8-second deadline covers the whole thing, and the body is cut at 1 MB.
+
+## Local testing
+
+```
+npm run build                      # needs PUBLIC_AUDIT_ENDPOINT set, as before
+npx wrangler pages dev dist --kv TOOLS_KV --binding ANTHROPIC_API_KEY=sk-...
+```

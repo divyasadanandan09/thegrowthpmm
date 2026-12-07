@@ -117,6 +117,14 @@ Between 2026-08-04 and 2026-08-17 GA counted 7 `generate_lead` events from 3 use
 - **Diagnostic trap:** `curl -L -X POST` against the `/exec` URL returns 405 and a Drive "unable to open the file" page. That is a curl artifact on Google's redirect hop, not an outage — the browser's `fetch` follows it fine. Apps Script **Executions** is the authority on whether the script ran. The script defines only `doPost`, so GET probes always log as Failed and mean nothing.
 - Every delivered audit is now copied to Divya, subject `Audit report emailed to <address>`. See `GOOGLE_APPS_SCRIPT_SETUP.md`.
 
+## Free tools (added 2026-12-07)
+- **Deployment: the site is a Cloudflare Pages project, not a Worker.** `wrangler.jsonc` is not read by anything that deploys; don't add a `main` to it. The API is **Pages Functions** in `functions/api/`, thin wrappers over `server/handlers.js`, shipped by the same git push as the site. Setup, bindings and limits: `server/README.md`.
+- `/tools/messaging-score/`: rule-based hero score, no model calls. Fetching a visitor's URL goes ONLY through `server/lib/safe-fetch.js` (SSRF guards, redirect re-checks, 1 MB cap, 8 s deadline).
+- `/tools/ai-visibility/`: grounded web search via the Anthropic API, work-email gated. **20 runs/month** (KV counter, settled), 1 per email, 2 per IP. The real money stop is the Anthropic Console spend limit: KV can overshoot by a run or two under a burst.
+- Bindings on the Pages project: `TOOLS_KV` (KV), secrets `ANTHROPIC_API_KEY` and `ADMIN_TOKEN`. Leads: `GET /api/admin/leads` with the admin token.
+- GA4: `tool_start` / `tool_run` events (param `tool`). Deliberately NOT key events, and they don't reuse `generate_lead`, which means a completed Growth Audit.
+- `npm run test:tools` runs the unit tests.
+
 ## Blog (added 2026-07-03)
 - `src/pages/blog.astro` — `/blog` index; `posts` array (newest first). Footer "Blog" links here. Currently two posts.
 - `src/pages/fractional-head-of-pmm.astro` — `/fractional-head-of-pmm` pillar ("The fractional Head of PMM, explained."): what it is / signs you need one (4 monoline-icon cards) / fractional vs full-time / receipts / 4-Q FAQ + `FAQPage` JSON-LD / closing CTA. AEO target for "fractional Head of PMM". Mirrors the `/ai-product-marketing` structure and voice.
