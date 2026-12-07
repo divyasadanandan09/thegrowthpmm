@@ -1,0 +1,212 @@
+---
+// Shared frame for every post in the `posts` collection: top bar, hero,
+// the body, FAQ, closing CTA, and the JSON-LD. The body arrives as the slot.
+// Visual design is carried over unchanged from the hand-built pillar pages
+// this replaced (2026-12-07); the inline styles are theirs.
+import Layout from "./Layout.astro";
+import Logo from "../components/Logo.astro";
+import Section from "../components/post/Section.astro";
+import { type Post, isoDate, postHeadline } from "../lib/posts";
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const d = post.data;
+const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
+const SITE = "https://www.thegrowthpmm.com";
+const url = `${SITE}/${post.id}/`;
+const headline = postHeadline(post);
+// Plain Markdown has no Section components of its own, so it gets one column.
+const isPlainMarkdown = post.filePath?.endsWith(".md") ?? false;
+
+const faqSchema = d.faqs?.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: d.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    }
+  : null;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline,
+  description: d.excerpt,
+  // Matches the Person node Layout.astro already emits, rather than defining
+  // a second Divya. One entity, referenced twice.
+  author: {
+    "@type": "Person",
+    name: "Divya Sadanandan",
+    jobTitle: "Fractional Head of Product Marketing",
+    url: `${SITE}/`,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "The Growth PMM",
+    logo: { "@type": "ImageObject", url: `${SITE}/og-image.png` },
+  },
+  datePublished: isoDate(d.published),
+  dateModified: isoDate(d.modified ?? d.published),
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  ...(d.about ? { about: { "@type": "Thing", name: d.about } } : {}),
+};
+
+// Supplies the hierarchy the internal links alone do not.
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
+    { "@type": "ListItem", position: 3, name: headline },
+  ],
+};
+
+// Keep definedTerm.description in sync with the page's opening definition.
+const definedTermSchema = d.definedTerm
+  ? {
+      "@context": "https://schema.org",
+      "@type": "DefinedTerm",
+      name: d.definedTerm.name,
+      description: d.definedTerm.description,
+      inDefinedTermSet: { "@type": "DefinedTermSet", name: d.definedTerm.set },
+    }
+  : null;
+
+const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: "/blog", label: "Back to blog" };
+---
+
+<Layout title={d.seoTitle} description={d.description}>
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  {definedTermSchema && <script type="application/ld+json" set:html={JSON.stringify(definedTermSchema)} />}
+
+  <!-- top bar -->
+  <div style="border-bottom:1px solid var(--hairline);background:#fff;">
+    <div style="max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <a href="/" style="display:flex;align-items:center;text-decoration:none;">
+        <Logo size={28} wordSize={16} />
+      </a>
+      <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:13px;padding:9px 18px;flex:none;">Book free consultation</a>
+    </div>
+  </div>
+
+  <main style="background:var(--canvas);">
+    <!-- HERO -->
+    <section class="grid-canvas" style="background:var(--hero-bg);border-bottom:1px solid var(--warm-line);">
+      <div style="max-width:880px;margin:0 auto;padding:84px 24px 64px;">
+        <a href={back.href} style="font-size:14px;font-weight:600;color:var(--ink);">&larr; {back.label}</a>
+        <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;color:var(--ink-deep);">{d.kicker}</span>
+        <h1 style="font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;margin:8px 0 0;color:var(--ink);">{d.title}</h1>
+        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;max-width:640px;">{d.lede}</p>
+      </div>
+    </section>
+
+    {isPlainMarkdown ? (
+      <Section>
+        <div class="post-prose"><slot /></div>
+      </Section>
+    ) : (
+      <slot />
+    )}
+
+    {d.faqs?.length && (
+      <section style="background:var(--canvas);">
+        <div style="max-width:760px;margin:0 auto;padding:72px 24px 16px;">
+          <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">{d.faqKicker}</span>
+          <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">{d.faqTitle}</h2>
+        </div>
+        <div class="faq-list" style="padding:16px 24px 8px;">
+          {d.faqs.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+          <p style="max-width:760px;margin:22px auto 0;padding:0 2px;font-size:16px;color:var(--ink-mute);text-align:left;">More of these on the <a href="/faq" style="font-weight:700;color:var(--ink);">questions founders actually ask</a>.</p>
+        </div>
+      </section>
+    )}
+
+    <!-- CLOSING CTA -->
+    <section style="background:var(--ink-deep);color:#fff;">
+      <div style="max-width:840px;margin:0 auto;padding:84px 24px;text-align:center;">
+        <span class="handwritten light" style="font-size:26px;display:block;margin-bottom:6px;">{d.closing.kicker}</span>
+        <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.8px;margin:0 auto;max-width:620px;">{d.closing.heading}</h2>
+        <p style="font-size:18px;line-height:1.55;color:var(--on-navy-mute);margin:18px auto 0;max-width:520px;text-align:center;">{d.closing.body}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;">
+          <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:17px;padding:16px 34px;">Book free consultation</a>
+          {d.closing.links.map((l) => (
+            <a href={l.href} style="font-size:15px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;align-self:center;">{l.label}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style is:global>
+  /* Markdown paragraphs inside a <Section>. Same values the hand-built pages
+     set inline: 18px body, 18px under the H2, 16px between paragraphs. */
+  .post-section > p,
+  .post-prose p,
+  .post-prose li {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-mute);
+    margin: 16px 0 0;
+  }
+  .post-section > h2 + p { margin-top: 18px; }
+  /* Bands that hold a card grid: a narrower lead-in that sits above the grid. */
+  .post-section--wide > p,
+  .post-section--wide > h2 + p { line-height: 1.6; max-width: 680px; margin: 16px 0 24px; }
+  .post-section a:not([class]),
+  .post-receipts a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .post-section strong { color: var(--ink-deep); }
+
+  /* Plain-Markdown posts: one column, H2s styled like the banded pages. */
+  .post-prose > :first-child { margin-top: 0; }
+  .post-prose h2 {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.6px;
+    margin: 56px 0 0;
+    color: var(--ink);
+  }
+  .post-prose h2 + p { margin-top: 18px; }
+  .post-prose h3 {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 36px 0 0;
+    color: var(--ink);
+  }
+  .post-prose ul,
+  .post-prose ol { margin: 16px 0 0; padding-left: 1.3em; }
+  .post-prose ul { list-style: disc; }
+  .post-prose ol { list-style: decimal; }
+  .post-prose li { margin-top: 8px; }
+  .post-prose li > p { margin: 0; }
+  .post-prose blockquote {
+    margin: 28px 0 0;
+    padding: 4px 0 4px 22px;
+    border-left: 3px solid var(--ink-deep);
+  }
+  .post-prose blockquote p { color: var(--ink-deep); font-weight: 600; }
+  .post-prose hr { border: 0; border-top: 1px solid var(--hairline); margin: 48px 0 0; }
+
+  @media (max-width: 900px) {
+    .post-prose h2 { font-size: 28px; margin-top: 44px; }
+  }
+</style>
