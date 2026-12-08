@@ -14,7 +14,7 @@ export async function getBlogPosts(): Promise<Post[]> {
 }
 
 /** Root-relative URL without a trailing slash, matching the site's existing links. */
-export const postHref = (post: Post) => `/${post.id}`;
+export const postHref = (post: Post) => `/${post.id}/`;
 
 /** YYYY-MM-DD, the form the schema and sitemap use. */
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
