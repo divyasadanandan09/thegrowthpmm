@@ -1,0 +1,28 @@
+---
+// Every post in src/content/posts/ is served at the site root: /<file name>/.
+import { render } from "astro:content";
+import PostLayout from "../layouts/PostLayout.astro";
+import Section from "../components/post/Section.astro";
+import Cards from "../components/post/Cards.astro";
+import Card from "../components/post/Card.astro";
+import Receipts from "../components/post/Receipts.astro";
+import Punch from "../components/post/Punch.astro";
+import { getPosts, type Post } from "../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // A post named like an existing page would be silently shadowed by it.
+  const taken = new Set(["index", "blog", "faq", "404", "sitemap.xml", "tools", "api"]);
+  for (const post of posts) {
+    if (taken.has(post.id)) throw new Error(`Post "${post.id}" collides with an existing page. Rename the file.`);
+  }
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+---
+
+<PostLayout post={post}>
+  <Content components={{ Section, Cards, Card, Receipts, Punch }} />
+</PostLayout>

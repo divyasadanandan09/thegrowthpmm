@@ -1,28 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
+import { getPosts, postHref } from "../lib/posts";
 const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 
-// Blog index. Add new entries to the top of this list (newest first).
-const posts = [
-  {
-    href: "/fractional-head-of-pmm",
-    tag: "Fractional PMM",
-    title: "The fractional Head of PMM, explained.",
-    excerpt:
-      "What the role actually is, the signs you need one, how it compares to a full-time hire, and what it costs.",
-  },
-  {
-    href: "/ai-product-marketing",
-    tag: "AI PMM",
-    title: "AI product marketing, minus the hype.",
-    excerpt:
-      "What AI actually changes in product marketing, the workflows worth running, and where AI quietly breaks your positioning.",
-  },
-];
+// Built from the posts collection (src/content/posts/), newest first by
+// `published`. Adding a post file is the only edit needed; drafts are skipped.
+const posts = (await getPosts()).map((post) => ({
+  href: postHref(post),
+  tag: post.data.tag,
+  title: post.data.title,
+  excerpt: post.data.excerpt,
+}));
 
-// Generated from the posts array above, so the markup and the visible list
-// cannot drift apart. Adding a post to that array is the only edit needed.
+// Generated from the same list as the cards, so the markup and the visible
+// list cannot drift apart.
 const blogSchema = {
   "@context": "https://schema.org",
   "@type": "Blog",

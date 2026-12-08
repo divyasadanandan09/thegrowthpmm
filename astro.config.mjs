@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
+import mdx from '@astrojs/mdx';
 import { loadEnv } from 'vite';
 
 // The Growth Audit quiz posts to an Apps Script webhook whose URL Astro inlines
@@ -51,6 +52,13 @@ export default defineConfig({
   // flight. It costs the cross-page CSS cache, which is a poor trade on a site
   // where most visitors read one page. 2026-08-05.
   build: { inlineStylesheets: "always" },
+  // Blog posts in src/content/posts/ may be .mdx so they can use the banded
+  // Section / Cards / Receipts components. See src/content.config.ts.
+  integrations: [mdx()],
+  // Smartypants off: it turns "--" and "---" into dashes, and the copy rules
+  // keep the site at zero em dashes. It would also curl apostrophes in post
+  // bodies while frontmatter and the .astro pages keep straight ones.
+  markdown: { smartypants: false },
   vite: {
     plugins: [tailwindcss()]
   }

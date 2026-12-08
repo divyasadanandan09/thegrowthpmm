@@ -1,0 +1,19 @@
+---
+// The proof card: a "Receipts" sticky tag, one bold claim, then a smaller note
+// (the element's content, written on one line). Every claim here must be one
+// the homepage can source. See reddit/discrepancies.md before adding numbers.
+interface Props {
+  claim: string;
+}
+const { claim } = Astro.props;
+---
+
+<section style="background:var(--blue-tint);">
+  <div style="max-width:880px;margin:0 auto;padding:64px 24px;">
+    <div class="post-receipts" style="background:#fff;border-radius:16px;padding:36px 40px;border:1px solid var(--hairline);">
+      <span class="sticky-tag gold" style="font-size:13px;padding:8px 16px;">Receipts</span>
+      <p style="font-size:20px;font-weight:700;line-height:1.4;margin:18px 0 0;color:var(--ink);">{claim}</p>
+      <p style="font-size:15px;color:var(--ink-mute);margin:12px 0 0;"><slot /></p>
+    </div>
+  </div>
+</section>
