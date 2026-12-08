@@ -15,7 +15,7 @@ closing:
   heading: "Want to know where your growth is breaking?"
   body: "The free Growth Audit takes a few minutes and sends you a written read of where growth is breaking. Or book a 20-minute call and we go through your numbers together."
   links:
-    - { href: "/#report", label: "Get the free Growth Audit" }
+    - { href: "/growth-audit/", label: "Get the free Growth Audit" }
 faqs:
   - q: "Why does growth slow down after product-market fit?"
     a: "Because the reason customers bought was carried by the founder and never written down. As the team grows, that reason gets retold by people who never heard it directly, the ideal customer widens, and the first channel saturates. The product still works, but nobody can repeat what made it grow."
@@ -102,7 +102,7 @@ If you want a quick read before doing the full exercise above, answer these five
 - **Two or three points:** the story has drifted. You probably have a few months before it shows up in the numbers, if it hasn't already.
 - **Four or five points:** the reason customers buy has stopped being anyone's job. That's the most common cause of a post-PMF stall, and it's fixable.
 
-For a fuller version, the [free Growth Audit](/#report) asks a longer set of questions about your funnel and sends you a written read of where growth is breaking.
+For a fuller version, the [free Growth Audit](/growth-audit/) asks a longer set of questions about your funnel and sends you a written read of where growth is breaking.
 
 ## The stall looks different at each stage
 
@@ -159,6 +159,6 @@ Each time, the reason customers bought was already there. Someone had to find it
 
 ## Where to go from here
 
-If the self-test scored three or more, start with the [free Growth Audit](/#report). It takes a few minutes and gives you a written read of where growth is breaking, which is a useful thing to have before talking to anyone, including me.
+If the self-test scored three or more, start with the [free Growth Audit](/growth-audit/). It takes a few minutes and gives you a written read of where growth is breaking, which is a useful thing to have before talking to anyone, including me.
 
 If you already know the story has drifted, the [Positioning Sprint](/#how-we-work) is where I start every engagement. It runs three to four weeks and ends with positioning your team signs off on, a message house, and a rewritten homepage hero you can ship that month. It's complete on its own if your team will run the rest.
