@@ -125,6 +125,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 </Layout>
 
 <script>
+  import { renderReport, printReport } from "../../scripts/visibility-report";
   const form = document.getElementById("vis-form") as HTMLFormElement;
   const errBox = document.getElementById("vis-error")!;
   const wait = document.getElementById("vis-wait")!;
@@ -182,86 +183,48 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
     errBox.hidden = false;
   }
 
-  const VERDICT: Record<string, [string, string]> = {
-    visible: ["You're on the list", "AI recommended you for every category question. Now check where you land and what it says about you."],
-    patchy: ["You're on some lists", "AI recommended you for some category questions and left you out of others."],
-    invisible: ["You're not on the list", "When buyers asked about your category, AI recommended other vendors. Your brand didn't come up."],
-  };
+  const ICON_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  const ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+
+  function actionsFor(data: any) {
+    const bar = el("div", "vr-actions");
+    const dl = el("button", "vr-btn is-primary");
+    dl.type = "button";
+    dl.innerHTML = ICON_DOWN;
+    dl.append(" Download PDF");
+    dl.addEventListener("click", () => {
+      track("tool_report_download", { tool: "ai_visibility" });
+      printReport();
+    });
+    bar.append(dl);
+    if (data.reportId) {
+      const url = `${location.origin}/tools/ai-visibility/report/?id=${encodeURIComponent(data.reportId)}`;
+      const share = el("button", "vr-btn");
+      share.type = "button";
+      share.innerHTML = ICON_LINK;
+      share.append(" Copy share link");
+      const done = el("p", "vr-copied");
+      share.addEventListener("click", async () => {
+        track("tool_report_share", { tool: "ai_visibility" });
+        if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+          navigator.share({ title: `AI visibility report: ${data.brand}`, url }).catch(() => {});
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          done.textContent = "Link copied. Anyone with it can see this report, but not your email.";
+        } catch {
+          done.textContent = url;
+        }
+      });
+      bar.append(share, done);
+    }
+    if (data.emailing) bar.append(el("p", "vr-copied", "A copy is on its way to your inbox too."));
+    return bar;
+  }
 
   function render(data: any) {
-    out.replaceChildren();
-    const card = el("div", "tool-card");
-    const [title, blurb] = VERDICT[data.verdict] || ["Result", ""];
-    const band = el("span", "tool-band" + (data.verdict === "visible" ? "" : " is-low"), title);
-    card.append(band);
-    const h = el("h2", "", `${data.brand} came up in ${data.categoryHits} of ${data.categoryTotal} category questions.`);
-    h.style.cssText = "font-size:28px;font-weight:800;line-height:1.2;margin:14px 0 0;";
-    card.append(h);
-    const p = el("p", "", blurb);
-    p.style.cssText = "font-size:16px;color:var(--ink-mute);margin:10px 0 0;";
-    card.append(p);
-    if (data.emailing) {
-      const m = el("p", "", "A copy of these results is on its way to your inbox too.");
-      m.style.cssText = "font-size:14px;color:var(--ink-mute);margin:8px 0 0;";
-      card.append(m);
-    }
-    const cited = el(
-      "p",
-      "",
-      data.ownDomainCited > 0
-        ? `${data.domain} was used as a source ${data.ownDomainCited} time${data.ownDomainCited === 1 ? "" : "s"}.`
-        : `${data.domain} wasn't one of the sources. AI built its answer from other sites.`
-    );
-    cited.style.cssText = "font-size:16px;font-weight:600;color:var(--ink);margin:10px 0 0;";
-    card.append(cited);
-
-    const qs = el("div");
-    qs.style.marginTop = "24px";
-    for (const r of data.results) {
-      const q = el("div", "tool-q");
-      const head = el("div", "tool-q-head");
-      head.append(el("p", "tool-q-question", r.question));
-      head.append(
-        el("span", `tool-chip ${r.mentioned ? "is-yes" : "is-no"}`, r.mentioned ? (r.position ? `Named #${r.position}` : "Named") : "Not named")
-      );
-      q.append(head);
-      if (r.vendors?.length) {
-        const ul = el("ul", "tool-vendors");
-        r.vendors.slice(0, 10).forEach((v: string) => {
-          const isYou = v.toLowerCase().includes(String(data.brand).toLowerCase());
-          ul.append(el("li", isYou ? "is-you" : "", v));
-        });
-        q.append(ul);
-      }
-      q.append(el("p", "tool-q-answer", r.answer));
-      qs.append(q);
-    }
-    card.append(qs);
-
-    if (data.sources?.length) {
-      const s = el("details", "tool-sources");
-      s.append(el("summary", "", `Sources the AI read (${data.sources.length})`));
-      const ul = el("ul");
-      ul.style.cssText = "margin:8px 0 0;padding-left:18px;";
-      data.sources.forEach((src: any) => {
-        const li = el("li");
-        const a = el("a", "", src.title || src.url);
-        try {
-          const u = new URL(src.url);
-          if (u.protocol === "https:" || u.protocol === "http:") {
-            a.href = u.href;
-            a.target = "_blank";
-            a.rel = "noopener nofollow";
-          }
-        } catch {}
-        li.append(a);
-        ul.append(li);
-      });
-      s.append(ul);
-      card.append(s);
-    }
-
-    out.append(card);
+    renderReport(out, data, { actions: actionsFor(data) });
     out.hidden = false;
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   }

@@ -5,11 +5,13 @@ import ConsentBanner from "../components/ConsentBanner.astro";
 export interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = "The Growth PMM | Fractional Head of PMM",
   description = "The first Product Marketing leader you bring in before you hire a full-time one. I help post-PMF startups build the positioning, messaging, and GTM that turn early traction into scalable growth.",
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -80,6 +82,7 @@ const entitySchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />

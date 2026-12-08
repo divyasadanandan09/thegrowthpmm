@@ -161,6 +161,19 @@ function normaliseDomain(raw) {
   }
 }
 
+const REPORT_TTL_DAYS = 180;
+
+// GET /api/visibility/report?id=...: a saved report, for the share link.
+async function handleReport(request, env) {
+  const id = new URL(request.url).searchParams.get("id") || "";
+  if (!/^[a-f0-9]{32}$/.test(id)) return fail(404, "not_found", "That report link isn't valid.");
+  const report = await env.TOOLS_KV.get(`report:${id}`, "json");
+  if (!report) return fail(404, "not_found", "This report has expired or doesn't exist. Reports are kept for 180 days.");
+  return new Response(JSON.stringify({ ok: true, reportId: id, ...report }), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", "x-robots-tag": "noindex" },
+  });
+}
+
 // GET /api/visibility: tells the page whether results will also be emailed,
 // so it never promises an email the server won't send.
 async function handleVisibilityConfig(request, env) {
@@ -209,10 +222,21 @@ async function handleVisibility(request, env, ctx) {
   // visitor's connection drops (a phone locking, a flaky network). The emailed
   // copy is the point of that: it still lands when the page can't show it.
   const emailing = resultsEmailEnabled(env);
-  const job = runVisibilityCheck(env, { brand, domain, category, audience });
+  // Shareable report: an unguessable id, no email address in it, kept 180 days.
+  const reportId = crypto.randomUUID().replace(/-/g, "");
+  const reportUrl = `${new URL(request.url).origin}/tools/ai-visibility/report/?id=${reportId}`;
+  const job = runVisibilityCheck(env, { brand, domain, category, audience }).then(async (result) => {
+    const { usage, model, ...publicResult } = result;
+    await env.TOOLS_KV.put(
+      `report:${reportId}`,
+      JSON.stringify({ brand, domain, category, createdAt: new Date().toISOString(), ...publicResult }),
+      { expirationTtl: REPORT_TTL_DAYS * 86_400 }
+    );
+    return result;
+  });
   const followUp = job.then(async (result) => {
     const ts = new Date().toISOString();
-    const sent = await emailVisibilityResult(env, { email, brand, domain, category, result });
+    const sent = await emailVisibilityResult(env, { email, brand, domain, category, result, reportUrl });
     // Lead record. Kept 400 days; export via /api/admin/leads.
     const lead = {
       ts,
@@ -242,8 +266,8 @@ async function handleVisibility(request, env, ctx) {
     return fail(502, "check_failed", "The check didn't complete, and it hasn't counted against your free run. Try again in a minute.");
   }
 
-  const { usage, ...publicResult } = result;
-  return json({ ok: true, brand, domain, category, emailing, ...publicResult });
+  const { usage, model, ...publicResult } = result;
+  return json({ ok: true, brand, domain, category, emailing, reportId, ...publicResult });
 }
 
 // ---------------------------------------------------------------------------
@@ -318,5 +342,6 @@ export function route(handler, { post = false } = {}) {
 export const messagingScore = route(handleMessagingScore, { post: true });
 export const visibility = route(handleVisibility, { post: true });
 export const visibilityConfig = route(handleVisibilityConfig);
+export const report = route(handleReport);
 export const usage = route(handleUsage);
 export const leads = route(handleLeads);

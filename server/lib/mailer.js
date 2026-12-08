@@ -8,7 +8,7 @@ export function resultsEmailEnabled(env) {
   return Boolean(env.VISIBILITY_EMAIL_SECRET && env.PUBLIC_AUDIT_ENDPOINT);
 }
 
-export async function emailVisibilityResult(env, { email, brand, domain, category, result }, fetchImpl = fetch) {
+export async function emailVisibilityResult(env, { email, brand, domain, category, result, reportUrl }, fetchImpl = fetch) {
   if (!resultsEmailEnabled(env)) return { emailed: false, reason: "off" };
   const payload = {
     type: "visibility",
@@ -17,6 +17,7 @@ export async function emailVisibilityResult(env, { email, brand, domain, categor
     brand,
     domain,
     category,
+    reportUrl: reportUrl || null,
     verdict: result.verdict,
     categoryHits: result.categoryHits,
     categoryTotal: result.categoryTotal,

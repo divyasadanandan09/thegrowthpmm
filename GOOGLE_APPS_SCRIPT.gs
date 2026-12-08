@@ -376,6 +376,8 @@ function buildVisibilityEmail(d) {
       '<p style="margin:8px 0 0;font-size:14px;color:#5f6470;line-height:1.5;">Named in ' + d.categoryHits + ' of ' + d.categoryTotal +
         ' buyer questions about ' + esc(d.category) + '. Your own site was cited ' + d.ownDomainCited + (d.ownDomainCited === 1 ? ' time.' : ' times.') + '</p>' +
       cards +
+      (/^https:\/\//.test(d.reportUrl || '') ?
+        '<p style="margin:22px 0 0;"><a href="' + esc(d.reportUrl) + '" style="font:700 15px Arial,sans-serif;color:#16180f;">See the full report, with every answer and source</a></p>' : '') +
       '<div style="text-align:center;margin:30px 0 0;">' +
         '<p style="margin:0 0 16px;font:600 15px Arial,sans-serif;color:#16180f;">Want to know what it takes to get recommended? That is a 20-minute conversation.</p>' +
         '<a href="' + BOOKING + '" style="display:inline-block;background:#DBFF00;color:#16180f;padding:15px 32px;border-radius:99px;text-decoration:none;font:700 16px Arial,sans-serif;">Book your free consultation</a>' +
@@ -390,6 +392,7 @@ function buildVisibilityEmail(d) {
     .concat(results.map(function (r) {
       return (r.mentioned ? '[Mentioned] ' : '[Not mentioned] ') + r.question + ((r.vendors || []).length ? '\n  Named: ' + r.vendors.slice(0, 8).join(', ') : '');
     }))
+    .concat(d.reportUrl ? ['', 'Full report: ' + d.reportUrl] : [])
     .concat(['', 'Book a free 20-minute consultation: ' + BOOKING, '', 'Divya Sadanandan, The Growth PMM']).join('\n');
 
   return { subject: 'Your AI visibility check: ' + d.brand, html: html, plain: plain };
