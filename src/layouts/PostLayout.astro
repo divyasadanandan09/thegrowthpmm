@@ -32,7 +32,9 @@ const faqSchema = d.faqs?.length
     }
   : null;
 
-const articleSchema = {
+const isPage = d.type === "page";
+
+const articleSchema = isPage ? null : {
   "@context": "https://schema.org",
   "@type": "Article",
   headline,
@@ -60,11 +62,16 @@ const articleSchema = {
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-    { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
-    { "@type": "ListItem", position: 3, name: headline },
-  ],
+  itemListElement: isPage
+    ? [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: headline },
+      ]
+    : [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
+        { "@type": "ListItem", position: 3, name: headline },
+      ],
 };
 
 // Keep definedTerm.description in sync with the page's opening definition.
@@ -73,8 +80,27 @@ const definedTermSchema = d.definedTerm
       "@context": "https://schema.org",
       "@type": "DefinedTerm",
       name: d.definedTerm.name,
+      ...(d.definedTerm.alternateName.length ? { alternateName: d.definedTerm.alternateName } : {}),
       description: d.definedTerm.description,
       inDefinedTermSet: { "@type": "DefinedTermSet", name: d.definedTerm.set },
+    }
+  : null;
+
+// Provider is the ProfessionalService node Layout.astro emits on every page.
+const serviceSchema = d.service
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: d.service.name,
+      ...(d.service.alternateName.length ? { alternateName: d.service.alternateName } : {}),
+      serviceType: d.service.serviceType,
+      description: d.service.description,
+      url,
+      provider: { "@id": `${SITE}/#thegrowthpmm` },
+      areaServed: ["India", "United States", "Worldwide"],
+      ...(d.service.offers.length
+        ? { offers: d.service.offers.map((o) => ({ "@type": "Offer", price: o.price, priceCurrency: o.priceCurrency })) }
+        : {}),
     }
   : null;
 
@@ -83,7 +109,8 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
 
 <Layout title={d.seoTitle} description={d.description}>
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+  {serviceSchema && <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />}
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   {definedTermSchema && <script type="application/ld+json" set:html={JSON.stringify(definedTermSchema)} />}
 

@@ -64,7 +64,27 @@ const posts = defineCollection({
       .default(CLOSING),
     // For pages whose first paragraph defines a category term.
     definedTerm: z
-      .object({ name: z.string(), description: z.string(), set: z.string() })
+      .object({
+        name: z.string(),
+        description: z.string(),
+        set: z.string(),
+        alternateName: z.array(z.string()).default([]),
+      })
+      .optional(),
+    // "page" is a service page that uses the post layout: served at the root
+    // and in the sitemap like a post, but kept off the /blog index, with no
+    // Article schema and a Home > page breadcrumb instead of Home > Blog > page.
+    type: z.enum(["post", "page"]).default("post"),
+    // Emits Service JSON-LD, provided by The Growth PMM. alternateName carries
+    // the synonyms buyers search for, so one page can own all of them.
+    service: z
+      .object({
+        name: z.string(),
+        alternateName: z.array(z.string()).default([]),
+        serviceType: z.string(),
+        description: z.string(),
+        offers: z.array(z.object({ price: z.string(), priceCurrency: z.string() })).default([]),
+      })
       .optional(),
     // Drafts build nowhere: no page, no blog card, no sitemap entry.
     draft: z.boolean().default(false),

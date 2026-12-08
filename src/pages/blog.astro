@@ -1,12 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
-import { getPosts, postHref } from "../lib/posts";
+import { getBlogPosts, postHref } from "../lib/posts";
 const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 
 // Built from the posts collection (src/content/posts/), newest first by
 // `published`. Adding a post file is the only edit needed; drafts are skipped.
-const posts = (await getPosts()).map((post) => ({
+const posts = (await getBlogPosts()).map((post) => ({
   href: postHref(post),
   tag: post.data.tag,
   title: post.data.title,
