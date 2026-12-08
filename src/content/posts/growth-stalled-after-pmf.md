@@ -147,7 +147,7 @@ Another useful lens is Sean Ellis's product-market fit survey. Ellis found, afte
 
 To be clear about the limits: if you're pre-revenue or still validating the core product, you don't need a product marketing leader yet. You need more customer conversations. If churn is high among customers who understood what they bought, fix the product first. And if you have several product lines and a quarterly launch cadence, the role is already a full-time job, and you should hire for it.
 
-The stretch in between, where the product works, customers renew, and growth has gone flat because nobody owns the story, is where a fractional Head of Product Marketing fits. I wrote more about that role in [the fractional Head of PMM, explained](/fractional-head-of-pmm/).
+The stretch in between, where the product works, customers renew, and growth has gone flat because nobody owns the story, is where a fractional Head of Product Marketing fits. I wrote more about that role in [the fractional Head of Product Marketing, explained](/fractional-head-of-product-marketing/).
 
 ## What I've seen work
 
