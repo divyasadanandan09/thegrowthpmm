@@ -57,7 +57,49 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
           <label class="tool-hp" aria-hidden="true">Company website <input name="company_website" type="text" tabindex="-1" autocomplete="off" /></label>
 
           <button type="submit" class="btn-navy tool-submit">Run my visibility check</button>
-          <p id="vis-wait" style="font-size:14px;color:var(--ink-mute);margin:12px 0 0;" hidden>Searching the web and asking three buyer questions. This takes 30 to 90 seconds, so keep this tab open.</p>
+          <div id="vis-wait" class="chase-box" hidden>
+            <div class="chase" aria-hidden="true">
+              <div class="chase-run">
+                <svg class="chase-pug" viewBox="0 0 104 72" width="104" height="72">
+                  <g class="pug-bob">
+                    <path class="pug-tail" d="M23 31c-5-6-2-13 4-12 5 1 4 7 0 7" />
+                    <g class="pug-legs-back"><path d="M30 48l-3 15" /><path d="M37 49l2 14" /></g>
+                    <g class="pug-legs-front"><path d="M60 49l-2 14" /><path d="M67 48l4 15" /></g>
+                    <ellipse class="pug-fill" cx="46" cy="40" rx="27" ry="14" />
+                    <path d="M40 31c3 3 9 3 12 0" class="pug-thin" />
+                    <circle class="pug-fill" cx="78" cy="29" r="14" />
+                    <path class="pug-dark" d="M70 18c-7-3-11 3-8 10 2-3 5-5 8-6z" />
+                    <ellipse class="pug-dark" cx="89" cy="34" rx="6" ry="7.5" />
+                    <circle cx="92.5" cy="30.5" r="1.4" fill="#fff" stroke="none" />
+                    <circle cx="83" cy="25" r="2.3" class="pug-ink" />
+                    <path d="M76 20c2-1.5 5-1.5 7 0M75 23.5c2-1 4-1 6 0" class="pug-thin" />
+                    <path d="M87 42c0 3 2 4 4 3" class="pug-tongue" />
+                  </g>
+                </svg>
+                <svg class="chase-trail" viewBox="0 0 120 40" width="120" height="40">
+                  <path d="M2 30c14 0 18-22 32-16s-4 22 12 20 16-24 34-20 12 14 38 6" />
+                </svg>
+                <svg class="chase-bee" viewBox="0 0 44 36" width="44" height="36">
+                  <g class="bee-bob">
+                    <ellipse class="bee-wing bee-wing-a" cx="18" cy="9" rx="6" ry="8" />
+                    <ellipse class="bee-wing bee-wing-b" cx="25" cy="10" rx="5" ry="7" />
+                    <path d="M7 22l-5 1" />
+                    <ellipse class="bee-body" cx="21" cy="22" rx="13" ry="9" />
+                    <path d="M16 14v16M23 13.5v17" />
+                    <circle cx="30" cy="20" r="1.4" class="pug-ink" />
+                    <path d="M33 14c2-4 5-5 7-4M31 13c0-4 2-6 4-6" class="pug-thin" />
+                  </g>
+                </svg>
+              </div>
+              <div class="chase-ground"></div>
+            </div>
+            <div class="chase-meta">
+              <p class="chase-time"><span id="vis-timer">0:00</span></p>
+              <p id="vis-wait-line" class="chase-line">Searching the web and asking three buyer questions. Most checks take 30 to 90 seconds.</p>
+            </div>
+            <p id="vis-inbox" class="chase-inbox" hidden></p>
+            <p id="vis-keep" class="chase-inbox">Keep this tab open and your results will show up right here.</p>
+          </div>
           <div id="vis-error" class="tool-error" role="alert" hidden></div>
         </form>
 
@@ -88,6 +130,42 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
   const wait = document.getElementById("vis-wait")!;
   const out = document.getElementById("vis-result")!;
   const submit = form.querySelector<HTMLButtonElement>(".tool-submit")!;
+  const timerEl = document.getElementById("vis-timer")!;
+  const waitLine = document.getElementById("vis-wait-line")!;
+  const inbox = document.getElementById("vis-inbox")!;
+  const keep = document.getElementById("vis-keep")!;
+
+  // Only promise an email when the server says it will send one.
+  let emailResults = false;
+  fetch("/api/visibility", { headers: { accept: "application/json" } })
+    .then((r) => r.json())
+    .then((d) => { emailResults = Boolean(d?.emailResults); })
+    .catch(() => {});
+
+  let tick: number | undefined;
+  function startWait(email: string) {
+    const started = Date.now();
+    timerEl.textContent = "0:00";
+    waitLine.textContent = "Searching the web and asking three buyer questions. Most checks take 30 to 90 seconds.";
+    if (emailResults) {
+      inbox.textContent = `Got something else to do? Go ahead. We'll also email the results to ${email}, so you can switch tabs and come back.`;
+      inbox.hidden = false;
+      keep.hidden = true;
+    } else {
+      inbox.hidden = true;
+      keep.hidden = false;
+    }
+    wait.hidden = false;
+    tick = window.setInterval(() => {
+      const s = Math.floor((Date.now() - started) / 1000);
+      timerEl.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      if (s === 95) waitLine.textContent = "Taking a little longer than usual. The pug hasn't given up, and neither have we.";
+    }, 1000);
+  }
+  function stopWait() {
+    window.clearInterval(tick);
+    wait.hidden = true;
+  }
 
   const track = (name: string, params: Record<string, unknown> = {}) =>
     (window as any).gtag?.("event", name, params);
@@ -122,6 +200,11 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
     const p = el("p", "", blurb);
     p.style.cssText = "font-size:16px;color:var(--ink-mute);margin:10px 0 0;";
     card.append(p);
+    if (data.emailing) {
+      const m = el("p", "", "A copy of these results is on its way to your inbox too.");
+      m.style.cssText = "font-size:14px;color:var(--ink-mute);margin:8px 0 0;";
+      card.append(m);
+    }
     const cited = el(
       "p",
       "",
@@ -193,7 +276,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 
     submit.disabled = true;
     submit.textContent = "Checking...";
-    wait.hidden = false;
+    startWait(payload.email);
     track("tool_start", { tool: "ai_visibility" });
     try {
       const res = await fetch("/api/visibility", {
@@ -208,7 +291,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
     } catch {
       showError("Couldn't reach the checker. Check your connection and try again.");
     } finally {
-      wait.hidden = true;
+      stopWait();
       submit.textContent = "Run my visibility check";
       submit.disabled = false;
     }

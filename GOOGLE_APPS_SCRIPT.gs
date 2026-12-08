@@ -82,6 +82,9 @@ function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
 
+    // AI visibility results arrive from the site's own server, not a browser.
+    if (data.type === 'visibility') return handleVisibilityEmail(data);
+
     var emailError = validateEmail(data.email);
     if (emailError) {
       return json({ ok: false, error: emailError });
@@ -276,4 +279,118 @@ function setupSheet() {
 function addEmailedColumn() {
   var cell = SpreadsheetApp.getActiveSheet().getRange(1, EMAILED_COL);
   if (!cell.getValue()) cell.setValue('Emailed');
+}
+
+// ---------------------------------------------------------------------------
+// AI visibility check results (added 2026-12-08)
+//
+// The /tools/ai-visibility page runs on Cloudflare. When a check finishes, the
+// site's server posts the results here and this emails them to the visitor.
+// Only the server knows VIS_SECRET (Project Settings > Script properties), so a
+// stranger who finds this URL can't make it send mail on Divya's behalf.
+// Rows go to a separate "Visibility" tab so the audit sheet stays untouched.
+// ---------------------------------------------------------------------------
+
+var VERDICT_COPY = {
+  visible: 'AI assistants already recommend you. Now the job is to stay there.',
+  patchy: 'AI assistants mention you sometimes, but not every time a buyer asks.',
+  invisible: 'When buyers ask AI assistants about your category, you are not in the answer yet.'
+};
+
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function handleVisibilityEmail(data) {
+  var secret = PropertiesService.getScriptProperties().getProperty('VIS_SECRET');
+  if (!secret || data.secret !== secret) return json({ ok: false, error: 'unauthorized' });
+
+  var emailError = validateEmail(data.email);
+  if (emailError) return json({ ok: false, error: emailError });
+  var email = data.email.trim();
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Visibility');
+  if (!sheet) {
+    sheet = ss.insertSheet('Visibility', ss.getNumSheets());
+    sheet.appendRow(['Timestamp', 'Email', 'Brand', 'Domain', 'Category', 'Verdict', 'Category hits', 'Emailed']);
+  }
+  sheet.appendRow([new Date(), email, data.brand, data.domain, data.category, data.verdict,
+    data.categoryHits + '/' + data.categoryTotal, 'sending']);
+  var row = sheet.getLastRow();
+
+  if (MailApp.getRemainingDailyQuota() < 2) {
+    sheet.getRange(row, 8).setValue('NOT SENT: quota exhausted');
+    return json({ ok: true, emailed: false, reason: 'quota' });
+  }
+
+  var built = buildVisibilityEmail(data);
+  try {
+    MailApp.sendEmail(email, built.subject, built.plain, {
+      name: 'The Growth PMM', replyTo: 'divya@thegrowthpmm.com', htmlBody: built.html
+    });
+  } catch (sendErr) {
+    console.error(sendErr);
+    sheet.getRange(row, 8).setValue('NOT SENT: ' + String(sendErr).slice(0, 200));
+    return json({ ok: true, emailed: false, reason: 'send_failed' });
+  }
+
+  var status = 'sent';
+  try {
+    MailApp.sendEmail(NOTIFY, 'AI visibility results emailed to ' + email, built.plain, {
+      name: 'The Growth PMM', replyTo: email, htmlBody: built.html
+    });
+  } catch (copyErr) {
+    console.error(copyErr);
+    status = 'sent, copy to Divya failed';
+  }
+  sheet.getRange(row, 8).setValue(status);
+  return json({ ok: true, emailed: true });
+}
+
+function buildVisibilityEmail(d) {
+  var results = (d.results || []).slice(0, 3);
+  var headline = d.verdict === 'visible' ? 'You showed up.' : d.verdict === 'patchy' ? 'You showed up some of the time.' : 'You did not show up.';
+  var label = 'font:700 11px Arial,sans-serif;color:#5f6470;letter-spacing:.8px;';
+
+  var cards = results.map(function (r) {
+    var chip = r.mentioned
+      ? '<span style="background:#DBFF00;color:#16180f;padding:3px 10px;border-radius:99px;font:700 12px Arial,sans-serif;">Mentioned' + (r.position ? ', #' + r.position : '') + '</span>'
+      : '<span style="background:#fbe3da;color:#cc4117;padding:3px 10px;border-radius:99px;font:700 12px Arial,sans-serif;">Not mentioned</span>';
+    var vendors = (r.vendors || []).slice(0, 8).map(esc).join(', ');
+    return '' +
+      '<div style="margin:16px 0 0;background:#f4f6fb;border-radius:12px;padding:18px;">' +
+        '<p style="margin:0 0 10px;">' + chip + '</p>' +
+        '<p style="margin:0;font:700 15px Arial,sans-serif;color:#16180f;line-height:1.45;">' + esc(r.question) + '</p>' +
+        (vendors ? '<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#5f6470;">Named: ' + vendors + '</p>' : '') +
+      '</div>';
+  }).join('');
+
+  var html = '' +
+  '<div style="background:#eef0f7;padding:32px 16px;">' +
+    '<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;padding:36px;font-family:Arial,sans-serif;">' +
+      '<p style="margin:0;' + label + '">YOUR AI VISIBILITY CHECK: ' + esc(String(d.brand).toUpperCase()) + '</p>' +
+      '<h1 style="margin:6px 0 0;font-size:32px;line-height:1.15;color:#16180f;">' + headline + '</h1>' +
+      '<p style="margin:12px 0 0;font:600 16px Arial,sans-serif;color:#16180f;line-height:1.5;">' + esc(VERDICT_COPY[d.verdict] || '') + '</p>' +
+      '<p style="margin:8px 0 0;font-size:14px;color:#5f6470;line-height:1.5;">Named in ' + d.categoryHits + ' of ' + d.categoryTotal +
+        ' buyer questions about ' + esc(d.category) + '. Your own site was cited ' + d.ownDomainCited + (d.ownDomainCited === 1 ? ' time.' : ' times.') + '</p>' +
+      cards +
+      '<div style="text-align:center;margin:30px 0 0;">' +
+        '<p style="margin:0 0 16px;font:600 15px Arial,sans-serif;color:#16180f;">Want to know what it takes to get recommended? That is a 20-minute conversation.</p>' +
+        '<a href="' + BOOKING + '" style="display:inline-block;background:#DBFF00;color:#16180f;padding:15px 32px;border-radius:99px;text-decoration:none;font:700 16px Arial,sans-serif;">Book your free consultation</a>' +
+      '</div>' +
+      '<p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #d6dcec;text-align:center;font-size:13px;color:#5f6470;">' +
+        'Divya Sadanandan, The Growth PMM<br>Reply here or write to divya@thegrowthpmm.com</p>' +
+    '</div>' +
+  '</div>';
+
+  var plain = ['Your AI visibility check: ' + d.brand, '', headline + ' ' + (VERDICT_COPY[d.verdict] || ''), '',
+    'Named in ' + d.categoryHits + ' of ' + d.categoryTotal + ' buyer questions about ' + d.category + '.', '']
+    .concat(results.map(function (r) {
+      return (r.mentioned ? '[Mentioned] ' : '[Not mentioned] ') + r.question + ((r.vendors || []).length ? '\n  Named: ' + r.vendors.slice(0, 8).join(', ') : '');
+    }))
+    .concat(['', 'Book a free 20-minute consultation: ' + BOOKING, '', 'Divya Sadanandan, The Growth PMM']).join('\n');
+
+  return { subject: 'Your AI visibility check: ' + d.brand, html: html, plain: plain };
 }

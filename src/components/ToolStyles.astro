@@ -65,4 +65,44 @@
     .tool-check-pts { grid-column:2; }
     .tool-score-num { font-size:56px; }
   }
+
+  /* AI visibility wait state: a line-drawn pug chasing a honeybee, plus a timer. */
+  .chase-box { margin-top:22px; padding:20px 22px 18px; border:1px solid var(--warm-line); border-radius:14px; background:#fff; }
+  .chase { position:relative; height:96px; overflow:hidden; }
+  .chase-ground { position:absolute; left:0; right:0; bottom:6px; border-top:1.5px dashed var(--warm-line); }
+  .chase-run { position:absolute; bottom:6px; left:0; display:flex; align-items:flex-end; gap:0; animation:chase-across 7s linear infinite; }
+  .chase svg { display:block; overflow:visible; fill:none; stroke:var(--ink-deep); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .chase .pug-fill { fill:#fff; }
+  .chase .pug-ink { fill:var(--ink-deep); stroke:none; }
+  .chase .pug-dark { fill:var(--ink-deep); }
+  .chase .pug-tongue { fill:#f4a3a3; stroke-width:1.4; }
+  .chase .pug-thin { stroke-width:1.5; }
+  .chase-pug { margin-bottom:-2px; }
+  .chase-trail { margin:0 -8px 40px -6px; }
+  .chase-trail path { stroke-width:1.5; stroke-dasharray:2 6; animation:chase-trail 0.8s linear infinite; }
+  .chase-bee { margin-bottom:46px; }
+  .chase .bee-body { fill:var(--navy); }
+  .chase .bee-wing { fill:#fff; stroke-width:1.6; transform-box:fill-box; transform-origin:50% 100%; animation:bee-flap 0.14s ease-in-out infinite alternate; }
+  .chase .bee-wing-b { animation-delay:0.07s; }
+  .bee-bob { animation:bee-bob 0.9s ease-in-out infinite alternate; }
+  .pug-bob { animation:pug-bob 0.36s ease-in-out infinite alternate; }
+  .pug-legs-front, .pug-legs-back { transform-box:fill-box; transform-origin:50% 0; animation:pug-legs 0.36s ease-in-out infinite alternate; }
+  .pug-legs-back { animation-direction:alternate-reverse; }
+  .pug-tail { transform-box:fill-box; transform-origin:100% 80%; animation:pug-wag 0.25s ease-in-out infinite alternate; }
+  @keyframes chase-across { from { transform:translateX(-300px); } to { transform:translateX(min(760px, 100vw)); } }
+  @keyframes chase-trail { to { stroke-dashoffset:-16; } }
+  @keyframes bee-flap { from { transform:scaleY(1); } to { transform:scaleY(0.35); } }
+  @keyframes bee-bob { from { transform:translateY(-6px); } to { transform:translateY(8px); } }
+  @keyframes pug-bob { from { transform:translateY(0); } to { transform:translateY(-4px); } }
+  @keyframes pug-legs { from { transform:rotate(-22deg); } to { transform:rotate(22deg); } }
+  @keyframes pug-wag { from { transform:rotate(-12deg); } to { transform:rotate(14deg); } }
+  .chase-meta { display:flex; align-items:baseline; gap:16px; margin-top:12px; }
+  .tool-card .chase-meta p, .tool-card .chase-box p { margin:0; text-align:left; }
+  .chase-time { font-family:var(--font-display); font-size:30px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; min-width:68px; }
+  .tool-card .chase-box .chase-line { font-size:14px; line-height:1.5; color:var(--ink-mute); }
+  .tool-card .chase-box .chase-inbox { margin-top:12px; padding-top:12px; border-top:1px solid var(--hairline); font-size:14px; line-height:1.5; color:var(--ink); }
+  @media (prefers-reduced-motion: reduce) {
+    .chase-run { animation:none; left:50%; transform:translateX(-50%); }
+    .chase *, .chase-run { animation:none !important; }
+  }
 </style>

@@ -27,6 +27,7 @@ import { reserveVisibilityRun, visibilityQuota, hitHourlyLimit, intVar } from ".
 import { normaliseEmail, checkEmailShape, domainHasMx } from "./lib/email.js";
 import { extractFromHtml, extractFromPaste, scoreMessaging } from "./tools/messaging-score.js";
 import { runVisibilityCheck } from "./tools/ai-visibility.js";
+import { emailVisibilityResult, resultsEmailEnabled } from "./lib/mailer.js";
 
 const MAX_BODY_BYTES = 8_000;
 
@@ -160,6 +161,12 @@ function normaliseDomain(raw) {
   }
 }
 
+// GET /api/visibility: tells the page whether results will also be emailed,
+// so it never promises an email the server won't send.
+async function handleVisibilityConfig(request, env) {
+  return json({ ok: true, emailResults: Boolean(env.ANTHROPIC_API_KEY) && resultsEmailEnabled(env) });
+}
+
 async function handleVisibility(request, env, ctx) {
   if (!env.ANTHROPIC_API_KEY) {
     return fail(503, "not_configured", "The AI visibility check isn't switched on yet. Try the messaging score instead.");
@@ -198,37 +205,45 @@ async function handleVisibility(request, env, ctx) {
     return fail(429, reservation.reason, messages[reservation.reason]);
   }
 
+  // The whole job runs under waitUntil so it keeps going for a while if the
+  // visitor's connection drops (a phone locking, a flaky network). The emailed
+  // copy is the point of that: it still lands when the page can't show it.
+  const emailing = resultsEmailEnabled(env);
+  const job = runVisibilityCheck(env, { brand, domain, category, audience });
+  const followUp = job.then(async (result) => {
+    const ts = new Date().toISOString();
+    const sent = await emailVisibilityResult(env, { email, brand, domain, category, result });
+    // Lead record. Kept 400 days; export via /api/admin/leads.
+    const lead = {
+      ts,
+      email,
+      brand,
+      domain,
+      category,
+      audience,
+      verdict: result.verdict,
+      categoryHits: `${result.categoryHits}/${result.categoryTotal}`,
+      ownDomainCited: result.ownDomainCited,
+      emailed: sent.emailed ? "sent" : sent.reason === "off" ? "off" : `NOT SENT: ${sent.reason}`,
+      usage: result.usage,
+    };
+    await env.TOOLS_KV.put(`lead:vis:${ts}:${crypto.randomUUID().slice(0, 8)}`, JSON.stringify(lead), {
+      expirationTtl: 400 * 86_400,
+    });
+  });
+  ctx.waitUntil(followUp.catch((err) => console.error("visibility follow-up failed", err?.message || err)));
+
   let result;
   try {
-    result = await runVisibilityCheck(env, { brand, domain, category, audience });
+    result = await job;
   } catch (err) {
     console.error("visibility check failed", err?.status || "", err?.message || err);
     ctx.waitUntil(reservation.release().catch(() => {}));
     return fail(502, "check_failed", "The check didn't complete, and it hasn't counted against your free run. Try again in a minute.");
   }
 
-  // Lead record. Kept 400 days; export via /api/admin/leads.
-  const ts = new Date().toISOString();
-  const lead = {
-    ts,
-    email,
-    brand,
-    domain,
-    category,
-    audience,
-    verdict: result.verdict,
-    categoryHits: `${result.categoryHits}/${result.categoryTotal}`,
-    ownDomainCited: result.ownDomainCited,
-    usage: result.usage,
-  };
-  ctx.waitUntil(
-    env.TOOLS_KV.put(`lead:vis:${ts}:${crypto.randomUUID().slice(0, 8)}`, JSON.stringify(lead), {
-      expirationTtl: 400 * 86_400,
-    })
-  );
-
   const { usage, ...publicResult } = result;
-  return json({ ok: true, brand, domain, category, ...publicResult });
+  return json({ ok: true, brand, domain, category, emailing, ...publicResult });
 }
 
 // ---------------------------------------------------------------------------
@@ -269,7 +284,7 @@ async function handleLeads(request, env) {
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
 
-  const cols = ["ts", "email", "brand", "domain", "category", "audience", "verdict", "categoryHits", "ownDomainCited", "usage"];
+  const cols = ["ts", "email", "brand", "domain", "category", "audience", "verdict", "categoryHits", "ownDomainCited", "emailed", "usage"];
   const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(","))].join("\n");
   return new Response(csv, {
     headers: {
@@ -302,5 +317,6 @@ export function route(handler, { post = false } = {}) {
 
 export const messagingScore = route(handleMessagingScore, { post: true });
 export const visibility = route(handleVisibility, { post: true });
+export const visibilityConfig = route(handleVisibilityConfig);
 export const usage = route(handleUsage);
 export const leads = route(handleLeads);

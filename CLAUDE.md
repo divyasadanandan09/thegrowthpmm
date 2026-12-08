@@ -123,6 +123,7 @@ Between 2026-08-04 and 2026-08-17 GA counted 7 `generate_lead` events from 3 use
 - `/tools/ai-visibility/`: grounded web search via the Anthropic API, work-email gated. **20 runs/month** (KV counter, settled), 1 per email, 2 per IP. The real money stop is the Anthropic Console spend limit: KV can overshoot by a run or two under a burst.
 - Bindings on the Pages project: `TOOLS_KV` (KV), secrets `ANTHROPIC_API_KEY` and `ADMIN_TOKEN`. Private usage page for Divya: `/api/admin/usage?key=<ADMIN_TOKEN>` (checks used/left, link to the leads CSV). **The remaining count is NOT shown to visitors** (Divya, 8 Dec 2026).
 - GA4: `tool_start` / `tool_run` events (param `tool`). Deliberately NOT key events, and they don't reuse `generate_lead`, which means a completed Growth Audit.
+- **Checking state (2026-12-08):** a line-drawn pug chasing a lime honeybee plus an elapsed timer, static under reduced motion. Results are also emailed via the Apps Script (`type: "visibility"` branch, gated by `VISIBILITY_EMAIL_SECRET` = script property `VIS_SECRET`). Copy says switch tabs, not close the tab (Workers cut work ~30s after disconnect). See `server/README.md`.
 - `npm run test:tools` runs the unit tests.
 
 ## Blog (added 2026-07-03)
