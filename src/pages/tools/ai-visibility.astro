@@ -1,0 +1,216 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Logo from "../../components/Logo.astro";
+import ToolStyles from "../../components/ToolStyles.astro";
+const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
+---
+
+<Layout
+  title="Free AI visibility check: does AI recommend you? | The Growth PMM"
+  description="Ask an AI assistant, grounded in live web search, the questions your buyers ask. See whether your brand comes up, where it ranks, and whether your own site is cited."
+>
+  <ToolStyles />
+
+  <div style="border-bottom:1px solid var(--hairline);background:#fff;">
+    <div style="max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <a href="/" style="display:flex;align-items:center;text-decoration:none;"><Logo size={28} wordSize={16} /></a>
+      <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:13px;padding:9px 18px;flex:none;">Book free consultation</a>
+    </div>
+  </div>
+
+  <main style="background:var(--canvas);">
+    <section class="grid-canvas" style="background:var(--hero-bg);border-bottom:1px solid var(--warm-line);">
+      <div style="max-width:760px;margin:0 auto;padding:72px 24px 56px;">
+        <span class="handwritten" style="font-size:26px;display:block;color:var(--ink-deep);">when buyers ask AI first</span>
+        <h1 style="font-size:48px;font-weight:800;line-height:1.08;letter-spacing:-1.2px;margin:8px 0 0;color:var(--ink);">Does AI recommend you?</h1>
+        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:18px 0 0;text-align:left;">Your buyers now ask an AI assistant for a shortlist before they ever reach your site. This check asks Claude, searching the live web, the questions they ask about your category. You see whether you make the list, where you land, and whether your own site is one of the sources.</p>
+      </div>
+    </section>
+
+    <section>
+      <div style="max-width:760px;margin:0 auto;padding:48px 24px 72px;">
+        <form id="vis-form" class="tool-card" novalidate>
+          <div class="tool-row">
+            <label class="tool-field">
+              <span>Brand or product name</span>
+              <input class="tool-input" name="brand" type="text" maxlength="60" autocomplete="organization" placeholder="Ledgerly" required />
+            </label>
+            <label class="tool-field">
+              <span>Website</span>
+              <input class="tool-input" name="domain" type="text" maxlength="200" inputmode="url" placeholder="ledgerly.io" required />
+            </label>
+          </div>
+          <label class="tool-field">
+            <span>What buyers call your category</span>
+            <input class="tool-input" name="category" type="text" maxlength="80" placeholder="month-end close software" required />
+            <small>Use the words a buyer would type into a search box.</small>
+          </label>
+          <label class="tool-field">
+            <span>Who it's for <em style="font-weight:400;font-style:normal;color:var(--ink-mute);">(optional)</em></span>
+            <input class="tool-input" name="audience" type="text" maxlength="80" placeholder="finance teams at B2B SaaS companies" />
+          </label>
+          <label class="tool-field">
+            <span>Work email</span>
+            <input class="tool-input" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@yourcompany.com" required />
+            <small>One free check per work email each month. Personal addresses can't run it.</small>
+          </label>
+          <label class="tool-hp" aria-hidden="true">Company website <input name="company_website" type="text" tabindex="-1" autocomplete="off" /></label>
+
+          <button type="submit" class="btn-navy tool-submit">Run my visibility check</button>
+          <p id="vis-wait" style="font-size:14px;color:var(--ink-mute);margin:12px 0 0;" hidden>Searching the web and asking three buyer questions. This takes 30 to 90 seconds, so keep this tab open.</p>
+          <div id="vis-error" class="tool-error" role="alert" hidden></div>
+        </form>
+
+        <div id="vis-result" style="margin-top:40px;" hidden aria-live="polite"></div>
+
+        <div style="margin-top:40px;">
+          <span class="handwritten" style="font-size:22px;display:block;color:var(--ink-deep);">what this does and doesn't cover</span>
+          <p style="font-size:15px;line-height:1.65;color:var(--ink-mute);margin:8px 0 0;text-align:left;">This is one AI assistant's answer, grounded in a live web search at the moment you run it. ChatGPT, Perplexity and Gemini search differently and will sometimes answer differently. Google's AI Overviews have no public API, so no tool can honestly claim to check them. Treat the result as a strong signal from one assistant.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:var(--ink-deep);color:#fff;">
+      <div style="max-width:760px;margin:0 auto;padding:72px 24px;text-align:center;">
+        <span class="handwritten light" style="font-size:26px;display:block;margin-bottom:6px;">not on the list?</span>
+        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:0;">AI repeats the clearest story on the web. Make it yours.</h2>
+        <p style="font-size:18px;line-height:1.55;color:var(--on-navy-mute);margin:16px auto 0;max-width:540px;text-align:center;">A 20-minute call, no pitch. You'll leave with a clear first move.</p>
+        <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:17px;padding:16px 34px;margin-top:26px;display:inline-block;">Book free consultation</a>
+        <p style="margin:18px 0 0;text-align:center;"><a href="/tools/messaging-score" style="font-size:15px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;">Or score your homepage messaging, free</a></p>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const form = document.getElementById("vis-form") as HTMLFormElement;
+  const errBox = document.getElementById("vis-error")!;
+  const wait = document.getElementById("vis-wait")!;
+  const out = document.getElementById("vis-result")!;
+  const submit = form.querySelector<HTMLButtonElement>(".tool-submit")!;
+
+  const track = (name: string, params: Record<string, unknown> = {}) =>
+    (window as any).gtag?.("event", name, params);
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function showError(msg: string) {
+    errBox.textContent = msg;
+    errBox.hidden = false;
+  }
+
+  const VERDICT: Record<string, [string, string]> = {
+    visible: ["You're on the list", "AI recommended you for every category question. Now check where you land and what it says about you."],
+    patchy: ["You're on some lists", "AI recommended you for some category questions and left you out of others."],
+    invisible: ["You're not on the list", "When buyers asked about your category, AI recommended other vendors. Your brand didn't come up."],
+  };
+
+  function render(data: any) {
+    out.replaceChildren();
+    const card = el("div", "tool-card");
+    const [title, blurb] = VERDICT[data.verdict] || ["Result", ""];
+    const band = el("span", "tool-band" + (data.verdict === "visible" ? "" : " is-low"), title);
+    card.append(band);
+    const h = el("h2", "", `${data.brand} came up in ${data.categoryHits} of ${data.categoryTotal} category questions.`);
+    h.style.cssText = "font-size:28px;font-weight:800;line-height:1.2;margin:14px 0 0;";
+    card.append(h);
+    const p = el("p", "", blurb);
+    p.style.cssText = "font-size:16px;color:var(--ink-mute);margin:10px 0 0;";
+    card.append(p);
+    const cited = el(
+      "p",
+      "",
+      data.ownDomainCited > 0
+        ? `${data.domain} was used as a source ${data.ownDomainCited} time${data.ownDomainCited === 1 ? "" : "s"}.`
+        : `${data.domain} wasn't one of the sources. AI built its answer from other sites.`
+    );
+    cited.style.cssText = "font-size:16px;font-weight:600;color:var(--ink);margin:10px 0 0;";
+    card.append(cited);
+
+    const qs = el("div");
+    qs.style.marginTop = "24px";
+    for (const r of data.results) {
+      const q = el("div", "tool-q");
+      const head = el("div", "tool-q-head");
+      head.append(el("p", "tool-q-question", r.question));
+      head.append(
+        el("span", `tool-chip ${r.mentioned ? "is-yes" : "is-no"}`, r.mentioned ? (r.position ? `Named #${r.position}` : "Named") : "Not named")
+      );
+      q.append(head);
+      if (r.vendors?.length) {
+        const ul = el("ul", "tool-vendors");
+        r.vendors.slice(0, 10).forEach((v: string) => {
+          const isYou = v.toLowerCase().includes(String(data.brand).toLowerCase());
+          ul.append(el("li", isYou ? "is-you" : "", v));
+        });
+        q.append(ul);
+      }
+      q.append(el("p", "tool-q-answer", r.answer));
+      qs.append(q);
+    }
+    card.append(qs);
+
+    if (data.sources?.length) {
+      const s = el("details", "tool-sources");
+      s.append(el("summary", "", `Sources the AI read (${data.sources.length})`));
+      const ul = el("ul");
+      ul.style.cssText = "margin:8px 0 0;padding-left:18px;";
+      data.sources.forEach((src: any) => {
+        const li = el("li");
+        const a = el("a", "", src.title || src.url);
+        try {
+          const u = new URL(src.url);
+          if (u.protocol === "https:" || u.protocol === "http:") {
+            a.href = u.href;
+            a.target = "_blank";
+            a.rel = "noopener nofollow";
+          }
+        } catch {}
+        li.append(a);
+        ul.append(li);
+      });
+      s.append(ul);
+      card.append(s);
+    }
+
+    out.append(card);
+    out.hidden = false;
+    out.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errBox.hidden = true;
+    const fd = new FormData(form);
+    const payload = Object.fromEntries(["brand", "domain", "category", "audience", "email", "company_website"].map((k) => [k, String(fd.get(k) || "").trim()]));
+    if (!payload.brand || !payload.domain || !payload.category) return showError("Fill in your brand, website and category.");
+    if (!payload.email) return showError("Enter your work email.");
+
+    submit.disabled = true;
+    submit.textContent = "Checking...";
+    wait.hidden = false;
+    track("tool_start", { tool: "ai_visibility" });
+    try {
+      const res = await fetch("/api/visibility", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({ ok: false, message: "Something went wrong. Try again." }));
+      if (!data.ok) return showError(data.message || "Something went wrong. Try again.");
+      render(data);
+      track("tool_run", { tool: "ai_visibility", verdict: data.verdict });
+    } catch {
+      showError("Couldn't reach the checker. Check your connection and try again.");
+    } finally {
+      wait.hidden = true;
+      submit.textContent = "Run my visibility check";
+      submit.disabled = false;
+    }
+  });
+</script>

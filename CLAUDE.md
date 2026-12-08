@@ -117,6 +117,14 @@ Between 2026-08-04 and 2026-08-17 GA counted 7 `generate_lead` events from 3 use
 - **Diagnostic trap:** `curl -L -X POST` against the `/exec` URL returns 405 and a Drive "unable to open the file" page. That is a curl artifact on Google's redirect hop, not an outage — the browser's `fetch` follows it fine. Apps Script **Executions** is the authority on whether the script ran. The script defines only `doPost`, so GET probes always log as Failed and mean nothing.
 - Every delivered audit is now copied to Divya, subject `Audit report emailed to <address>`. See `GOOGLE_APPS_SCRIPT_SETUP.md`.
 
+## Free tools (added 2026-12-07)
+- **Deployment: the site is a Cloudflare Pages project, not a Worker.** `wrangler.jsonc` is not read by anything that deploys; don't add a `main` to it. The API is **Pages Functions** in `functions/api/`, thin wrappers over `server/handlers.js`, shipped by the same git push as the site. Setup, bindings and limits: `server/README.md`.
+- `/tools/messaging-score/`: rule-based hero score, no model calls. Fetching a visitor's URL goes ONLY through `server/lib/safe-fetch.js` (SSRF guards, redirect re-checks, 1 MB cap, 8 s deadline).
+- `/tools/ai-visibility/`: grounded web search via the Anthropic API, work-email gated. **20 runs/month** (KV counter, settled), 1 per email, 2 per IP. The real money stop is the Anthropic Console spend limit: KV can overshoot by a run or two under a burst.
+- Bindings on the Pages project: `TOOLS_KV` (KV), secrets `ANTHROPIC_API_KEY` and `ADMIN_TOKEN`. Private usage page for Divya: `/api/admin/usage?key=<ADMIN_TOKEN>` (checks used/left, link to the leads CSV). **The remaining count is NOT shown to visitors** (Divya, 8 Dec 2026).
+- GA4: `tool_start` / `tool_run` events (param `tool`). Deliberately NOT key events, and they don't reuse `generate_lead`, which means a completed Growth Audit.
+- `npm run test:tools` runs the unit tests.
+
 ## Blog (added 2026-07-03, content collection since 2026-12-07)
 - **A new post is one file in `src/content/posts/`.** `<slug>.md` (or `.mdx`) is served at the **site root**, `/<slug>/`, not `/blog/<slug>/`, because the pillars already ranked at root URLs and the SEO plan links that way. How-to and the full frontmatter list: `src/content/posts/_README.md` (files starting `_` are ignored). Schema: `src/content.config.ts`.
 - `src/pages/[slug].astro` renders every post through `src/layouts/PostLayout.astro` (top bar, hero, body, FAQ accordion, closing band, Article + BreadcrumbList + optional FAQPage / DefinedTerm JSON-LD). The `/blog` index (`blog.astro`) and the sitemap both build from the collection, newest `published` first. `draft: true` keeps a post out of all three.
