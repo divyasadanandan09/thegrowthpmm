@@ -7,9 +7,13 @@
 //
 // Routes:
 //   POST /api/messaging-score        rule-based homepage score, no model calls
-//   GET  /api/visibility/quota       { limit, used, remaining, resetsOn }
 //   POST /api/visibility             AI visibility check, work-email gated
-//   GET  /api/admin/leads            CSV of visibility-check leads (Bearer ADMIN_TOKEN)
+//   GET  /api/admin/usage?key=...    private page for Divya: checks used/left this month
+//   GET  /api/admin/leads?key=...    CSV of visibility-check leads
+//
+// The remaining-checks count is deliberately NOT shown to visitors (Divya,
+// 8 Dec 2026). Only the admin page shows it. Admin routes take ADMIN_TOKEN as
+// a Bearer header or as ?key= so the page can be bookmarked in a browser.
 //
 // Bindings on the Pages project (Settings > Bindings / Variables and secrets):
 //   TOOLS_KV            KV namespace (required)
@@ -120,10 +124,27 @@ async function handleMessagingScore(request, env) {
 
 // ---------------------------------------------------------------------------
 
-async function handleQuota(env) {
-  return json({ ok: true, ...(await visibilityQuota(env)) }, 200, {
-    // KV reads are cached at the edge for up to 60s anyway.
-    "cache-control": "no-store",
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+async function handleUsage(request, env) {
+  const key = adminKey(request, env);
+  if (!key) return fail(401, "unauthorized", "Not authorised.");
+  const q = await visibilityQuota(env);
+  const resets = new Date(`${q.resetsOn}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Free tools usage</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:48px auto;padding:0 20px;color:#16180f}
+.big{font-size:56px;font-weight:800;line-height:1}small{color:#5f6470}a{color:#16180f}</style></head><body>
+<h1>AI visibility check, this month</h1>
+<p class="big">${q.remaining} <small>of ${q.limit} left</small></p>
+<p>${q.used} used so far. The count goes back to ${q.limit} on ${escapeHtml(resets)}.</p>
+<p><a href="/api/admin/leads?key=${encodeURIComponent(key)}">Download everyone who ran a check (CSV)</a></p>
+<p><small>Private page. Anyone with this link can see these numbers, so don't share it.</small></p>
+</body></html>`;
+  return new Response(html, {
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" },
   });
 }
 
@@ -170,11 +191,11 @@ async function handleVisibility(request, env, ctx) {
   const reservation = await reserveVisibilityRun(env, { email, ip: clientIp(request) });
   if (!reservation.ok) {
     const messages = {
-      monthly_cap: `All ${reservation.quota.limit} free checks for this month are used. They reset on ${reservation.quota.resetsOn}.`,
+      monthly_cap: "Free checks are paused for the rest of this month. They're back on the 1st. Want an answer sooner? Book a free consultation.",
       per_email: "You've already run your free check this month. Want the deeper version? Book a free consultation.",
       per_ip: "This network has already used its free checks this month.",
     };
-    return fail(429, reservation.reason, messages[reservation.reason], { quota: reservation.quota });
+    return fail(429, reservation.reason, messages[reservation.reason]);
   }
 
   let result;
@@ -207,7 +228,7 @@ async function handleVisibility(request, env, ctx) {
   );
 
   const { usage, ...publicResult } = result;
-  return json({ ok: true, brand, domain, category, ...publicResult, quota: reservation.quota });
+  return json({ ok: true, brand, domain, category, ...publicResult });
 }
 
 // ---------------------------------------------------------------------------
@@ -229,12 +250,16 @@ function csvCell(v) {
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
-async function handleLeads(request, env) {
+// Returns the verified admin key, or null.
+function adminKey(request, env) {
   const auth = request.headers.get("authorization") || "";
-  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  if (!env.ADMIN_TOKEN || !token || !timingSafeEqual(token, env.ADMIN_TOKEN)) {
-    return fail(401, "unauthorized", "Not authorised.");
-  }
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : new URL(request.url).searchParams.get("key") || "";
+  if (!env.ADMIN_TOKEN || !token || !timingSafeEqual(token, env.ADMIN_TOKEN)) return null;
+  return token;
+}
+
+async function handleLeads(request, env) {
+  if (!adminKey(request, env)) return fail(401, "unauthorized", "Not authorised.");
   const rows = [];
   let cursor;
   do {
@@ -277,5 +302,5 @@ export function route(handler, { post = false } = {}) {
 
 export const messagingScore = route(handleMessagingScore, { post: true });
 export const visibility = route(handleVisibility, { post: true });
-export const visibilityQuotaRoute = route((req, env) => handleQuota(env));
+export const usage = route(handleUsage);
 export const leads = route(handleLeads);

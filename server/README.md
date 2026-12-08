@@ -5,9 +5,9 @@ Two tools, served from the same Pages project and the same git push as the site:
 | Page | Endpoint | Cost |
 |---|---|---|
 | `/tools/messaging-score/` | `POST /api/messaging-score` | none: rule-based, no model calls |
-| `/tools/ai-visibility/` | `GET /api/visibility/quota`, `POST /api/visibility` | Anthropic API, capped at 20 runs a month |
+| `/tools/ai-visibility/` | `POST /api/visibility` | Anthropic API, capped at 20 runs a month |
 
-Lead export: `GET /api/admin/leads` with `Authorization: Bearer <ADMIN_TOKEN>` returns a CSV.
+Private, for Divya only: `/api/admin/usage?key=<ADMIN_TOKEN>` shows checks used and left this month, with a link to `/api/admin/leads?key=<ADMIN_TOKEN>` (CSV of everyone who ran a check). Visitors never see the count (Divya, 8 Dec 2026).
 
 ## Layout
 
@@ -35,7 +35,7 @@ Optional plain variables, with their defaults: `VISIBILITY_MONTHLY_CAP` 20, `VIS
 
 ## Limits
 
-- **Monthly cap:** 20 visibility runs per calendar month (UTC), shared by everyone. The page shows "N of 20 free checks left this month".
+- **Monthly cap:** 20 visibility runs per calendar month (UTC), shared by everyone. Only the private usage page shows the count; at zero, visitors see "paused for the rest of this month".
 - **Per email:** 1 run a month. **Per IP:** 2 runs a month. Both are stored as SHA-256 hashes, not raw addresses.
 - A run is counted *before* the model is called, and given back if the call fails, so a failed run never costs the visitor their check.
 - **Messaging score:** 20 checks per IP per hour, because each one fetches a third-party page.

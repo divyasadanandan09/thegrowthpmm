@@ -24,7 +24,6 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
         <span class="handwritten" style="font-size:26px;display:block;color:var(--ink-deep);">when buyers ask AI first</span>
         <h1 style="font-size:48px;font-weight:800;line-height:1.08;letter-spacing:-1.2px;margin:8px 0 0;color:var(--ink);">Does AI recommend you?</h1>
         <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:18px 0 0;text-align:left;">Your buyers now ask an AI assistant for a shortlist before they ever reach your site. This check asks Claude, searching the live web, the questions they ask about your category. You see whether you make the list, where you land, and whether your own site is one of the sources.</p>
-        <p style="margin:22px 0 0;"><span id="vis-quota" class="tool-quota" hidden></span></p>
       </div>
     </section>
 
@@ -88,33 +87,10 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
   const errBox = document.getElementById("vis-error")!;
   const wait = document.getElementById("vis-wait")!;
   const out = document.getElementById("vis-result")!;
-  const quotaEl = document.getElementById("vis-quota")!;
   const submit = form.querySelector<HTMLButtonElement>(".tool-submit")!;
 
   const track = (name: string, params: Record<string, unknown> = {}) =>
     (window as any).gtag?.("event", name, params);
-
-  type Quota = { limit: number; remaining: number; resetsOn: string };
-
-  function formatDate(iso: string) {
-    const d = new Date(`${iso}T00:00:00Z`);
-    return d.toLocaleDateString(undefined, { day: "numeric", month: "long", timeZone: "UTC" });
-  }
-
-  function showQuota(q: Quota) {
-    quotaEl.hidden = false;
-    quotaEl.classList.toggle("is-empty", q.remaining === 0);
-    quotaEl.textContent =
-      q.remaining === 0
-        ? `All ${q.limit} free checks are used this month. More on ${formatDate(q.resetsOn)}.`
-        : `${q.remaining} of ${q.limit} free checks left this month`;
-    submit.disabled = q.remaining === 0;
-  }
-
-  fetch("/api/visibility/quota", { headers: { accept: "application/json" } })
-    .then((r) => r.json())
-    .then((q) => q.ok && showQuota(q))
-    .catch(() => {});
 
   function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
     const n = document.createElement(tag);
@@ -226,7 +202,6 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({ ok: false, message: "Something went wrong. Try again." }));
-      if (data.quota) showQuota(data.quota);
       if (!data.ok) return showError(data.message || "Something went wrong. Try again.");
       render(data);
       track("tool_run", { tool: "ai_visibility", verdict: data.verdict });
@@ -235,7 +210,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
     } finally {
       wait.hidden = true;
       submit.textContent = "Run my visibility check";
-      if (!quotaEl.classList.contains("is-empty")) submit.disabled = false;
+      submit.disabled = false;
     }
   });
 </script>
