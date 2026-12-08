@@ -1,0 +1,186 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Logo from "../../components/Logo.astro";
+import ToolStyles from "../../components/ToolStyles.astro";
+const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
+---
+
+<Layout
+  title="Free homepage messaging score | The Growth PMM"
+  description="Score your homepage hero in seconds. Eleven plain rules on headline, audience, outcome, proof and CTA, each with the fix. Free, no signup."
+>
+  <ToolStyles />
+
+  <div style="border-bottom:1px solid var(--hairline);background:#fff;">
+    <div style="max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <a href="/" style="display:flex;align-items:center;text-decoration:none;"><Logo size={28} wordSize={16} /></a>
+      <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:13px;padding:9px 18px;flex:none;">Book free consultation</a>
+    </div>
+  </div>
+
+  <main style="background:var(--canvas);">
+    <section class="grid-canvas" style="background:var(--hero-bg);border-bottom:1px solid var(--warm-line);">
+      <div style="max-width:760px;margin:0 auto;padding:72px 24px 56px;">
+        <span class="handwritten" style="font-size:26px;display:block;color:var(--ink-deep);">free tool, no signup</span>
+        <h1 style="font-size:48px;font-weight:800;line-height:1.08;letter-spacing:-1.2px;margin:8px 0 0;color:var(--ink);">Score your homepage messaging.</h1>
+        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:18px 0 0;text-align:left;">Paste your URL. You get a score out of 100 against eleven plain rules: is the headline short, does it name who it's for, does it promise an outcome, is there proof, does the button say what happens next. Every rule that misses comes with the fix.</p>
+      </div>
+    </section>
+
+    <section>
+      <div style="max-width:760px;margin:0 auto;padding:48px 24px 72px;">
+        <form id="ms-form" class="tool-card" novalidate>
+          <div class="tool-tabs" role="tablist" aria-label="How to check">
+            <button type="button" class="tool-tab" role="tab" aria-selected="true" data-mode="url">Check a URL</button>
+            <button type="button" class="tool-tab" role="tab" aria-selected="false" data-mode="paste">Paste copy</button>
+          </div>
+
+          <div data-panel="url">
+            <label class="tool-field">
+              <span>Homepage URL</span>
+              <input class="tool-input" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" />
+            </label>
+          </div>
+
+          <div data-panel="paste" hidden>
+            <label class="tool-field">
+              <span>Headline</span>
+              <input class="tool-input" name="headline" type="text" maxlength="300" placeholder="The biggest line on your homepage" />
+            </label>
+            <label class="tool-field">
+              <span>Subhead</span>
+              <textarea class="tool-input" name="subhead" maxlength="1000" placeholder="The sentence or two under it"></textarea>
+            </label>
+            <label class="tool-field">
+              <span>Main button text</span>
+              <input class="tool-input" name="cta" type="text" maxlength="80" placeholder="Book a demo" />
+            </label>
+          </div>
+
+          <button type="submit" class="btn-navy tool-submit">Score my messaging</button>
+          <div id="ms-error" class="tool-error" role="alert" hidden></div>
+        </form>
+
+        <div id="ms-result" style="margin-top:40px;" hidden aria-live="polite"></div>
+
+        <p style="font-size:15px;color:var(--ink-mute);margin:40px 0 0;text-align:left;">The score is rule-based, so it can tell you a headline is vague. It can't tell you whether it's the right story. A <a href={BOOKING} target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;">20-minute call</a> can. Curious whether AI assistants recommend you? Run the <a href="/tools/ai-visibility" style="color:var(--ink);font-weight:700;">AI visibility check</a>.</p>
+      </div>
+    </section>
+
+    <section style="background:var(--ink-deep);color:#fff;">
+      <div style="max-width:760px;margin:0 auto;padding:72px 24px;text-align:center;">
+        <span class="handwritten light" style="font-size:26px;display:block;margin-bottom:6px;">scored low?</span>
+        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:0;">Low scores usually start upstream, in positioning.</h2>
+        <p style="font-size:18px;line-height:1.55;color:var(--on-navy-mute);margin:16px auto 0;max-width:540px;text-align:center;">A 20-minute call, no pitch. You'll leave with a clear first move.</p>
+        <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:17px;padding:16px 34px;margin-top:26px;display:inline-block;">Book free consultation</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const form = document.getElementById("ms-form") as HTMLFormElement;
+  const errBox = document.getElementById("ms-error")!;
+  const out = document.getElementById("ms-result")!;
+  const submit = form.querySelector<HTMLButtonElement>(".tool-submit")!;
+  let mode: "url" | "paste" = "url";
+
+  const track = (name: string, params: Record<string, unknown> = {}) =>
+    (window as any).gtag?.("event", name, params);
+
+  form.querySelectorAll<HTMLButtonElement>(".tool-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      mode = tab.dataset.mode as "url" | "paste";
+      form.querySelectorAll<HTMLButtonElement>(".tool-tab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      form.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== mode));
+      errBox.hidden = true;
+    });
+  });
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function showError(msg: string) {
+    errBox.textContent = msg;
+    errBox.hidden = false;
+  }
+
+  function render(data: any) {
+    out.replaceChildren();
+    const head = el("div", "tool-card");
+    const row = el("div", "tool-score");
+    const num = el("div", "tool-score-num", String(data.score));
+    num.append(el("small", "", " / 100"));
+    row.append(num);
+    const meta = el("div");
+    const labels: Record<string, string> = { sharp: "Sharp", "clear-ish": "Clear-ish", vague: "Vague", lost: "Lost" };
+    meta.append(el("span", "tool-band" + (data.score < 60 ? " is-low" : ""), labels[data.band] || data.band));
+    if (data.extracted?.headline) {
+      const p = el("p", "", "");
+      p.style.cssText = "margin:10px 0 0;font-size:15px;color:var(--ink-mute);max-width:440px;";
+      p.textContent = `Headline read as: "${data.extracted.headline}"`;
+      meta.append(p);
+    }
+    row.append(meta);
+    head.append(row);
+
+    const list = el("ul", "tool-checks");
+    const icon: Record<string, string> = { pass: "✓", warn: "!", fail: "✗" };
+    for (const c of data.checks) {
+      const li = el("li", `tool-check is-${c.status}`);
+      li.append(el("span", "tool-check-icon", icon[c.status]));
+      const body = el("div");
+      body.append(el("p", "tool-check-label", c.label));
+      if (c.detail) body.append(el("p", "tool-check-detail", c.detail));
+      if (c.fix) body.append(el("p", "tool-check-fix", c.fix));
+      li.append(body);
+      li.append(el("span", "tool-check-pts", `${c.points}/${c.max}`));
+      list.append(li);
+    }
+    head.append(list);
+    out.append(head);
+    out.hidden = false;
+    out.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errBox.hidden = true;
+    const fd = new FormData(form);
+    const payload: Record<string, string> =
+      mode === "url"
+        ? { url: String(fd.get("url") || "").trim() }
+        : { headline: String(fd.get("headline") || ""), subhead: String(fd.get("subhead") || ""), cta: String(fd.get("cta") || "") };
+    if (mode === "url" && !payload.url) return showError("Enter your homepage URL.");
+    if (mode === "paste" && !payload.headline.trim()) return showError("Paste your headline.");
+
+    submit.disabled = true;
+    submit.textContent = mode === "url" ? "Reading your page..." : "Scoring...";
+    try {
+      const res = await fetch("/api/messaging-score", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({ ok: false, message: "Something went wrong. Try again." }));
+      if (!data.ok) {
+        showError(data.message || "Something went wrong. Try again.");
+        if (data.error === "no_headline" || data.error === "fetch_failed" || data.error === "timeout") {
+          (form.querySelector('[data-mode="paste"]') as HTMLButtonElement)?.focus();
+        }
+        return;
+      }
+      render(data);
+      track("tool_run", { tool: "messaging_score", mode, score: data.score });
+    } catch {
+      showError("Couldn't reach the scorer. Check your connection and try again.");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Score my messaging";
+    }
+  });
+</script>

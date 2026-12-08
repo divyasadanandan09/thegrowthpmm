@@ -12,7 +12,7 @@ import { getPosts, type Post } from "../lib/posts";
 export async function getStaticPaths() {
   const posts = await getPosts();
   // A post named like an existing page would be silently shadowed by it.
-  const taken = new Set(["index", "blog", "faq", "404", "sitemap.xml"]);
+  const taken = new Set(["index", "blog", "faq", "404", "sitemap.xml", "tools", "api"]);
   for (const post of posts) {
     if (taken.has(post.id)) throw new Error(`Post "${post.id}" collides with an existing page. Rename the file.`);
   }
