@@ -1,0 +1,63 @@
+---
+// Shared styles for the free tools pages (/tools/messaging-score,
+// /tools/ai-visibility). Global because the result markup is built in the
+// browser, where Astro's scoped class hashes would not reach it. Every class
+// is prefixed .tool- so nothing leaks into the rest of the site.
+---
+<style is:global>
+  .tool-card p, .tool-card li, .tool-error { text-align:left; }
+  .tool-card { background:#fff; border:1px solid var(--hairline); border-radius:18px; padding:32px; box-shadow:0 18px 40px rgba(22,24,15,.06); }
+  .tool-field { display:block; margin-top:18px; }
+  .tool-field > span { display:block; font-size:14px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .tool-field > small { display:block; font-size:13px; color:var(--ink-mute); margin-top:5px; }
+  .tool-input { width:100%; font:inherit; font-size:16px; padding:12px 14px; border:1.5px solid var(--warm-line); border-radius:10px; background:#fff; color:var(--ink); }
+  .tool-input:focus { outline:2px solid var(--ink-deep); outline-offset:1px; border-color:var(--ink-deep); }
+  textarea.tool-input { resize:vertical; min-height:72px; }
+  .tool-row { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+  .tool-tabs { display:inline-flex; gap:4px; padding:4px; background:var(--blue-tint); border-radius:999px; }
+  .tool-tab { font:inherit; font-size:14px; font-weight:700; border:0; background:transparent; color:var(--ink-mute); padding:8px 16px; border-radius:999px; cursor:pointer; }
+  .tool-tab[aria-selected="true"] { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(22,24,15,.12); }
+  .tool-submit { margin-top:24px; border:0; cursor:pointer; font-size:16px; padding:14px 28px; }
+  .tool-submit[disabled] { opacity:.55; cursor:progress; transform:none; }
+  .tool-error { margin-top:16px; padding:12px 14px; border-radius:10px; background:#fdeee8; color:#8a2c0d; font-size:15px; }
+  .tool-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+
+  .tool-score { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+  .tool-score-num { font-family:var(--font-display); font-size:72px; font-weight:800; line-height:1; color:var(--ink); }
+  .tool-score-num small { font-size:24px; color:var(--ink-mute); font-weight:700; }
+  .tool-band { display:inline-block; font-size:14px; font-weight:700; padding:6px 12px; border-radius:999px; background:var(--navy); color:var(--ink); }
+  .tool-band.is-low { background:var(--ink-deep); color:var(--navy); }
+  .tool-checks { list-style:none; padding:0; margin:28px 0 0; display:grid; gap:12px; }
+  .tool-check { display:grid; grid-template-columns:28px 1fr auto; gap:12px; align-items:start; padding:16px 18px; border:1px solid var(--hairline); border-radius:12px; background:#fff; }
+  .tool-check-icon { width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:800; }
+  .tool-check.is-pass .tool-check-icon { background:var(--navy); color:var(--ink); }
+  .tool-check.is-warn .tool-check-icon { background:#fff3cc; color:#7a5a00; }
+  .tool-check.is-fail .tool-check-icon { background:#fdeee8; color:#cc4117; }
+  .tool-check-label { font-weight:700; font-size:15px; color:var(--ink); margin:0; }
+  .tool-check-detail { font-size:14px; color:var(--ink-mute); margin:4px 0 0; line-height:1.5; overflow-wrap:anywhere; }
+  .tool-check-fix { font-size:14px; color:var(--ink); margin:6px 0 0; line-height:1.5; }
+  .tool-check-fix::before { content:"Fix: "; font-weight:700; }
+  .tool-check-pts { font-size:13px; font-weight:700; color:var(--ink-mute); white-space:nowrap; }
+
+  .tool-q { padding:18px 20px; border:1px solid var(--hairline); border-radius:12px; background:#fff; }
+  .tool-q + .tool-q { margin-top:12px; }
+  .tool-q-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .tool-q-question { font-weight:700; font-size:15px; margin:0; color:var(--ink); }
+  .tool-q-answer { font-size:14px; color:var(--ink-mute); line-height:1.6; margin:10px 0 0; }
+  .tool-chip { flex:none; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; white-space:nowrap; }
+  .tool-chip.is-yes { background:var(--navy); color:var(--ink); }
+  .tool-chip.is-no { background:#fdeee8; color:#8a2c0d; }
+  .tool-vendors { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding:0; list-style:none; }
+  .tool-vendors li { font-size:12px; padding:3px 9px; border-radius:6px; background:var(--blue-tint); color:var(--ink); }
+  .tool-vendors li.is-you { background:var(--ink-deep); color:var(--navy); font-weight:700; }
+  .tool-sources { font-size:13px; color:var(--ink-mute); margin-top:16px; }
+  .tool-sources a { color:var(--ink); overflow-wrap:anywhere; }
+
+  @media (max-width: 900px) {
+    .tool-card { padding:22px; }
+    .tool-row { grid-template-columns:1fr; }
+    .tool-check { grid-template-columns:24px 1fr; }
+    .tool-check-pts { grid-column:2; }
+    .tool-score-num { font-size:56px; }
+  }
+</style>

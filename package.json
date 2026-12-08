@@ -11,9 +11,11 @@
     "preview": "astro preview",
     "astro": "astro",
     "sync:audit-copy": "node scripts/sync-audit-copy.mjs",
-    "check:audit-copy": "node scripts/sync-audit-copy.mjs --check"
+    "check:audit-copy": "node scripts/sync-audit-copy.mjs --check",
+    "test:tools": "node --test server/test/*.test.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@tailwindcss/vite": "^4.3.1",
     "astro": "^6.4.7",
     "tailwindcss": "^4.3.1"
