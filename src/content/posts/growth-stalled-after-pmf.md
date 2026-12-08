@@ -161,4 +161,4 @@ Each time, the reason customers bought was already there. Someone had to find it
 
 If the self-test scored three or more, start with the [free Growth Audit](/#report). It takes a few minutes and gives you a written read of where growth is breaking, which is a useful thing to have before talking to anyone, including me.
 
-If you already know the story has drifted, the [Positioning Sprint](/#how-we-work) is where I start every engagement. It runs three to four weeks, costs ₹4 lakh in India, €4,000 in Europe, AED 16,500 in the UAE and US$4,500 elsewhere, and ends with positioning your team signs off on, a message house, and a rewritten homepage hero you can ship that month. It's complete on its own if your team will run the rest.
+If you already know the story has drifted, the [Positioning Sprint](/#how-we-work) is where I start every engagement. It runs three to four weeks and ends with positioning your team signs off on, a message house, and a rewritten homepage hero you can ship that month. It's complete on its own if your team will run the rest.
