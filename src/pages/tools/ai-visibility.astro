@@ -52,20 +52,62 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
           <label class="tool-field">
             <span>Work email</span>
             <input class="tool-input" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@yourcompany.com" required />
-            <small>One free check per work email each month. Personal addresses can't run it.</small>
+            <small>Use your work email. You get one free check a month.</small>
           </label>
           <label class="tool-hp" aria-hidden="true">Company website <input name="company_website" type="text" tabindex="-1" autocomplete="off" /></label>
 
           <button type="submit" class="btn-navy tool-submit">Run my visibility check</button>
-          <p id="vis-wait" style="font-size:14px;color:var(--ink-mute);margin:12px 0 0;" hidden>Searching the web and asking three buyer questions. This takes 30 to 90 seconds, so keep this tab open.</p>
+          <div id="vis-wait" class="chase-box" hidden>
+            <div class="chase" aria-hidden="true">
+              <div class="chase-run">
+                <svg class="chase-pug" viewBox="0 0 104 72" width="104" height="72">
+                  <g class="pug-bob">
+                    <path class="pug-tail" d="M23 31c-5-6-2-13 4-12 5 1 4 7 0 7" />
+                    <g class="pug-legs-back"><path d="M30 48l-3 15" /><path d="M37 49l2 14" /></g>
+                    <g class="pug-legs-front"><path d="M60 49l-2 14" /><path d="M67 48l4 15" /></g>
+                    <ellipse class="pug-fill" cx="46" cy="40" rx="27" ry="14" />
+                    <path d="M40 31c3 3 9 3 12 0" class="pug-thin" />
+                    <circle class="pug-fill" cx="78" cy="29" r="14" />
+                    <path class="pug-dark" d="M70 18c-7-3-11 3-8 10 2-3 5-5 8-6z" />
+                    <ellipse class="pug-dark" cx="89" cy="34" rx="6" ry="7.5" />
+                    <circle cx="92.5" cy="30.5" r="1.4" fill="#fff" stroke="none" />
+                    <circle cx="83" cy="25" r="2.3" class="pug-ink" />
+                    <path d="M76 20c2-1.5 5-1.5 7 0M75 23.5c2-1 4-1 6 0" class="pug-thin" />
+                    <path d="M87 42c0 3 2 4 4 3" class="pug-tongue" />
+                  </g>
+                </svg>
+                <svg class="chase-trail" viewBox="0 0 120 40" width="120" height="40">
+                  <path d="M2 30c14 0 18-22 32-16s-4 22 12 20 16-24 34-20 12 14 38 6" />
+                </svg>
+                <svg class="chase-bee" viewBox="0 0 44 36" width="44" height="36">
+                  <g class="bee-bob">
+                    <ellipse class="bee-wing bee-wing-a" cx="18" cy="9" rx="6" ry="8" />
+                    <ellipse class="bee-wing bee-wing-b" cx="25" cy="10" rx="5" ry="7" />
+                    <path d="M7 22l-5 1" />
+                    <ellipse class="bee-body" cx="21" cy="22" rx="13" ry="9" />
+                    <path d="M16 14v16M23 13.5v17" />
+                    <circle cx="30" cy="20" r="1.4" class="pug-ink" />
+                    <path d="M33 14c2-4 5-5 7-4M31 13c0-4 2-6 4-6" class="pug-thin" />
+                  </g>
+                </svg>
+              </div>
+              <div class="chase-ground"></div>
+            </div>
+            <div class="chase-meta">
+              <p class="chase-time"><span id="vis-timer">0:00</span></p>
+              <p id="vis-wait-line" class="chase-line">Searching the web and asking three buyer questions. Most checks take 30 to 90 seconds.</p>
+            </div>
+            <p id="vis-inbox" class="chase-inbox" hidden></p>
+            <p id="vis-keep" class="chase-inbox">Keep this tab open and your results will show up right here.</p>
+          </div>
           <div id="vis-error" class="tool-error" role="alert" hidden></div>
         </form>
 
         <div id="vis-result" style="margin-top:40px;" hidden aria-live="polite"></div>
 
         <div style="margin-top:40px;">
-          <span class="handwritten" style="font-size:22px;display:block;color:var(--ink-deep);">what this does and doesn't cover</span>
-          <p style="font-size:15px;line-height:1.65;color:var(--ink-mute);margin:8px 0 0;text-align:left;">This is one AI assistant's answer, grounded in a live web search at the moment you run it. ChatGPT, Perplexity and Gemini search differently and will sometimes answer differently. Google's AI Overviews have no public API, so no tool can honestly claim to check them. Treat the result as a strong signal from one assistant.</p>
+          <span class="handwritten" style="font-size:22px;display:block;color:var(--ink-deep);">good to know</span>
+          <p style="font-size:15px;line-height:1.65;color:var(--ink-mute);margin:8px 0 0;text-align:left;">This shows what Claude says when it searches the web right now. ChatGPT, Perplexity and Gemini may answer a little differently, and no tool can check Google's AI Overviews yet. So treat it as a good first look.</p>
         </div>
       </div>
     </section>
@@ -83,11 +125,48 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 </Layout>
 
 <script>
+  import { renderReport, printReport } from "../../scripts/visibility-report";
   const form = document.getElementById("vis-form") as HTMLFormElement;
   const errBox = document.getElementById("vis-error")!;
   const wait = document.getElementById("vis-wait")!;
   const out = document.getElementById("vis-result")!;
   const submit = form.querySelector<HTMLButtonElement>(".tool-submit")!;
+  const timerEl = document.getElementById("vis-timer")!;
+  const waitLine = document.getElementById("vis-wait-line")!;
+  const inbox = document.getElementById("vis-inbox")!;
+  const keep = document.getElementById("vis-keep")!;
+
+  // Only promise an email when the server says it will send one.
+  let emailResults = false;
+  fetch("/api/visibility", { headers: { accept: "application/json" } })
+    .then((r) => r.json())
+    .then((d) => { emailResults = Boolean(d?.emailResults); })
+    .catch(() => {});
+
+  let tick: number | undefined;
+  function startWait(email: string) {
+    const started = Date.now();
+    timerEl.textContent = "0:00";
+    waitLine.textContent = "Searching the web and asking three buyer questions. Most checks take 30 to 90 seconds.";
+    if (emailResults) {
+      inbox.textContent = `Got something else to do? Go ahead. We'll also email the results to ${email}, so you can switch tabs and come back.`;
+      inbox.hidden = false;
+      keep.hidden = true;
+    } else {
+      inbox.hidden = true;
+      keep.hidden = false;
+    }
+    wait.hidden = false;
+    tick = window.setInterval(() => {
+      const s = Math.floor((Date.now() - started) / 1000);
+      timerEl.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      if (s === 95) waitLine.textContent = "Taking a little longer than usual. The pug hasn't given up, and neither have we.";
+    }, 1000);
+  }
+  function stopWait() {
+    window.clearInterval(tick);
+    wait.hidden = true;
+  }
 
   const track = (name: string, params: Record<string, unknown> = {}) =>
     (window as any).gtag?.("event", name, params);
@@ -104,81 +183,48 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
     errBox.hidden = false;
   }
 
-  const VERDICT: Record<string, [string, string]> = {
-    visible: ["You're on the list", "AI recommended you for every category question. Now check where you land and what it says about you."],
-    patchy: ["You're on some lists", "AI recommended you for some category questions and left you out of others."],
-    invisible: ["You're not on the list", "When buyers asked about your category, AI recommended other vendors. Your brand didn't come up."],
-  };
+  const ICON_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  const ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+
+  function actionsFor(data: any) {
+    const bar = el("div", "vr-actions");
+    const dl = el("button", "vr-btn is-primary");
+    dl.type = "button";
+    dl.innerHTML = ICON_DOWN;
+    dl.append(" Download PDF");
+    dl.addEventListener("click", () => {
+      track("tool_report_download", { tool: "ai_visibility" });
+      printReport();
+    });
+    bar.append(dl);
+    if (data.reportId) {
+      const url = `${location.origin}/tools/ai-visibility/report/?id=${encodeURIComponent(data.reportId)}`;
+      const share = el("button", "vr-btn");
+      share.type = "button";
+      share.innerHTML = ICON_LINK;
+      share.append(" Copy share link");
+      const done = el("p", "vr-copied");
+      share.addEventListener("click", async () => {
+        track("tool_report_share", { tool: "ai_visibility" });
+        if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+          navigator.share({ title: `AI visibility report: ${data.brand}`, url }).catch(() => {});
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          done.textContent = "Link copied. Anyone with it can see this report, but not your email.";
+        } catch {
+          done.textContent = url;
+        }
+      });
+      bar.append(share, done);
+    }
+    if (data.emailing) bar.append(el("p", "vr-copied", "A copy is on its way to your inbox too."));
+    return bar;
+  }
 
   function render(data: any) {
-    out.replaceChildren();
-    const card = el("div", "tool-card");
-    const [title, blurb] = VERDICT[data.verdict] || ["Result", ""];
-    const band = el("span", "tool-band" + (data.verdict === "visible" ? "" : " is-low"), title);
-    card.append(band);
-    const h = el("h2", "", `${data.brand} came up in ${data.categoryHits} of ${data.categoryTotal} category questions.`);
-    h.style.cssText = "font-size:28px;font-weight:800;line-height:1.2;margin:14px 0 0;";
-    card.append(h);
-    const p = el("p", "", blurb);
-    p.style.cssText = "font-size:16px;color:var(--ink-mute);margin:10px 0 0;";
-    card.append(p);
-    const cited = el(
-      "p",
-      "",
-      data.ownDomainCited > 0
-        ? `${data.domain} was used as a source ${data.ownDomainCited} time${data.ownDomainCited === 1 ? "" : "s"}.`
-        : `${data.domain} wasn't one of the sources. AI built its answer from other sites.`
-    );
-    cited.style.cssText = "font-size:16px;font-weight:600;color:var(--ink);margin:10px 0 0;";
-    card.append(cited);
-
-    const qs = el("div");
-    qs.style.marginTop = "24px";
-    for (const r of data.results) {
-      const q = el("div", "tool-q");
-      const head = el("div", "tool-q-head");
-      head.append(el("p", "tool-q-question", r.question));
-      head.append(
-        el("span", `tool-chip ${r.mentioned ? "is-yes" : "is-no"}`, r.mentioned ? (r.position ? `Named #${r.position}` : "Named") : "Not named")
-      );
-      q.append(head);
-      if (r.vendors?.length) {
-        const ul = el("ul", "tool-vendors");
-        r.vendors.slice(0, 10).forEach((v: string) => {
-          const isYou = v.toLowerCase().includes(String(data.brand).toLowerCase());
-          ul.append(el("li", isYou ? "is-you" : "", v));
-        });
-        q.append(ul);
-      }
-      q.append(el("p", "tool-q-answer", r.answer));
-      qs.append(q);
-    }
-    card.append(qs);
-
-    if (data.sources?.length) {
-      const s = el("details", "tool-sources");
-      s.append(el("summary", "", `Sources the AI read (${data.sources.length})`));
-      const ul = el("ul");
-      ul.style.cssText = "margin:8px 0 0;padding-left:18px;";
-      data.sources.forEach((src: any) => {
-        const li = el("li");
-        const a = el("a", "", src.title || src.url);
-        try {
-          const u = new URL(src.url);
-          if (u.protocol === "https:" || u.protocol === "http:") {
-            a.href = u.href;
-            a.target = "_blank";
-            a.rel = "noopener nofollow";
-          }
-        } catch {}
-        li.append(a);
-        ul.append(li);
-      });
-      s.append(ul);
-      card.append(s);
-    }
-
-    out.append(card);
+    renderReport(out, data, { actions: actionsFor(data) });
     out.hidden = false;
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -193,7 +239,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 
     submit.disabled = true;
     submit.textContent = "Checking...";
-    wait.hidden = false;
+    startWait(payload.email);
     track("tool_start", { tool: "ai_visibility" });
     try {
       const res = await fetch("/api/visibility", {
@@ -208,7 +254,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
     } catch {
       showError("Couldn't reach the checker. Check your connection and try again.");
     } finally {
-      wait.hidden = true;
+      stopWait();
       submit.textContent = "Run my visibility check";
       submit.disabled = false;
     }

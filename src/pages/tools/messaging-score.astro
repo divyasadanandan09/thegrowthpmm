@@ -61,9 +61,9 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
           <div id="ms-error" class="tool-error" role="alert" hidden></div>
         </form>
 
-        <div id="ms-result" style="margin-top:40px;" hidden aria-live="polite"></div>
+        <div id="ms-result" style="margin-top:40px;" hidden aria-live="polite" data-booking={BOOKING}></div>
 
-        <p style="font-size:15px;color:var(--ink-mute);margin:40px 0 0;text-align:left;">The score is rule-based, so it can tell you a headline is vague. It can't tell you whether it's the right story. A <a href={BOOKING} target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;">20-minute call</a> can. Curious whether AI assistants recommend you? Run the <a href="/tools/ai-visibility" style="color:var(--ink);font-weight:700;">AI visibility check</a>.</p>
+        <p style="font-size:15px;color:var(--ink-mute);margin:40px 0 0;text-align:left;">Curious whether AI assistants recommend you? Run the free <a href="/tools/ai-visibility" style="color:var(--ink);font-weight:700;">AI visibility check</a>.</p>
       </div>
     </section>
 
@@ -142,6 +142,28 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
       list.append(li);
     }
     head.append(list);
+
+    // What to do next depends on the score: under 80, the fix usually starts
+    // with positioning; 80 and up, the copy is clear and the next lever is
+    // testing it. Both end at the same call.
+    const sharp = data.score >= 80;
+    const next = el("div", "tool-next");
+    next.append(el("p", "tool-next-title", sharp ? "Sharp messaging. Nice work." : "Your homepage has gaps a buyer will notice."));
+    next.append(
+      el(
+        "p",
+        "tool-next-body",
+        sharp
+          ? "Your story is clear. The next step is proving which message moves sign-ups and pipeline. Let's plan your first growth experiments on a free 20-minute call."
+          : "Most of these fixes start upstream, with positioning. Book a free 20-minute call and you'll leave with a clear first move."
+      )
+    );
+    const cta = el("a", "btn-navy tool-next-cta", "Book free consultation") as HTMLAnchorElement;
+    cta.href = out.dataset.booking || "#";
+    cta.target = "_blank";
+    cta.rel = "noopener";
+    next.append(cta);
+    head.append(next);
     out.append(head);
     out.hidden = false;
     out.scrollIntoView({ behavior: "smooth", block: "start" });
