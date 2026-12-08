@@ -492,7 +492,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
 
 <!-- FOOTER -->
 <footer style="background:var(--ink-deep);color:#fff;border-top:1px solid var(--navy-tint);">
-  <div class="footer-grid" style="max-width:1240px;margin:0 auto;padding:56px 24px 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;">
+  <div class="footer-grid" style="max-width:1240px;margin:0 auto;padding:56px 24px 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:32px;">
     <div>
       <Logo variant="reverse" size={30} wordSize={18} />
       <p style="font-size:14px;line-height:1.55;color:var(--on-navy-mute);margin:14px 0 0;max-width:280px;">Fractional Head of PMM for post-PMF startups, working with teams wherever they are.</p>
@@ -500,7 +500,6 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
     <div>
       <p style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--on-navy-mute);margin:0 0 14px;">Offer</p>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">
-        <a href="#report">Growth Audit</a>
         <a href="#how-we-work">How we work</a>
         <a href="/fractional-head-of-pmm">Fractional Head of PMM</a>
         <a href="/ai-product-marketing">AI product marketing</a>
@@ -512,8 +511,14 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
         <a href="#about">About me</a>
         <a href="/blog">Blog</a>
         <a href="/faq">FAQ</a>
-        <a href="/tools/messaging-score">Free messaging score</a>
-        <a href="/tools/ai-visibility">Free AI visibility check</a>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--on-navy-mute);margin:0 0 14px;">Free tools</p>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">
+        <a href="/growth-audit/">Free Growth Audit</a>
+        <a href="/tools/ai-visibility/">Free AI visibility check</a>
+        <a href="/tools/messaging-score/">Free messaging checker</a>
       </div>
     </div>
     <div>

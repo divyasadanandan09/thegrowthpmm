@@ -126,6 +126,7 @@ Between 2026-08-04 and 2026-08-17 GA counted 7 `generate_lead` events from 3 use
 - GA4: `tool_start` / `tool_run` events (param `tool`). Deliberately NOT key events, and they don't reuse `generate_lead`, which means a completed Growth Audit.
 - **Checking state (2026-12-08):** a line-drawn pug chasing a lime honeybee plus an elapsed timer, static under reduced motion. Results are also emailed via the Apps Script (`type: "visibility"` branch, gated by `VISIBILITY_EMAIL_SECRET` = script property `VIS_SECRET`). Copy says switch tabs, not close the tab (Workers cut work ~30s after disconnect). See `server/README.md`.
 - **Report (2026-12-08):** rendered by `src/scripts/visibility-report.ts` on both the tool page and the shared page `/tools/ai-visibility/report/?id=` (noindex, 180-day KV copy, no email). Download = browser print-to-PDF via a print stylesheet. "Best spot" counts category questions only, since the brand question names you by definition.
+- **`/growth-audit/` (2026-12-08):** a standalone page for the Growth Audit quiz (same `GrowthAuditQuiz` component as the homepage `#report` section, which stays). Footer now has a **Free tools** column: Free Growth Audit, Free AI visibility check, Free messaging checker (Divya's wording). Blog links to the audit point at `/growth-audit/`.
 - `npm run test:tools` runs the unit tests.
 
 ## Blog (added 2026-07-03, content collection since 2026-12-07)
