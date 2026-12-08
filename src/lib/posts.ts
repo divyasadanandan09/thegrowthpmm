@@ -8,6 +8,11 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
 }
 
+/** Blog posts only: service pages (type "page") stay off the /blog index. */
+export async function getBlogPosts(): Promise<Post[]> {
+  return (await getPosts()).filter((p) => p.data.type === "post");
+}
+
 /** Root-relative URL without a trailing slash, matching the site's existing links. */
 export const postHref = (post: Post) => `/${post.id}`;
 

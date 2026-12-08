@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getPosts, isoDate } from "../lib/posts";
+import { getBlogPosts, getPosts, isoDate } from "../lib/posts";
 
 // Built at deploy time. Posts come from the collection, so publishing one adds
 // it here with no extra edit. Hand-built pages are listed below: add one when
@@ -22,7 +22,7 @@ const PAGES = [
 
 export const GET: APIRoute = async () => {
   const posts = await getPosts();
-  const newest = posts[0];
+  const newest = (await getBlogPosts())[0];
   const entries = [
     ...PAGES,
     ...posts.map((p) => ({

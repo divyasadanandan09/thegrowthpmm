@@ -47,6 +47,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
   <a href="#report">Free Growth Audit</a>
   <a href="#about">About me</a>
   <a href="/fractional-head-of-pmm">Fractional Head of PMM</a>
+  <a href="/product-marketing-consultant">Positioning Sprint</a>
   <a href="/ai-product-marketing">AI product marketing</a>
   <a href="/faq">FAQ</a>
   <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="text-align:center;margin-top:8px;padding:12px;">Book free consultation</a>
@@ -206,8 +207,12 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
       ))}
     </div>
 
-    <div style="margin-top:32px;">
+    <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;">
       <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:16px;padding:14px 26px;">Book free consultation</a>
+      <!-- Text links, not buttons: the booking call stays the one primary action
+           (call-led). They route the two buyer intents to their own pages. -->
+      <a href="/product-marketing-consultant" style="font-size:15px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Need a project? Start with the Positioning Sprint</a>
+      <a href="/fractional-head-of-pmm" style="font-size:15px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Want ongoing ownership? Fractional PMM</a>
     </div>
   </div>
 </section>
@@ -356,6 +361,9 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
           <img src="/divya.jpg" alt="Divya Sadanandan, fractional Head of Product Marketing" class="about-photo" width="395" height="495" loading="lazy" decoding="async" />
         </div>
         <p style="text-align:center;margin:16px 0 0;font-weight:700;color:var(--ink-deep);">Divya Sadanandan<br /><span style="font-weight:500;color:var(--ink-mute);">The Growth PMM</span></p>
+        <!-- The one-line positioning statement, kept identical wherever it
+             appears so search and answer engines read one identity. -->
+        <p style="text-align:center;margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink-mute);">Fractional Head of Product Marketing for post-PMF B2B SaaS. Also runs fixed-scope Positioning Sprints.</p>
       </div>
     </div>
 
@@ -503,6 +511,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
         <a href="#report">Growth Audit</a>
         <a href="#how-we-work">How we work</a>
         <a href="/fractional-head-of-pmm">Fractional Head of PMM</a>
+        <a href="/product-marketing-consultant">Positioning Sprint</a>
         <a href="/ai-product-marketing">AI product marketing</a>
       </div>
     </div>
