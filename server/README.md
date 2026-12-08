@@ -54,3 +54,13 @@ Well-formed address, not on the free/disposable provider list in `server/lib/ema
 npm run build                      # needs PUBLIC_AUDIT_ENDPOINT set, as before
 npx wrangler pages dev dist --kv TOOLS_KV --binding ANTHROPIC_API_KEY=sk-...
 ```
+
+## Emailing AI visibility results (added 2026-12-08)
+When a check finishes, the server posts the results to the Growth Audit Apps Script (`PUBLIC_AUDIT_ENDPOINT`, already set on the Pages project) with `type: "visibility"`, and the script emails them to the visitor plus a copy to Divya. Rows go to a "Visibility" tab in the audit sheet.
+- Off until the Pages project has the secret `VISIBILITY_EMAIL_SECRET`, matching the script property `VIS_SECRET`. The secret stops strangers using the public script URL to send mail, and the gate stops an older script (no visibility branch) from emailing a blank 0/50 audit.
+- `GET /api/visibility` returns `{emailResults}`; the page only promises an email when it is true.
+- The run and the email sit in `waitUntil`, so a dropped connection doesn't lose the email straight away. Cloudflare only allows about 30 seconds after a disconnect, so the page says "switch tabs", never "close the tab".
+- The leads CSV has an `emailed` column: `sent`, `off`, or `NOT SENT: reason`.
+
+## Shareable reports (added 2026-12-08)
+Each finished check is saved in KV as `report:<32-hex id>` for 180 days (no email address in it). The page shows **Download PDF** (the browser's Save as PDF, with a print stylesheet that keeps only the report) and **Copy share link** (`/tools/ai-visibility/report/?id=...`, noindex). `GET /api/visibility/report?id=` serves it. The results email links to it. GA4: `tool_report_download`, `tool_report_share`, `tool_report_view`.

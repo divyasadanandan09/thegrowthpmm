@@ -173,3 +173,41 @@ test("raw email and IP are never stored as keys", async () => {
     assert.ok(!k.includes("secret") && !k.includes("9.9.9.9"), k);
   }
 });
+
+// --- results email ---------------------------------------------------------
+import { emailVisibilityResult, resultsEmailEnabled } from "../lib/mailer.js";
+
+const sampleResult = {
+  verdict: "patchy", categoryHits: 1, categoryTotal: 2, ownDomainCited: 0,
+  results: [{ question: "q1", mentioned: true, position: 2, vendors: ["A", "Acme"], answer: "x", kind: "category" }],
+};
+
+test("results email stays off without the shared secret", async () => {
+  assert.equal(resultsEmailEnabled({ PUBLIC_AUDIT_ENDPOINT: "https://x" }), false);
+  let called = false;
+  const r = await emailVisibilityResult({ PUBLIC_AUDIT_ENDPOINT: "https://x" }, { email: "a@b.com", brand: "Acme", domain: "acme.com", category: "c", result: sampleResult }, async () => { called = true; });
+  assert.equal(called, false);
+  assert.equal(r.reason, "off");
+});
+
+test("results email posts a visibility payload with the secret and no answers", async () => {
+  let sent;
+  const env = { PUBLIC_AUDIT_ENDPOINT: "https://script.example/exec", VISIBILITY_EMAIL_SECRET: "s3cret" };
+  const r = await emailVisibilityResult(env, { email: "a@b.com", brand: "Acme", domain: "acme.com", category: "c", result: sampleResult }, async (url, init) => {
+    sent = { url, body: JSON.parse(init.body), ct: init.headers["content-type"] };
+    return new Response(JSON.stringify({ ok: true, emailed: true }));
+  });
+  assert.equal(r.emailed, true);
+  assert.equal(sent.url, env.PUBLIC_AUDIT_ENDPOINT);
+  assert.equal(sent.body.type, "visibility");
+  assert.equal(sent.body.secret, "s3cret");
+  assert.equal(sent.body.results[0].answer, undefined);
+  assert.match(sent.ct, /^text\/plain/);
+});
+
+test("results email reports a failure instead of throwing", async () => {
+  const env = { PUBLIC_AUDIT_ENDPOINT: "https://x", VISIBILITY_EMAIL_SECRET: "s" };
+  const r = await emailVisibilityResult(env, { email: "a@b.com", brand: "A", domain: "a.com", category: "c", result: sampleResult }, async () => { throw new Error("boom"); });
+  assert.equal(r.emailed, false);
+  assert.equal(r.reason, "boom");
+});
