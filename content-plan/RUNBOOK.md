@@ -44,7 +44,7 @@ Write the article with the write-seo-blog skill, then map its output onto the si
 | FAQs | `faqs:` in frontmatter (3 or 4), not in the body. Each question contains the keyword or a close variant. |
 | Conclusion and CTA | A last short section, plus `closing:` in frontmatter. CTA is the 20-minute call ("Book free consultation" is the button label the layout already renders) or the free Growth Audit at `/growth-audit/`. |
 
-Also fill `excerpt`, `tag` (two or three words), `kicker` (a short lowercase handwritten line that reads into the title, never repeating it), `lede` (two or three sentences), `published` (the Monday after the run's date, YYYY-MM-DD; Divya changes it if she merges on another day), `about`.
+Also fill `excerpt`, `tag` (two or three words), `kicker` (a short lowercase handwritten line that reads into the title, never repeating it), `lede` (two or three sentences), `published` (the run's date, YYYY-MM-DD; Divya can change it if she merges much later), `about`.
 
 Rules the run must hold, with no exceptions:
 - **Every owner-page link in the queue item**, with its anchor text, exactly once in the body. Trailing slash on every internal URL. Link one or two other live posts where it genuinely helps (check `src/content/posts/`; never link an article that isn't published yet).

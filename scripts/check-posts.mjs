@@ -18,7 +18,7 @@ const BANNED = [
   "ever-evolving", "fast-paced", "in today's world", "it's worth noting", "importantly", "indeed",
   "notably", "of course", "to be clear", "interestingly", "in conclusion", "in summary", "ultimately",
   "at the end of the day", "all in all", "game-changer", "growth hacking", "thought leadership", "synergy",
-  "not only", "let's walk through", "landscape", "journey",
+  "not only", "let's walk through", "landscape", "journey", "leak", "leaks", "leaking",
 ];
 
 let errors = 0;
