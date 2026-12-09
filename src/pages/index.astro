@@ -182,10 +182,9 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
     </div>
 
     <div class="tier-grid">
-      {pricing.tiers.map((tier, i) => (
+      {pricing.tiers.map((tier) => (
         <div class:list={["tier", tier.featured && "tier--featured"]}>
           {tier.stickyTag && <span class="sticky-tag purple tier-tag">{tier.stickyTag}</span>}
-          <span class="tier-num">{i + 1}</span>
           <h3 class="tier-name">{tier.name}</h3>
           <p class="tier-meta">
             <span class="tier-duration">{tier.duration}</span>
