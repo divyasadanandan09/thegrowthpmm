@@ -759,7 +759,7 @@ body.scrolled #nav-cta-corner {
   height: 100%;
   aspect-ratio: 1/1;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 40%;
   border-radius: 50%;
   border: 3px solid var(--ink-deep);
 }
