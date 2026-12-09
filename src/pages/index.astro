@@ -2,7 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import LogoCarousel from "../components/LogoCarousel.astro";
-import GrowthAuditQuiz from "../components/GrowthAuditQuiz.astro";
 import pricing from "../content/pricing.json";
 import availability from "../content/availability.json";
 const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
@@ -33,7 +32,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
     </a>
     <div id="nav-links">
       <a href="#how-we-work">How we work</a>
-      <a href="#report">Free Growth Audit</a>
+      <a href="/growth-audit/">Free Growth Audit</a>
       <a href="#about">About me</a>
     </div>
     <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:13px;padding:9px 16px;flex:none;white-space:nowrap;">Book free consultation</a>
@@ -44,7 +43,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
 </div>
 <div id="mobile-menu">
   <a href="#how-we-work">How we work</a>
-  <a href="#report">Free Growth Audit</a>
+  <a href="/growth-audit/">Free Growth Audit</a>
   <a href="#about">About me</a>
   <a href="/fractional-head-of-product-marketing/">Fractional Head of Product Marketing</a>
   <a href="/product-marketing-consultant/">Positioning Sprint</a>
@@ -97,7 +96,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
   <div class="hero-grid" style="max-width:1240px;margin:0 auto;padding:140px 24px 80px;display:grid;grid-template-columns:1.5fr 0.8fr;gap:48px;align-items:center;position:relative;">
     <div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-        <span class="sticky-tag purple">Top 100 Global PMM, 2025</span>
+        <a class="sticky-tag purple" href="https://www.productmarketingalliance.com/top-100-product-marketing-influencers-2025/#q-t" target="_blank" rel="noopener" style="text-decoration:none;">Top 100 Global PMM, 2025</a>
       </div>
       <h1 class="hero-h1" style="font-size:34px;font-weight:800;line-height:1.2;letter-spacing:-0.7px;margin:0;color:var(--ink);text-align:justify;text-justify:inter-word;">I make growth <span class="marker">repeatable</span> for startups past product-market fit.</h1>
       <p class="hero-sub" style="font-size:20px;font-weight:500;line-height:1.5;color:var(--ink);margin:20px 0 0;text-align:justify;text-justify:inter-word;text-wrap:wrap;">I find what's already driving your growth, build your story and channels around it, and hand your team a system that keeps working.</p>
@@ -178,7 +177,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
     <div>
       <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;text-wrap:wrap;">Fix the story. Move one number. Make it repeatable.</h2>
-      <p style="font-size:18px;line-height:1.6;color:var(--ink-mute);margin:16px 0 0;">Positioning always comes first, because a growth project built on the wrong story only scales the wrong thing. If you are still working out whether you need this, start with <a href="/fractional-head-of-product-marketing/" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">what a fractional Head of Product Marketing actually does</a>.</p>
+      <p style="font-size:18px;line-height:1.6;color:var(--ink-mute);margin:16px 0 0;">Three ways to work together. Pick the one that fits the problem in front of you, in any order. If you are still working out whether you need this, start with <a href="/fractional-head-of-product-marketing/" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">what a fractional Head of Product Marketing actually does</a>.</p>
     </div>
 
     <div class="tier-grid">
@@ -259,7 +258,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
         <p style="font-size:14px;color:var(--ink-mute);margin:0;">A new category launched from scratch: a city pilot, then a national rollout.</p>
       </div>
       <div style="border-left:1px solid var(--hairline);padding-left:32px;">
-        <p style="font-size:13px;font-weight:700;color:var(--ink-mute);margin:0 0 12px;">Also on record</p>
+        <p style="font-size:13px;font-weight:700;color:var(--ink-mute);margin:0 0 12px;">More results</p>
         <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink-mute);">
           <p style="margin:0;"><strong style="color:var(--ink);">40% fewer uninstalls</strong> and 15% higher stickiness from an in-app lifecycle feature, for a traveltech startup</p>
           <p style="margin:0;"><strong style="color:var(--ink);">2&times; quarterly SQL targets</strong> through integrated demand gen across LinkedIn, Google, and Meta</p>
@@ -268,32 +267,9 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
       </div>
     </div>
 
-    <!-- RECOGNITION -->
-    <div class="recognition-band" style="margin-top:18px;background:var(--ink-deep);border-radius:16px;padding:36px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:32px;">
-      <span class="sticky-tag purple" style="font-size:13px;padding:9px 18px;transform:rotate(-2deg);flex:none;">Recognition</span>
-      <div style="flex:1;min-width:220px;display:flex;align-items:center;gap:14px;">
-        <span style="flex:none;line-height:0;" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#DBFF00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M10 13.5V17H9a2 2 0 0 0-2 2h10a2 2 0 0 0-2-2h-1v-3.5"/></svg></span>
-        <div>
-          <p style="font-size:22px;font-weight:800;color:#fff;margin:0;letter-spacing:-0.3px;">Top 100 Product Marketing Influencer globally</p>
-          <p style="font-size:14px;color:var(--on-navy-mute);margin:4px 0 0;"><a href="https://www.productmarketingalliance.com/top-100-product-marketing-influencers-2025/#q-t" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Product Marketing Alliance, 2025</a></p>
-        </div>
-      </div>
-      <div style="height:36px;width:1px;background:var(--navy-tint);flex:none;"></div>
-      <div style="flex:1;min-width:200px;display:flex;align-items:center;gap:10px;">
-        <span style="flex:none;line-height:0;" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DBFF00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-5 3 3 8-9"/><path d="M16 8h4v4"/></svg></span>
-        <div>
-          <p style="font-size:15px;font-weight:700;color:#fff;margin:0;">Master of Margin Award</p>
-          <p style="font-size:13px;color:var(--on-navy-mute);margin:4px 0 0;">For the strongest contribution-margin quarter on record, at Practo</p>
-        </div>
-      </div>
-      <div style="flex:1;min-width:200px;display:flex;align-items:center;gap:10px;">
-        <span style="flex:none;line-height:0;" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DBFF00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
-        <div>
-          <p style="font-size:15px;font-weight:700;color:#fff;margin:0;">Spot Award, twice over</p>
-          <p style="font-size:13px;color:var(--on-navy-mute);margin:4px 0 0;">For AI-native lifecycle workflows adopted as the org standard, at Fi Money</p>
-        </div>
-      </div>
-    </div>
+    <!-- RECOGNITION: one line (2026-12-09). The full dark band duplicated the
+         hero badge; the PMA link stays here and on the hero badge. -->
+    <p class="recognition-line" style="font-size:15px;line-height:1.6;color:var(--ink-mute);margin:22px 0 0;"><strong style="color:var(--ink);">Also recognised:</strong> Top 100 Product Marketing Influencer globally, <a href="https://www.productmarketingalliance.com/top-100-product-marketing-influencers-2025/#q-t" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Product Marketing Alliance, 2025</a>. Master of Margin Award at Practo, for the strongest contribution-margin quarter on record. Spot Award, twice, at Fi Money, for AI-native lifecycle workflows adopted as the org standard.</p>
   </div>
 </section>
 
@@ -345,20 +321,16 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
         <p style="font-size:18px;line-height:1.62;color:var(--ink-mute);margin:20px 0 0;">I've spent more than a decade leading Product Marketing across companies like Fi Money, Practo, MakeMyTrip, and Raymond, among others.</p>
         <p class="about-lean-hide" style="font-size:18px;line-height:1.62;color:var(--ink-mute);margin:16px 0 0;">One lesson has stayed consistent. Most companies don't struggle because they build the wrong product. They struggle because customers don't clearly understand its value, teams aren't aligned around the same story, and launches fail to translate into adoption.</p>
         <p style="font-size:18px;line-height:1.62;color:var(--ink-deep);font-weight:600;margin:16px 0 0;">That's the gap Product Marketing fills.</p>
-        <p style="font-size:18px;line-height:1.62;color:var(--ink-mute);margin:16px 0 0;">Today, I work with post-PMF founders on positioning and growth. Most start with a Positioning Sprint, then take on a Growth Sprint to move one number, or keep me on as their <span class="marker">Fractional Head of Product Marketing</span> until they are ready to hire full-time.</p>
+        <p style="font-size:18px;line-height:1.62;color:var(--ink-mute);margin:16px 0 0;">Today, I work with post-PMF founders in three ways: a Positioning Sprint to fix the story, a Growth Sprint to move one number, or as their <span class="marker">Fractional Head of Product Marketing</span> until they are ready to hire full-time.</p>
       </div>
-      <!-- Save the chosen photo (gold-saree portrait) as public/divya.jpg for this to render. -->
+      <!-- Portrait on lime, supplied by Divya 2026-12-09 (public/divya-portrait.jpg, 720px square). -->
       <div class="about-photo-col">
         <div class="about-photo-frame">
-          <!-- w/h are the file's real 395x495. The CSS crops this to a circle
-               with aspect-ratio 1/1, so the attributes do not drive layout, but
-               a wrong intrinsic ratio is still a wrong hint. Was 480x480. -->
-          <img src="/divya.jpg" alt="Divya Sadanandan, fractional Head of Product Marketing" class="about-photo" width="395" height="495" loading="lazy" decoding="async" />
+          <!-- w/h are the file's real 720x720; the CSS crops it to a circle. -->
+          <img src="/divya-portrait.jpg" alt="Divya Sadanandan, Fractional Head of Product Marketing" class="about-photo" width="720" height="720" loading="lazy" decoding="async" />
         </div>
         <p style="text-align:center;margin:16px 0 0;font-weight:700;color:var(--ink-deep);">Divya Sadanandan<br /><span style="font-weight:500;color:var(--ink-mute);">The Growth PMM</span></p>
-        <!-- The one-line positioning statement, kept identical wherever it
-             appears so search and answer engines read one identity. -->
-        <p style="text-align:center;margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--ink-mute);">Fractional Head of Product Marketing for post-PMF startups. Also runs fixed-scope Positioning Sprints.</p>
+        <!-- The caption line under the name was removed (Divya, 2026-12-09). -->
       </div>
     </div>
 
@@ -406,7 +378,10 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
       <p style="font-size:18px;line-height:1.6;color:var(--ink-mute);margin:18px 0 0;text-align:center;">Before hiring your first Product Marketing leader or making another growth investment, understand what's actually limiting your growth.</p>
     </div>
 
-    <GrowthAuditQuiz />
+    <div style="text-align:center;margin-top:30px;">
+      <a href="/growth-audit/" class="btn-navy" style="font-size:16px;padding:14px 26px;">Take the free Growth Audit</a>
+      <p style="font-size:14px;color:var(--ink-mute);margin:14px 0 0;text-align:center;">12 questions across acquisition, activation, conversion and retention. You see your score on screen, and a written audit follows by email.</p>
+    </div>
   </div>
 </section>
 
@@ -417,11 +392,6 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
     <p style="font-size:19px;line-height:1.55;color:var(--on-navy-mute);margin:22px auto 0;max-width:640px;text-align:center;">Book a free 20-minute call. We go through your homepage and your numbers together, and you leave with the two or three things worth repeating first.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px;">
       <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:16px;padding:15px 30px;box-shadow:0 8px 30px rgba(0,0,0,0.25);">Book free consultation</a>
-      {/* Deliberately NOT "See pricing", even though prices are now confirmed.
-          One tier of three renders a number, so that label would promise a price
-          list and deliver a single figure. Revisit if the Fractional Head of Product Marketing tier's showPrice goes
-          true; with two of three priced, "See pricing" earns its keep. */}
-      <a href="#how-we-work" class="btn-ghost-dark" style="font-size:16px;padding:15px 30px;">See how we work</a>
     </div>
   </div>
 </section>
