@@ -14,11 +14,13 @@ faqKicker: "straight answers"
 faqTitle: "Questions founders ask before hiring a fractional PMM."
 faqs:
   - q: "How do fractional PMM engagements usually work?"
-    a: "Most fall into three shapes. A one-off project with a fixed scope, such as positioning or a launch. A retainer, where you buy a set amount of senior time each month and point it at whatever matters most. Or ongoing ownership, where the fractional PMM runs product marketing part-time as your Head of Product Marketing."
+    a: "Most fall into three shapes. A one-off project with a fixed scope, such as a Positioning Sprint. A retainer, where you buy a set amount of senior time each month and decide what it goes on. Or ongoing ownership, where the fractional PMM runs product marketing part-time as your Head of Product Marketing, sets the agenda and answers for the results."
   - q: "What should a fractional PMM deliver in the first 90 days?"
     a: "It depends on the shape. A project should be finished and handed over, often well inside 90 days. A retainer should have shipped a steady run of work at senior quality. Ongoing ownership should have produced a diagnosis, signed positioning, shipped surfaces and one number that has started to move."
+  - q: "What is the difference between a fractional PMM retainer and ongoing ownership?"
+    a: "Who sets the agenda. On a retainer you decide what the senior time goes on and the fractional PMM delivers it. With ongoing ownership the fractional PMM decides what product marketing works on, sits in planning, and is accountable for a number."
   - q: "Should I start with a project or a retainer?"
-    a: "Start with a project when one problem is clearly in the way, like a homepage nobody understands or a launch next month. Choose a retainer when the work is real but varied and nobody senior owns it. Choose ongoing ownership when the story keeps breaking between Product, Sales and Marketing."
+    a: "Start with a project when one problem is clearly in the way, like a homepage nobody understands or a launch next month. Choose a retainer when you know what needs doing but nobody senior has time to do it. Choose ongoing ownership when nobody owns where product marketing is going."
   - q: "What should I prepare before a fractional PMM starts?"
     a: "Whatever the shape, give access to recorded sales calls, your CRM and product analytics, plus a list of recent wins and losses. Block time for yourself in week one. The founder still holds most of the reasons customers buy, and every engagement starts by getting them out of your head."
 closing:
@@ -37,17 +39,19 @@ closing:
 
 A fractional PMM is a senior product marketer you get part-time instead of hiring full-time. The work usually comes in one of three shapes:
 
-- **A one-off project.** One problem, a fixed scope, an end date. Positioning, a launch, a homepage and sales story rewrite.
-- **A retainer.** A set amount of senior time each month, pointed at whatever matters most. A launch this month, the sales deck next month, pricing page copy the month after.
-- **Ongoing ownership.** Someone who runs product marketing for you part-time, as your [fractional Head of Product Marketing](/fractional-head-of-product-marketing/), and is accountable for where it goes.
+- **A one-off project.** One problem, a fixed scope, an end date. A Positioning Sprint is the classic example: your positioning, messaging and homepage story, rebuilt and shipped.
+- **A retainer.** You buy a set amount of senior time each month. You decide what it goes on: a launch this month, the sales deck next month, pricing page copy after that.
+- **Ongoing ownership.** The fractional PMM runs product marketing for you, part-time, as your [fractional Head of Product Marketing](/fractional-head-of-product-marketing/). They decide what gets worked on and answer for the results.
+
+The difference between the last two is who sets the agenda. On a retainer, you hand over the list and get senior work back. With ongoing ownership, the fractional PMM writes the list, because they own the outcome. GoFractional draws the same line between advising and leading: an adviser "makes recommendations; your team decides", while a fractional leader ["runs their function and makes decisions"](https://www.gofractional.com/blog/fractional-consultant).
 
 None of these is the right answer in general. They solve different problems, and each has its own version of a good first 90 days.
 
 ## A one-off project: done, shipped and handed over
 
-A project is the simplest to judge, because the scope says what "done" means. If one thing is clearly in the way, such as a homepage prospects don't understand or a launch that has to land next month, a project is usually the right call. That's what a [Positioning Sprint](/product-marketing-consultant/) is for.
+A project is the simplest to judge, because the scope says what "done" means. If one thing is clearly in the way, such as a homepage prospects don't understand or a launch that has to land next month, a project is usually the right call.
 
-By the end you should have:
+A [Positioning Sprint](/product-marketing-consultant/) is a good example. It takes the reasons your best customers already buy, turns them into positioning and messaging the team signs off, and ships them on the homepage and in the sales story. By the end you should have:
 
 - The finished output, already live, not a draft waiting for review.
 - The reasoning behind it, written down, so your team can defend it when someone wants to change a line.
@@ -55,9 +59,9 @@ By the end you should have:
 
 Most projects finish well inside 90 days. If it's still running at day 90, either the scope grew without anyone saying so, or it wasn't really a project.
 
-## A retainer: senior quality on whatever matters most
+## A retainer: senior hands on your priorities
 
-A retainer fits when the product marketing work is real but varied, and nobody senior owns it. One month it's a launch, the next it's battlecards for Sales, then website copy for a new segment. You get senior judgment on each piece without a full-time hire.
+A retainer fits when you know what needs doing but nobody on the team has the seniority or the time to do it well. You keep the plan. The fractional PMM brings the craft: the launch messaging, the battlecards for Sales, the website copy for a new segment, done to a standard a junior hire can't reach yet.
 
 Judge the first 90 days on three things:
 
@@ -65,11 +69,11 @@ Judge the first 90 days on three things:
 - **The quality bar.** Would your best salesperson use the deck? Would a customer recognise themselves in the copy?
 - **Speed.** Senior people shouldn't need long briefs. If every task takes three rounds of explanation, the fit is off.
 
-The risk with a retainer is drift. Tasks get done, but they don't add up to a story. A good fractional PMM will flag when the requests keep circling one underlying problem, and suggest fixing that once instead.
+What a retainer doesn't give you is someone accountable for where product marketing is going. Tasks get done, but if nobody is joining them up, they don't add up to a story. A good fractional PMM will flag when your requests keep circling one underlying problem. If that keeps happening, you probably need ongoing ownership instead.
 
 ## Ongoing ownership: the 90 days, month by month
 
-Ongoing ownership is the deepest shape, and the one where the first 90 days follow a clear arc.
+With ongoing ownership, the fractional PMM is part of your leadership team, part-time. They sit in planning, decide what product marketing works on, and answer for a number. Because they set the agenda, the first 90 days follow a clear arc.
 
 **Days 1 to 30: find the reason customers already buy.** In a post-PMF startup, the real positioning usually lives in the founder's head. The first month is getting it out: recorded sales calls, the last ten wins and losses, where new users stall in the product, conversations with recent customers. By day 30 you should have a short written diagnosis that names the constraint and the number it costs you.
 
@@ -86,8 +90,8 @@ Shipping matters because buyers decide mostly without you. Gartner found that B2
 Start with the problem, not the format.
 
 - **One problem, clearly in the way:** a project.
-- **Plenty of product marketing work, nobody senior to do it:** a retainer.
-- **The story keeps breaking between Product, Sales and Marketing:** ongoing ownership.
+- **You know what needs doing, but nobody senior to do it:** a retainer.
+- **Nobody owns where product marketing is going, and the story keeps breaking between Product, Sales and Marketing:** ongoing ownership.
 
 Teams often move between them. A project shows how a fractional PMM thinks, a retainer follows when the work keeps coming, and ownership follows when it's clear the function needs a leader before you're ready to hire one full-time.
 
