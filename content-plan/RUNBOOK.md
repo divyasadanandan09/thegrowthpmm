@@ -49,7 +49,12 @@ Also fill `excerpt`, `tag` (two or three words), `kicker` (a short lowercase han
 Rules the run must hold, with no exceptions:
 - **Every owner-page link in the queue item**, with its anchor text, exactly once in the body. Trailing slash on every internal URL. Link one or two other live posts where it genuinely helps (check `src/content/posts/`; never link an article that isn't published yet).
 - **No placeholders in the file.** The skill's `[CLIENT DATA]`, `[INSERT ...]` and `⚠ Verify` markers are for humans; an unattended run resolves them. A third-party statistic stays only if you opened the source page and the number is on it; link the source inline. Otherwise cut the number or the sentence. A client claim stays only if it is in client context section 5.
-- Use a real example from Divya's track record at least once (section 5, or a story-bank story in `reddit/story-bank.md` told without its unlisted numbers). Never invent a client, a quote or an anecdote. Never call her former employers "clients".
+- **Decide the article's mode first, and say which in the PR.** Not every article needs Divya's numbers (Divya, 9 Dec 2026).
+  - *Experience-led*: built on her track record. Use proof from client context section 5, or a story-bank story in `reddit/story-bank.md` told without its unlisted numbers.
+  - *Research-led*: a well-researched, theoretical piece built on named frameworks and thought leaders (for example April Dunford on positioning, Sean Ellis's PMF survey, Geoffrey Moore's chasm, Jobs to be Done, Gartner or Forrester buying research). Her own proof is optional here; her point of view is not, so the article still takes a clear stance in her voice.
+  - Pick the mode that fits the topic. The queue's `angle` may name one; otherwise comparison, definition and framework topics usually suit research-led, and "how I'd do it" topics suit experience-led. Don't force a personal number into a piece that doesn't need one.
+- **Quotes and frameworks must be real and sourced.** Quote a named person only if you opened the page where they said it, and copy the words exactly; link the source inline. Attribute frameworks to their originators. If you can't verify a quote, paraphrase the idea with attribution, or cut it.
+- Never invent a client, a quote, a statistic or an anecdote. Never call her former employers "clients".
 - No prices, no rates, no "B2B SaaS" in visible copy, "Head of Product Marketing" never "Head of PMM", no 7.35x, "12+ years" with sectors only in any experience line.
 - Zero em and en dashes. The `.md` single-column format unless the article clearly needs cards (then `.mdx`, see `_README.md`).
 

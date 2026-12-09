@@ -69,6 +69,8 @@ Proof stage: **Scale** (her own track record, all public on the homepage). Only 
 
 **Never use:** 7.35x (retired, unbacked). Do not describe the 25% as "win rate" or "engagement". Do not cite numbers from the CV, portfolio or `reddit/story-bank.md` unless they also appear above. Stories from the story bank may be told qualitatively (what happened, what she noticed), without their numbers.
 
+**Not every article needs her numbers** (Divya, 9 Dec 2026). Research-led pieces can rest on named frameworks and thought leaders instead (April Dunford, Sean Ellis, Geoffrey Moore, Jobs to be Done, analyst buying research), with every quote verified at its source and linked.
+
 **Customer quotes:** none approved for blog use. Testimonials on the homepage stay on the homepage.
 
 ## 6. Competitive landscape
