@@ -326,14 +326,11 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
       <!-- Portrait on lime, supplied by Divya 2026-12-09 (public/divya-portrait.jpg, 720px square). -->
       <div class="about-photo-col">
         <div class="about-photo-frame">
-          <!-- w/h are the file's real 395x495. The CSS crops this to a circle
-               with aspect-ratio 1/1, so the attributes do not drive layout, but
-               a wrong intrinsic ratio is still a wrong hint. Was 480x480. -->
+          <!-- w/h are the file's real 720x720; the CSS crops it to a circle. -->
           <img src="/divya-portrait.jpg" alt="Divya Sadanandan, Fractional Head of Product Marketing" class="about-photo" width="720" height="720" loading="lazy" decoding="async" />
         </div>
         <p style="text-align:center;margin:16px 0 0;font-weight:700;color:var(--ink-deep);">Divya Sadanandan<br /><span style="font-weight:500;color:var(--ink-mute);">The Growth PMM</span></p>
-        <!-- The one-line positioning statement, kept identical wherever it
-             appears so search and answer engines read one identity. -->
+        <!-- The caption line under the name was removed (Divya, 2026-12-09). -->
       </div>
     </div>
 
