@@ -10,7 +10,7 @@ export interface Props {
 
 const {
   title = "The Growth PMM | Fractional Head of Product Marketing for Post-PMF Startups",
-  description = "The first Product Marketing leader you bring in before you hire a full-time one. I help post-PMF startups build the positioning, messaging, and GTM that turn early traction into scalable growth.",
+  description = "Fractional Head of Product Marketing for post-PMF startups. I find what's already driving your growth, build your story and channels around it, and hand your team a system that keeps working.",
   noindex = false,
 } = Astro.props;
 
@@ -86,6 +86,7 @@ const entitySchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
+    <meta name="author" content="Divya Sadanandan" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
 
