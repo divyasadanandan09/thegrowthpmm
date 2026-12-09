@@ -12,7 +12,10 @@
     "astro": "astro",
     "sync:audit-copy": "node scripts/sync-audit-copy.mjs",
     "check:audit-copy": "node scripts/sync-audit-copy.mjs --check",
-    "test:tools": "node --test server/test/*.test.mjs"
+    "test:tools": "node --test server/test/*.test.mjs",
+    "check:posts": "node scripts/check-posts.mjs",
+    "render:visuals": "node content-templates/render.mjs",
+    "check:templates": "node scripts/check-templates.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

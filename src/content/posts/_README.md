@@ -36,6 +36,7 @@ closing:                    # the dark CTA band; every field optional
   body: "A 20-minute call, no pitch. ..."
   links:
     - { href: "/", label: "See the full offer" }
+image: "/og/<slug>.png"     # link preview card, rendered from content-templates/ (npm run render:visuals)
 definedTerm:                # only when the opening paragraph defines a term
   name: "Term"
   description: "Same wording as the opening definition."

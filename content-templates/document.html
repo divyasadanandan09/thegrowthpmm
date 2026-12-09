@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="lib.js"></script>
+<style>
+@page{size:A4;margin:0}
+.p{width:794px;height:1123px;padding:64px 72px 0;page-break-after:always;break-after:page;position:relative}
+.cover{padding:0}
+.cover .band{padding:72px 72px 64px;flex:0 0 640px;display:flex;flex-direction:column}
+.cover .k{font-size:40px;margin-top:70px;transform:rotate(-1.5deg);transform-origin:left}
+.cover h1{font-size:64px;margin-top:16px;max-height:330px;overflow:hidden}
+.cover .sub{font-size:20px;line-height:1.5;margin-top:24px;max-width:600px}
+.cover .lower{padding:48px 72px;flex:1;display:flex;flex-direction:column;gap:14px;font-size:16px}
+.cover .lower .who{font-weight:700;color:var(--ink-deep);font-size:18px}
+h2{font-size:34px;margin:0 0 14px}
+.sec{margin-bottom:34px}
+.sec p{font-size:15.5px;line-height:1.62;margin-bottom:10px;color:var(--ink)}
+.cl{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.cl li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.5}
+.box{flex:none;width:20px;height:20px;border:2px solid var(--ink-deep);border-radius:5px;margin-top:2px;background:#fff}
+.n{flex:none;width:28px;height:28px;font-size:15px;margin-top:-2px}
+.ctab{border-radius:18px;padding:28px 32px;margin-top:6px}
+.ctab h3{font-size:26px}
+.ctab p{color:var(--on-navy-mute)!important;margin-top:8px}
+.ctab .pill{font-size:16px;padding:12px 24px;margin-top:14px}
+.foot{position:absolute;left:72px;right:72px;bottom:0;height:64px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--hairline);font-size:12.5px}
+</style></head><body><div id="root"></div>
+<script>
+// spec: { kicker, title, sub, sections:[ { heading, paragraphs:[...], checklist:[...], steps:[...] } ], cta:{ title, body, url, button } }
+// Sections flow onto A4 pages automatically. Keep it to 2 to 4 pages: a checklist,
+// a template or a framework the reader will reuse, not the article pasted again.
+function render(s){const root=document.getElementById('root');
+root.innerHTML=`<section class="frame p cover"><div class="band dark">${logo(44)}<div class="hand k">${esc(s.kicker)}</div><h1>${fmt(s.title)}</h1>${s.sub?`<p class="sub mute">${fmt(s.sub)}</p>`:''}</div>
+<div class="lower light"><span class="who">Divya Sadanandan</span><span class="mute">Fractional Head of Product Marketing for post-PMF startups</span><span class="mute">thegrowthpmm.com</span></div></section>`;
+const secs=s.sections.map(x=>`<div class="sec"><h2>${fmt(x.heading)}</h2>${(x.paragraphs||[]).map(p=>`<p>${fmt(p)}</p>`).join('')}${x.checklist?`<ul class="cl">${x.checklist.map(t=>`<li><span class="box"></span><span>${fmt(t)}</span></li>`).join('')}</ul>`:''}${x.steps?`<ul class="cl">${x.steps.map((t,i)=>`<li><span class="badge n">${i+1}</span><span>${fmt(t)}</span></li>`).join('')}</ul>`:''}</div>`);
+if(s.cta)secs.push(`<div class="sec ctab dark"><h3>${fmt(s.cta.title)}</h3><p>${fmt(s.cta.body)}</p><span class="pill">${esc(s.cta.button||'Book free consultation')}</span><p style="margin-top:12px">${esc(s.cta.url)}</p></div>`);
+// paginate: fill a page until the next block would overflow
+let page=null,used=0;const MAX=1123-64-64-24;let count=1;
+const newPage=()=>{page=document.createElement('section');page.className='frame p';root.appendChild(page);used=0;count++};
+newPage();
+for(const html of secs){const t=document.createElement('div');t.innerHTML=html;const el=t.firstElementChild;page.appendChild(el);const h=el.getBoundingClientRect().height+34;if(used+h>MAX&&used>0){page.removeChild(el);newPage();page.appendChild(el)}used+=h}
+const pages=[...root.querySelectorAll('.p')];pages.forEach((p,i)=>{if(i===0)return;const f=document.createElement('div');f.className='foot';f.innerHTML=`<span class="mute">${esc(s.title.replace(/==/g,''))}</span><span class="mute">The Growth PMM &middot; ${i+1} / ${pages.length}</span>`;p.appendChild(f)})}
+</script></body></html>

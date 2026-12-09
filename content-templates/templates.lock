@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "frozen": "2026-12-09",
+  "approvedBy": "Divya Sadanandan",
+  "files": {
+    "base.css": "a678a53f53b9e043bdfa3e6a257e5976727833c5c452011d5de8e1834aa96852",
+    "lib.js": "35b6ab3d813c5de28a61bb49bf8a874e65c9439ada4dcaadad379dea35ed4ddd",
+    "link-image.html": "63713ff7287f8f5ab773f8481e06af1ca0dbc5f22e110e7819d931039a8d5cd1",
+    "social-image.html": "f891efddf4760795b1e84ae0e23127e8b84992b587dad00cbb5b61d9788b55c4",
+    "carousel.html": "daa0fe8a7db2fa5a98835a15ca63d9257e979cc2f7b9c97a54e32fa29d6bbbfe",
+    "document.html": "31b2d8ed556ef7fffef170dd62dd0b658fb414b6cb3e633f738b7159c28ff42a",
+    "render.mjs": "667014a860c91214ee0048e39648fa7ccfe2fd49e3b70837d20bf878ffa87a18"
+  }
+}

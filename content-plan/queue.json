@@ -1,0 +1,205 @@
+{
+  "_about": "The 60-day article queue (plan: https://claude.ai/artifact/X13AcgsWQzWtxNxuu8TidP). The weekly scheduled run drafts every item whose draftOn date has arrived and whose status is 'planned', oldest first, at most 2 per run, following content-plan/RUNBOOK.md. Status: planned -> drafted (PR open) -> published (PR merged). Edit this file to reorder, retitle or skip (status 'skipped') an article.",
+  "articles": [
+    {
+      "n": 1,
+      "slug": "fractional-pmm-first-90-days",
+      "title": "What a fractional PMM delivers in the first 90 days",
+      "primaryKeyword": "fractional PMM first 90 days",
+      "secondaryKeywords": [
+        "what does a fractional PMM do",
+        "fractional product marketing deliverables",
+        "fractional head of product marketing"
+      ],
+      "intent": "informational, bottom-of-funnel",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional Head of Product Marketing"
+        }
+      ],
+      "angle": "Month by month: what the founder should have in hand at day 30, 60 and 90, and what should have moved. The plan also adds a short 90-day section to the owner page: if it exists, go deeper and don't repeat it. Proof: $11M+ experimentation, 25% repositioning.",
+      "draftOn": "2026-12-09",
+      "status": "drafted",
+      "pr": 14
+    },
+    {
+      "n": 2,
+      "slug": "fractional-cmo-vs-fractional-pmm",
+      "title": "Fractional CMO vs fractional PMM: which one does a post-PMF startup need?",
+      "primaryKeyword": "fractional CMO vs fractional PMM",
+      "secondaryKeywords": [
+        "fractional product marketing vs fractional CMO",
+        "do I need a CMO or a product marketer"
+      ],
+      "intent": "comparison",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional PMM"
+        }
+      ],
+      "angle": "Comparison article AI assistants quote. Open with a one-sentence verdict. A comparison table is fine here (data across the same axes). Be fair to the CMO: say when a CMO is the right call.",
+      "draftOn": "2026-12-14",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 3,
+      "slug": "agency-vs-consultant-vs-fractional-pmm",
+      "title": "Agency, consultant or fractional PMM: how to choose",
+      "primaryKeyword": "product marketing agency vs consultant",
+      "secondaryKeywords": [
+        "fractional PMM vs agency",
+        "product marketing consultant",
+        "hire a product marketing agency"
+      ],
+      "intent": "comparison",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "product marketing consultant"
+        },
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional PMM"
+        }
+      ],
+      "angle": "Decision guide by situation: what you need fixed, who owns it afterwards, how long. Exactly one link to each owner page.",
+      "draftOn": "2026-12-21",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 4,
+      "slug": "signs-you-need-a-product-marketer",
+      "title": "Signs you need a product marketer, and when it's too early",
+      "primaryKeyword": "when to hire a product marketer",
+      "secondaryKeywords": [
+        "signs you need product marketing",
+        "first product marketing hire",
+        "is it too early to hire a PMM"
+      ],
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional Head of Product Marketing"
+        }
+      ],
+      "angle": "Honest about 'too early' (pre-PMF: founder should do it). The signs after PMF. Don't duplicate the owner page's four signs cards; go further.",
+      "draftOn": "2026-12-28",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 9,
+      "slug": "how-to-know-youre-past-product-market-fit",
+      "title": "How do you know you're past product-market fit?",
+      "primaryKeyword": "how to know you have product market fit",
+      "secondaryKeywords": [
+        "signs of product market fit",
+        "Sean Ellis 40% test",
+        "product market fit metrics",
+        "false positive product market fit"
+      ],
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/growth-stalled-after-pmf/",
+          "anchor": "why growth stalls after product-market fit"
+        }
+      ],
+      "angle": "Approved by Divya 9 Dec 2026. The signals, how to measure them (Sean Ellis 40% test, retention curves that flatten, sales cycle length, unprompted referrals) and the common false positives. Pairs with article 4 (when it's too early for a product marketer): link to it if it's published. Cite Sean Ellis's survey from a primary source.",
+      "draftOn": "2027-01-04",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 5,
+      "slug": "fix-positioning-without-rebrand",
+      "title": "How to fix startup positioning without a rebrand",
+      "primaryKeyword": "fix positioning without rebranding",
+      "secondaryKeywords": [
+        "SaaS positioning",
+        "repositioning a startup",
+        "positioning consultant"
+      ],
+      "intent": "informational, bottom-of-funnel",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "The plan's working title said 'SaaS positioning'; visible copy says 'startup' per the post-PMF rule, and 'SaaS positioning' may appear in seoTitle and description only. Proof: the 25% repositioning result. Don't publish the Positioning Sprint method as numbered steps.",
+      "draftOn": "2027-01-11",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 6,
+      "slug": "head-of-product-marketing-at-a-startup",
+      "title": "What does a head of product marketing do at a startup?",
+      "primaryKeyword": "head of product marketing for startups",
+      "secondaryKeywords": [
+        "head of product marketing responsibilities",
+        "head of product marketing startup"
+      ],
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional head of product marketing"
+        }
+      ],
+      "angle": "Buyer-intent version of a jobs query: what the role owns at a 10 to 60 person startup, how it differs from big-company PMM, and when it can be fractional. Avoid sounding like a job description.",
+      "draftOn": "2027-01-18",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 7,
+      "slug": "how-to-brief-a-product-marketing-consultant",
+      "title": "How to brief a product marketing consultant so the project works",
+      "primaryKeyword": "how to brief a product marketing consultant",
+      "secondaryKeywords": [
+        "hiring a product marketing consultant",
+        "product marketing consultant scope"
+      ],
+      "intent": "bottom-of-funnel",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "product marketing consultant"
+        }
+      ],
+      "angle": "What to bring (customer calls, win/loss, numbers), who needs to be in the room, how to define done. A short brief checklist is fine.",
+      "draftOn": "2027-01-25",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 8,
+      "slug": "customers-dont-get-it-messaging-fix",
+      "title": "Sales says customers \"don't get it\": the messaging fix",
+      "primaryKeyword": "customers don't understand our product",
+      "secondaryKeywords": [
+        "messaging framework for startups",
+        "sales messaging",
+        "positioning consultant"
+      ],
+      "intent": "problem-aware, bottom-of-funnel",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "product marketing consultant"
+        }
+      ],
+      "angle": "Diagnose comprehension vs capability. Story bank #5 (the Fi salary product nobody understood) told qualitatively, with only the approved 25% number.",
+      "draftOn": "2027-02-01",
+      "status": "planned",
+      "pr": null
+    }
+  ]
+}

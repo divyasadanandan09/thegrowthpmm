@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="lib.js"></script>
+<style>
+.f{width:1080px;height:1350px;padding:80px 84px 0}
+.k{font-size:52px;transform:rotate(-1.5deg);transform-origin:left}
+.q{font-family:var(--font-hand);font-size:260px;line-height:.6;color:var(--navy);height:120px;margin-top:40px}
+.light .q{color:var(--ink-deep)}
+.txt{font-size:76px;margin-top:20px;height:720px;overflow:hidden}
+.attr{font-size:30px;margin-top:28px}
+.num{font-family:var(--font-display);font-weight:800;font-size:300px;line-height:1;letter-spacing:-.04em;color:var(--ink-deep);margin-top:90px}
+.lbl{font-family:var(--font-display);font-weight:800;font-size:60px;margin-top:10px;color:var(--ink-deep)}
+.ctx{font-size:36px;line-height:1.4;margin-top:34px;max-width:860px;height:300px;overflow:hidden}
+.src{font-size:24px;margin-top:20px}
+.foot{margin-top:auto;height:120px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--warm-line)}
+.dark .foot{border-color:var(--navy-tint)}
+.who{font-size:26px;font-weight:600}
+</style></head><body><div id="f" class="frame f"></div>
+<script>
+// spec: { variant: "quote", kicker, text, attribution }   (dark card)
+//    or { variant: "stat", kicker, stat, label, context, source }   (light card)
+function render(s){const f=document.getElementById('f');
+f.classList.add(s.variant==='stat'?'light':'dark');
+const foot=`<div class="foot">${logo(56)}<span class="who mute">thegrowthpmm.com</span></div>`;
+if(s.variant==='stat'){f.innerHTML=`<div class="hand k">${esc(s.kicker)}</div>
+<div class="num">${esc(s.stat)}</div><div class="lbl">${fmt(s.label)}</div>
+<p class="ctx mute" id="c">${fmt(s.context)}</p>${s.source?`<div class="src mute">${esc(s.source)}</div>`:''}${foot}`;fit(document.getElementById('c'),26)}
+else{f.innerHTML=`<div class="hand k">${esc(s.kicker)}</div><div class="q">&ldquo;</div>
+<h2 class="txt" id="t">${fmt(s.text)}</h2><div class="attr mute">${esc(s.attribution||'Divya Sadanandan, The Growth PMM')}</div>${foot}`;fit(document.getElementById('t'),44)}}
+</script></body></html>

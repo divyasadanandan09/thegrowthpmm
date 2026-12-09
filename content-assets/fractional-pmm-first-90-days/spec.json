@@ -1,0 +1,60 @@
+{
+  "slug": "fractional-pmm-first-90-days",
+  "tag": "Fractional PMM",
+  "linkImage": {
+    "kicker": "before you sign anything",
+    "title": "What a fractional PMM delivers in the ==first 90 days==."
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "kicker": "before you sign anything",
+        "title": "What you should have by ==day 90==.",
+        "sub": "A fractional PMM's first quarter, month by month."
+      },
+      {
+        "type": "point",
+        "n": "30",
+        "title": "A diagnosis you can hold.",
+        "body": "One page. The constraint, the evidence, and one number to move. If it's longer than two pages, it's hedging."
+      },
+      {
+        "type": "point",
+        "n": "60",
+        "title": "Positioning, signed and shipped.",
+        "body": "Product, Sales and Marketing agree on why your best customers buy. The homepage hero is already rewritten and live."
+      },
+      {
+        "type": "point",
+        "n": "90",
+        "title": "A number that moved.",
+        "body": "The new story tested where buyers were dropping off, a weekly readout on the number, and one person on your team who owns it."
+      },
+      {
+        "type": "list",
+        "kicker": "red flags",
+        "title": "Signs it isn't working:",
+        "items": [
+          "90 days of workshops, nothing live",
+          "The diagnosis blames \"awareness\"",
+          "Nobody can name the number they own",
+          "Progress is measured in documents"
+        ],
+        "mark": "cross"
+      },
+      {
+        "type": "quote",
+        "text": "Positioning only becomes growth when it ships where buyers decide.",
+        "attribution": "Divya Sadanandan"
+      },
+      {
+        "type": "cta",
+        "kicker": "want the full version?",
+        "title": "Read the month-by-month guide.",
+        "button": "Link in the comments",
+        "url": "thegrowthpmm.com/fractional-pmm-first-90-days"
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+# Weekly blog run: the runbook
+
+The scheduled task "Weekly blog draft" starts a fresh Claude session every Monday morning (India time) and tells it to follow this file. Edit this file to change how articles are written; the scheduled task itself never needs editing.
+
+**Publishing gate:** every article goes to Divya as a pull request. Merging it publishes it (Cloudflare deploys `main` in about 2 minutes). The run never merges, never pushes to `main`, and never publishes anything outside the repo.
+
+## 0. Before anything
+
+1. Read `CLAUDE.md`, `clients/the-growth-pmm/client-context.md` and `clients/the-growth-pmm/voice-profiles/divya-sadanandan.md` in full. The client context overrides the skills' generic defaults wherever they differ (style, structure, terminology, proof).
+2. Read `src/content/posts/_README.md` (post format) and skim two existing posts to match the house layout: `growth-stalled-after-pmf.md` (single column) and `fractional-head-of-product-marketing.mdx` (banded).
+3. `git fetch origin main` and start from the latest `main`.
+
+## 1. Housekeeping
+
+For each article in `content-plan/queue.json` with status `drafted` and a `pr` number, check the PR (`gh api repos/divyasadanandan09/thegrowthpmm/pulls/<n>`). If `merged_at` is set, set its status to `published`. If it was closed without merging, set status `skipped` and note it in the PR body of this run.
+
+## 2. Pick the work
+
+Take every article with status `planned` and `draftOn` on or before today, oldest `draftOn` first, at most **2** per run. If there are none, stop: post nothing and open no PR. If every article is `published` or `skipped`, stop and say in the session summary that the 60-day queue is finished.
+
+Do sections 3 to 6 once per article. Each article gets its own branch and PR.
+
+## 3. Brief (skill: `growthpmm-seo-blog:content-brief`)
+
+Run the content-brief skill on the article's `title`, with its `primaryKeyword`, `secondaryKeywords`, `intent` and `angle` from the queue. Search the web for what currently ranks and what AI assistants answer for the primary keyword. Keep the brief in the PR description (collapsed), not in the repo.
+
+Unattended answers to the skill's questions:
+- Proof stage: **Scale**. Use only the proof table in client context section 5.
+- Persona: economic buyer (founder or CEO of a post-PMF startup).
+- Slug: use the queue's `slug` exactly (other articles link to it).
+
+## 4. Draft (skill: `growthpmm-seo-blog:write-seo-blog`)
+
+Write the article with the write-seo-blog skill, then map its output onto the site's format:
+
+| Skill output | Goes to |
+|---|---|
+| Meta title | `seoTitle`, ending ` \| The Growth PMM` |
+| H1 | `title`, sentence case, ends with a period (or a question mark for a question) |
+| Meta description | `description` (160 characters or fewer) |
+| Answer-first intro | First body paragraph. Its first sentence must be liftable on its own by an AI assistant. |
+| Key takeaways | A short plain list right after the intro, no bold. Skip it if the article is under 1,400 words. |
+| Body H2s | `##` headings, at least one phrased as the question a founder would type |
+| FAQs | `faqs:` in frontmatter (3 or 4), not in the body. Each question contains the keyword or a close variant. |
+| Conclusion and CTA | A last short section, plus `closing:` in frontmatter. CTA is the 20-minute call ("Book free consultation" is the button label the layout already renders) or the free Growth Audit at `/growth-audit/`. |
+
+Also fill `excerpt`, `tag` (two or three words), `kicker` (a short lowercase handwritten line that reads into the title, never repeating it), `lede` (two or three sentences), `published` (the run's date, YYYY-MM-DD; Divya can change it if she merges much later), `about`.
+
+Rules the run must hold, with no exceptions:
+- **Every owner-page link in the queue item**, with its anchor text, exactly once in the body. Trailing slash on every internal URL. Link one or two other live posts where it genuinely helps (check `src/content/posts/`; never link an article that isn't published yet).
+- **No placeholders in the file.** The skill's `[CLIENT DATA]`, `[INSERT ...]` and `⚠ Verify` markers are for humans; an unattended run resolves them. A third-party statistic stays only if you opened the source page and the number is on it; link the source inline. Otherwise cut the number or the sentence. A client claim stays only if it is in client context section 5.
+- **Decide the article's mode first, and say which in the PR.** Not every article needs Divya's numbers (Divya, 9 Dec 2026).
+  - *Experience-led*: built on her track record. Use proof from client context section 5, or a story-bank story in `reddit/story-bank.md` told without its unlisted numbers.
+  - *Research-led*: a well-researched, theoretical piece built on named frameworks and thought leaders (for example April Dunford on positioning, Sean Ellis's PMF survey, Geoffrey Moore's chasm, Jobs to be Done, Gartner or Forrester buying research). Her own proof is optional here; her point of view is not, so the article still takes a clear stance in her voice.
+  - Pick the mode that fits the topic. The queue's `angle` may name one; otherwise comparison, definition and framework topics usually suit research-led, and "how I'd do it" topics suit experience-led. Don't force a personal number into a piece that doesn't need one.
+- **Quotes and frameworks must be real and sourced.** Quote a named person only if you opened the page where they said it, and copy the words exactly; link the source inline. Attribute frameworks to their originators. If you can't verify a quote, paraphrase the idea with attribution, or cut it.
+- Never invent a client, a quote, a statistic or an anecdote. Never call her former employers "clients".
+- No prices, no rates, no "B2B SaaS" in visible copy, "Head of Product Marketing" never "Head of PMM", no 7.35x, "12+ years" with sectors only in any experience line.
+- Zero em and en dashes. The `.md` single-column format unless the article clearly needs cards (then `.mdx`, see `_README.md`).
+
+## 5. Polish (skill: `growthpmm-seo-blog:on-page-optimize`)
+
+Run on-page-optimize on the draft for the FAQ, internal linking and E-E-A-T passes only (the layout already emits Article, BreadcrumbList and FAQPage schema, so add no schema by hand). Then run the write-seo-blog skill's Expert Editor Pass. SEMrush isn't connected to this run: do the SWA readiness check instead (word count, average sentence length, keyword density at or under 2.5%, em dash count) and report it in the PR.
+
+Finally read the whole draft once against Divya's anti-AI rules in the voice profile and client context section 8: no "it's not X, it's Y", no rule-of-three padding, no meta-commentary, no hedging openers, no "imagine a company that...", varied sentence length.
+
+## 5b. Visuals (frozen templates in `content-templates/`)
+
+Read `content-templates/README.md`. Never edit a template file; `npm run check:templates` must pass.
+
+1. **Always** make the link image (`linkImage` in the spec) and set `image: "/og/<slug>.png"` in the post's frontmatter.
+2. **Then take a call** on one LinkedIn visual, using the README's "Use it when" column: a carousel when the article has a framework, stages, steps or a comparison with 3 or more parts; otherwise a single image (quote or stat) if there's one strong line or one verified number; otherwise none.
+3. **A document** only when the reader would reuse something (checklist, brief, scorecard, template). If you make one, link it once in the body as `/downloads/<slug>.pdf` with a plain line like "Download the checklist (PDF)".
+4. Write `content-assets/<slug>/spec.json`, run `npm run render:visuals -- content-assets/<slug>/spec.json`, then open every PNG in `content-assets/<slug>/preview/` and the link image, and check nothing is cut off or shrunk to unreadable. Shorten the words if it is; never change the template.
+5. Words on visuals follow every article rule (no dashes, no prices, sourced numbers only), and the render refuses the worst breaks.
+
+## 6. Check, build, open the PR
+
+1. `npm run check:posts -- src/content/posts/<slug>.md` must show 0 errors, and `npm run check:templates` must pass. Fix every error. Fix warnings unless there's a reason, and say the reason in the PR.
+2. `PUBLIC_AUDIT_ENDPOINT=https://example.invalid npm run build` must pass, and `dist/<slug>/index.html` must exist.
+3. In `content-plan/queue.json` set the article's status to `drafted` (the PR number goes in after step 5).
+4. Commit on a new branch (`claude/blog-<slug>`, or the branch the session is told to use), push, and open a PR against `main`:
+   - Title: `Blog: <title without the final period>`
+   - Body, in this order: the attribution lines the session requires; **What to check** (any claim she should confirm, the external sources used with links, and anything cut for lack of a source); **Make it yours** (two or three specific questions where a story or number from her own work would make a section stronger, each naming the section); **Visuals** (which ones you made and why, with the link image and the first carousel slide or the single image embedded from the branch, and where the files are); **LinkedIn post** (see step 7, and say which visual to attach); **After you merge** (the steps below, verbatim); the SWA readiness numbers; the brief, inside a `<details>` block.
+5. Put the PR number into the queue item's `pr`, commit and push again. Add `divyasadanandan09` as assignee, then request her review (two separate calls).
+
+## 7. LinkedIn post (skill: `growthpmm-linkedin-content:founder-post`)
+
+Run founder-post for Divya Sadanandan with the article's main argument as the topic. POV/craft structure, hook first line never starting with "I", 150 to 250 words, ends with a question or a dry one-liner, "Link in the first comment." and two or three hashtags. Put the main post and one alternative hook in the PR body. Never post it anywhere.
+
+## "After you merge" block (paste into every PR)
+
+> **After you merge** (2 minutes, on publish day)
+> 1. Wait about 2 minutes, then open `https://www.thegrowthpmm.com/<slug>/` to check it's live. *This confirms Cloudflare finished publishing.*
+> 2. Go to search.google.com/search-console, signed in as divya@thegrowthpmm.com. *Search Console is where you ask Google to read a new page.*
+> 3. Click the search bar at the very top ("Inspect any URL"), paste the address from step 1, press Enter, wait for the check to finish.
+> 4. Click **Request indexing**, wait for "Indexing requested", click **Got it**. *This puts the article at the front of Google's queue instead of waiting weeks.*
+> 5. Post the LinkedIn draft below, then add the article link as the first comment. *LinkedIn sends you more visitors than Google today, and gives AI assistants a second place to find the article.*

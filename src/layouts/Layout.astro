@@ -6,13 +6,20 @@ export interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  // Per-page link preview, a site path like /og/<slug>.png (rendered from
+  // content-templates/link-image.html). Falls back to the brand card.
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
   title = "The Growth PMM | Fractional Head of Product Marketing for Post-PMF Startups",
   description = "Fractional Head of Product Marketing for post-PMF startups. I find what's already driving your growth, build your story and channels around it, and hand your team a system that keeps working.",
   noindex = false,
+  image,
+  imageAlt,
 } = Astro.props;
+const ogImage = image ? `${(Astro.site?.href || "https://www.thegrowthpmm.com/").replace(/\/$/, "")}${image}` : null;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
@@ -95,18 +102,18 @@ const entitySchema = {
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${SITE}/og-image.png?v=2`} />
-    <meta property="og:image:secure_url" content={`${SITE}/og-image.png?v=2`} />
+    <meta property="og:image" content={ogImage ?? `${SITE}/og-image.png?v=2`} />
+    <meta property="og:image:secure_url" content={ogImage ?? `${SITE}/og-image.png?v=2`} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Growth PMM | Fractional Head of Product Marketing" />
+    <meta property="og:image:alt" content={imageAlt ?? "The Growth PMM | Fractional Head of Product Marketing"} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${SITE}/og-image.png?v=2`} />
+    <meta name="twitter:image" content={ogImage ?? `${SITE}/og-image.png?v=2`} />
 
     <title>{title}</title>
 
