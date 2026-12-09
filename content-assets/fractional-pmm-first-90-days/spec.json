@@ -3,55 +3,54 @@
   "tag": "Fractional PMM",
   "linkImage": {
     "kicker": "before you sign anything",
-    "title": "What a fractional PMM delivers in the ==first 90 days==."
+    "title": "What to expect from a fractional PMM in the ==first 90 days==."
   },
   "carousel": {
     "slides": [
       {
         "type": "cover",
         "kicker": "before you sign anything",
-        "title": "What you should have by ==day 90==.",
-        "sub": "A fractional PMM's first quarter, month by month."
+        "title": "Three ways to hire a ==fractional PMM==.",
+        "sub": "And what each should deliver in 90 days."
       },
       {
         "type": "point",
-        "n": "30",
-        "title": "A diagnosis you can hold.",
-        "body": "One page. The constraint, the evidence, and one number to move. If it's longer than two pages, it's hedging."
+        "n": "1",
+        "title": "A one-off project.",
+        "body": "One problem, fixed scope, an end date. Like a Positioning Sprint. Done, live and handed over, usually well inside 90 days."
       },
       {
         "type": "point",
-        "n": "60",
-        "title": "Positioning, signed and shipped.",
-        "body": "Product, Sales and Marketing agree on why your best customers buy. The homepage hero is already rewritten and live."
+        "n": "2",
+        "title": "A retainer.",
+        "body": "Senior time each month. You set the list, they ship it to a senior standard. Judge it on what went live."
       },
       {
         "type": "point",
-        "n": "90",
-        "title": "A number that moved.",
-        "body": "The new story tested where buyers were dropping off, a weekly readout on the number, and one person on your team who owns it."
+        "n": "3",
+        "title": "Ongoing ownership.",
+        "body": "They set the list, sit in planning and answer for a number. Diagnosis, positioning, shipped surfaces, a number that moved."
       },
       {
         "type": "list",
-        "kicker": "red flags",
-        "title": "Signs it isn't working:",
+        "kicker": "how to choose",
+        "title": "Pick by the problem:",
         "items": [
-          "90 days of workshops, nothing live",
-          "The diagnosis blames \"awareness\"",
-          "Nobody can name the number they own",
-          "Progress is measured in documents"
+          "One clear blocker: a project",
+          "Known work, no senior hands: a retainer",
+          "Nobody owns the story: ongoing ownership"
         ],
-        "mark": "cross"
+        "mark": "tick"
       },
       {
         "type": "quote",
-        "text": "Positioning only becomes growth when it ships where buyers decide.",
+        "text": "Retainer or ownership comes down to who sets the agenda.",
         "attribution": "Divya Sadanandan"
       },
       {
         "type": "cta",
         "kicker": "want the full version?",
-        "title": "Read the month-by-month guide.",
+        "title": "Read the full guide.",
         "button": "Link in the comments",
         "url": "thegrowthpmm.com/fractional-pmm-first-90-days"
       }

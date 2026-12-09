@@ -7,7 +7,6 @@ tag: "Fractional PMM"
 kicker: "before you sign anything"
 lede: "Fractional PMMs don't all work the same way. Some take a single project, some take a retainer and pick up whatever matters most that month, some own product marketing outright. Here is what each should deliver in the first 90 days, and how to tell which one you need."
 published: 2026-12-09
-draft: true
 about: "Fractional product marketing engagement models, first 90 days"
 image: "/og/fractional-pmm-first-90-days.png"
 faqKicker: "straight answers"
