@@ -2,7 +2,7 @@
 // Errors fail (exit 1). Warnings print but pass. The weekly blog automation runs
 // this before opening a pull request; run it yourself after editing a post.
 // The rules come from CLAUDE.md and clients/the-growth-pmm/client-context.md.
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, basename } from "node:path";
 
 const DIR = "src/content/posts";
@@ -68,6 +68,11 @@ for (const file of files) {
       err(file, `internal link ${href} needs a trailing slash.`);
   }
 
+  // Visuals: the link image and any download must exist (rendered from content-templates/).
+  const img = (fm.match(/^image:\s*"(.*)"\s*$/m) || [])[1];
+  if (img && !existsSync(`public${img}`)) err(file, `image ${img} is missing. Run npm run render:visuals.`);
+  for (const href of links) if (href.startsWith("/downloads/") && !existsSync(`public${href.split(/[?#]/)[0]}`)) err(file, `download ${href} is missing. Run npm run render:visuals.`);
+
   // Frontmatter shape
   const title = (fm.match(/^title:\s*"(.*)"\s*$/m) || [])[1];
   if (title && !title.endsWith(".") && !title.endsWith("?")) warn(file, "title should end with a period (house style).");
@@ -91,6 +96,7 @@ for (const file of files) {
     const words = prose.split(/\s+/).filter(Boolean).length;
     if (words < 1200 || words > 2200) warn(file, `body is ${words} words (plan range 1,400 to 2,000).`);
     if (!/^faqs:/m.test(fm)) err(file, "plan articles need 3 to 4 faqs (they become FAQ schema).");
+    if (!img) err(file, "plan articles need a link image (image: /og/<slug>.png from content-templates/link-image.html).");
   }
 }
 

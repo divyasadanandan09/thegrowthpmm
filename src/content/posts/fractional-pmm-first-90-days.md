@@ -8,6 +8,7 @@ kicker: "before you sign anything"
 lede: "Hiring a fractional PMM is a bet on a quarter. Here is what you should be able to hold in your hands at day 30, day 60 and day 90, what should have moved by then, and the warning signs that say it isn't working."
 published: 2026-12-09
 about: "Fractional product marketing engagement, first 90 days"
+image: "/og/fractional-pmm-first-90-days.png"
 faqKicker: "straight answers"
 faqTitle: "Questions founders ask before hiring a fractional PMM."
 faqs:

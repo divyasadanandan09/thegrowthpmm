@@ -86,6 +86,9 @@ const posts = defineCollection({
         offers: z.array(z.object({ price: z.string(), priceCurrency: z.string() })).default([]),
       })
       .optional(),
+    // Link preview image, a site path like /og/<slug>.png. Rendered from the
+    // frozen template in content-templates/ (node content-templates/render.mjs).
+    image: z.string().regex(/^\/og\/[a-z0-9-]+\.png$/).optional(),
     // Drafts build nowhere: no page, no blog card, no sitemap entry.
     draft: z.boolean().default(false),
   }),

@@ -1,0 +1,40 @@
+/* The Growth PMM content templates, v1 (frozen 2026-12-09).
+   Built on the site design system: tokens from ds-bundle/tokens/tokens.css,
+   self-hosted fonts from public/fonts. Lime is fill-only: never lime text on
+   a light background. Coral means drop-off only and is unused here. */
+@import url('../ds-bundle/tokens/tokens.css');
+@font-face{font-family:'Bricolage Grotesque';font-weight:200 800;src:url('../public/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:100 900;src:url('../public/fonts/inter-latin.woff2') format('woff2')}
+@font-face{font-family:'Caveat';font-weight:400 700;src:url('../public/fonts/caveat-latin.woff2') format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{font-family:var(--font-body);color:var(--ink);-webkit-font-smoothing:antialiased}
+.frame{position:relative;overflow:hidden;display:flex;flex-direction:column}
+/* light surface: the hero canvas, a soft lime glow and the site's grid */
+.light{background:
+  radial-gradient(55% 60% at 92% 6%, rgba(219,255,0,.26) 0%, rgba(219,255,0,0) 62%),
+  radial-gradient(60% 70% at 8% 100%, #dfe5fb 0%, rgba(223,229,251,0) 65%),
+  linear-gradient(rgba(22,24,15,.05) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(22,24,15,.05) 1px,transparent 1px) 0 0/48px 48px,
+  #e9edf7}
+.dark{background:
+  radial-gradient(50% 50% at 90% 0%, rgba(219,255,0,.14) 0%, rgba(219,255,0,0) 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+  var(--ink-deep);color:#fff}
+h1,h2,h3,.display{font-family:var(--font-display);font-weight:800;color:var(--ink-deep);letter-spacing:-.02em;line-height:1.06}
+.dark h1,.dark h2,.dark h3,.dark .display{color:#fff}
+.hand{font-family:var(--font-hand);font-weight:700;color:var(--ink-deep);line-height:1}
+.dark .hand{color:var(--navy)}
+.mute{color:var(--ink-mute)}
+.dark .mute{color:var(--on-navy-mute)}
+.marker{background-image:linear-gradient(101deg,rgba(219,255,0,0) .6%,rgba(219,255,0,.92) 2.2%,rgba(219,255,0,.82) 96%,rgba(219,255,0,0) 99.4%);border-radius:.7em .3em .6em .2em;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dark .marker{background:none;color:var(--navy);padding:0}
+.tag{display:inline-block;font-family:var(--font-display);font-weight:800;border-radius:999px;box-shadow:0 8px 20px rgba(22,24,15,.18);transform:rotate(-3deg)}
+.tag.lime{background:var(--navy);color:var(--ink-deep)}
+.tag.ink{background:var(--ink-deep);color:var(--navy)}
+.pill{display:inline-flex;align-items:center;gap:.5em;background:var(--navy);color:var(--ink);font-weight:700;border-radius:90px}
+.badge{display:inline-grid;place-items:center;border-radius:50%;background:var(--navy);color:var(--ink-deep);font-family:var(--font-display);font-weight:800;box-shadow:0 6px 14px rgba(22,24,15,.16)}
+.brand{display:inline-flex;align-items:center;gap:.45em;font-weight:800;letter-spacing:-.01em}
+.dark .brand{color:#fff}
+.check{flex:none;display:inline-grid;place-items:center;border-radius:50%;background:var(--navy);color:var(--ink-deep)}

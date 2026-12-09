@@ -64,14 +64,24 @@ Run on-page-optimize on the draft for the FAQ, internal linking and E-E-A-T pass
 
 Finally read the whole draft once against Divya's anti-AI rules in the voice profile and client context section 8: no "it's not X, it's Y", no rule-of-three padding, no meta-commentary, no hedging openers, no "imagine a company that...", varied sentence length.
 
+## 5b. Visuals (frozen templates in `content-templates/`)
+
+Read `content-templates/README.md`. Never edit a template file; `npm run check:templates` must pass.
+
+1. **Always** make the link image (`linkImage` in the spec) and set `image: "/og/<slug>.png"` in the post's frontmatter.
+2. **Then take a call** on one LinkedIn visual, using the README's "Use it when" column: a carousel when the article has a framework, stages, steps or a comparison with 3 or more parts; otherwise a single image (quote or stat) if there's one strong line or one verified number; otherwise none.
+3. **A document** only when the reader would reuse something (checklist, brief, scorecard, template). If you make one, link it once in the body as `/downloads/<slug>.pdf` with a plain line like "Download the checklist (PDF)".
+4. Write `content-assets/<slug>/spec.json`, run `npm run render:visuals -- content-assets/<slug>/spec.json`, then open every PNG in `content-assets/<slug>/preview/` and the link image, and check nothing is cut off or shrunk to unreadable. Shorten the words if it is; never change the template.
+5. Words on visuals follow every article rule (no dashes, no prices, sourced numbers only), and the render refuses the worst breaks.
+
 ## 6. Check, build, open the PR
 
-1. `npm run check:posts -- src/content/posts/<slug>.md` must show 0 errors. Fix every error. Fix warnings unless there's a reason, and say the reason in the PR.
+1. `npm run check:posts -- src/content/posts/<slug>.md` must show 0 errors, and `npm run check:templates` must pass. Fix every error. Fix warnings unless there's a reason, and say the reason in the PR.
 2. `PUBLIC_AUDIT_ENDPOINT=https://example.invalid npm run build` must pass, and `dist/<slug>/index.html` must exist.
 3. In `content-plan/queue.json` set the article's status to `drafted` (the PR number goes in after step 5).
 4. Commit on a new branch (`claude/blog-<slug>`, or the branch the session is told to use), push, and open a PR against `main`:
    - Title: `Blog: <title without the final period>`
-   - Body, in this order: the attribution lines the session requires; **What to check** (any claim she should confirm, the external sources used with links, and anything cut for lack of a source); **Make it yours** (two or three specific questions where a story or number from her own work would make a section stronger, each naming the section); **LinkedIn post** (see step 7); **After you merge** (the steps below, verbatim); the SWA readiness numbers; the brief, inside a `<details>` block.
+   - Body, in this order: the attribution lines the session requires; **What to check** (any claim she should confirm, the external sources used with links, and anything cut for lack of a source); **Make it yours** (two or three specific questions where a story or number from her own work would make a section stronger, each naming the section); **Visuals** (which ones you made and why, with the link image and the first carousel slide or the single image embedded from the branch, and where the files are); **LinkedIn post** (see step 7, and say which visual to attach); **After you merge** (the steps below, verbatim); the SWA readiness numbers; the brief, inside a `<details>` block.
 5. Put the PR number into the queue item's `pr`, commit and push again. Add `divyasadanandan09` as assignee, then request her review (two separate calls).
 
 ## 7. LinkedIn post (skill: `growthpmm-linkedin-content:founder-post`)

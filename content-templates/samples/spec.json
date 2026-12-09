@@ -1,0 +1,100 @@
+{
+  "slug": "template-samples",
+  "tag": "Sample",
+  "linkImage": {
+    "kicker": "sample kicker",
+    "title": "A sample headline that runs to ==two lines== on the card."
+  },
+  "social": {
+    "variant": "quote",
+    "kicker": "a line i keep coming back to",
+    "text": "The most dangerous positioning is the kind ==everyone agrees on==."
+  },
+  "document": {
+    "kicker": "the brief",
+    "title": "How to brief a product marketing consultant.",
+    "sub": "A one-page checklist to fill in before the first call.",
+    "sections": [
+      {
+        "heading": "Bring these to the first call",
+        "paragraphs": [
+          "The consultant can only diagnose what they can see. Send these a week ahead."
+        ],
+        "checklist": [
+          "Five recorded sales calls, two of them lost deals",
+          "Your last ten wins and losses, with a contact for each",
+          "Product analytics on where new users stall",
+          "The number you want to move, and its current value"
+        ]
+      },
+      {
+        "heading": "Decide who is in the room",
+        "steps": [
+          "The founder, for the first two sessions at least",
+          "Whoever runs Sales day to day",
+          "The person who will own the positioning afterwards"
+        ]
+      },
+      {
+        "heading": "Define done",
+        "paragraphs": [
+          "Done is shipped surfaces and an agreed number, not a deck. Write both down before work starts."
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Want a second pair of eyes on your brief?",
+      "body": "A 20-minute call, no pitch.",
+      "url": "thegrowthpmm.com"
+    }
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "kicker": "sample kicker",
+        "title": "A cover title with ==one marked phrase==.",
+        "sub": "One line of context under the title."
+      },
+      {
+        "type": "point",
+        "n": "1",
+        "title": "One idea per slide.",
+        "body": "Two or three sentences that explain the point. Keep each slide readable without the caption."
+      },
+      {
+        "type": "list",
+        "kicker": "checklist",
+        "title": "A list slide, ticks for do:",
+        "items": [
+          "First item",
+          "Second item",
+          "Third item"
+        ]
+      },
+      {
+        "type": "list",
+        "kicker": "red flags",
+        "title": "Or crosses for don't:",
+        "items": [
+          "First mistake",
+          "Second mistake",
+          "Third mistake"
+        ],
+        "mark": "cross"
+      },
+      {
+        "type": "quote",
+        "text": "A line worth quoting, in Divya's words or a sourced thought leader's.",
+        "attribution": "Divya Sadanandan"
+      },
+      {
+        "type": "cta",
+        "kicker": "want the full version?",
+        "title": "Read the full article.",
+        "button": "Link in the comments",
+        "url": "thegrowthpmm.com/your-article"
+      }
+    ]
+  }
+}

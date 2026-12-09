@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="lib.js"></script>
+<style>
+.f{width:1200px;height:630px;padding:56px 72px 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.k{font-size:46px;margin-top:40px;transform:rotate(-1.5deg);transform-origin:left}
+h1{font-size:76px;margin-top:14px;max-width:1056px;height:270px;overflow:hidden}
+.bottom{margin-top:auto;height:84px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--warm-line)}
+.url{font-weight:700;font-size:24px;color:var(--ink-deep)}
+.by{font-size:22px}
+</style></head><body><div id="f" class="frame light f"></div>
+<script>
+// spec: { kicker, title, tag }
+function render(s){document.getElementById('f').innerHTML=`
+<div class="top">${logo(52)}${s.tag?`<span class="tag ink" style="font-size:22px;padding:10px 22px">${esc(s.tag)}</span>`:''}</div>
+<div class="hand k">${esc(s.kicker)}</div>
+<h1 id="t">${fmt(s.title)}</h1>
+<div class="bottom"><span class="by mute">By Divya Sadanandan, Fractional Head of Product Marketing</span><span class="url">thegrowthpmm.com</span></div>`;
+fit(document.getElementById('t'),40)}
+</script></body></html>

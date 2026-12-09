@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="lib.js"></script>
+<style>
+@page{size:1080px 1350px;margin:0}
+.s{width:1080px;height:1350px;padding:84px 84px 0;page-break-after:always;break-after:page}
+.s>*{flex-shrink:0}
+.grow{flex:1 1 auto!important;min-height:0;overflow:hidden}
+.k{font-size:54px;transform:rotate(-1.5deg);transform-origin:left}
+.cover h1{font-size:104px;margin-top:30px;height:640px;overflow:hidden}
+.sub{font-size:38px;line-height:1.35;margin-top:28px;max-width:860px}
+.swipe{font-family:var(--font-hand);font-weight:700;font-size:50px;margin-top:auto;margin-bottom:36px;align-self:flex-end;display:flex;align-items:center;gap:16px}
+.badge.big{width:118px;height:118px;font-size:60px;transform:rotate(-6deg)}
+.point h2{font-size:84px;margin-top:56px;max-height:380px;overflow:hidden}
+.body{font-size:46px;line-height:1.4;margin-top:40px;margin-bottom:40px}
+.list h2{font-size:78px;margin-top:20px;max-height:280px;overflow:hidden}
+.items{list-style:none;margin-top:52px;margin-bottom:40px;display:flex;flex-direction:column;gap:34px}
+.items li{display:flex;gap:28px;align-items:flex-start;font-size:44px;line-height:1.3;font-weight:500}
+.items .check{width:58px;height:58px;margin-top:2px}
+.items .check.x{background:var(--ink-deep);color:#fff}
+.quote .q{font-family:var(--font-hand);font-size:260px;line-height:.6;color:var(--navy);height:110px;margin-top:40px}
+.quote h2{font-size:78px;margin-top:20px;max-height:760px;overflow:hidden}
+.attr{font-size:32px;margin-top:20px}
+.cta h2{font-size:100px;margin-top:40px}
+.cta .pill{font-size:40px;padding:28px 52px;margin-top:70px;align-self:flex-start}
+.url{font-size:32px;margin-top:34px;font-weight:600}
+.foot{margin-top:auto;height:124px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--warm-line);font-size:26px}
+.dark .foot{border-color:var(--navy-tint)}
+</style></head><body><div id="root"></div>
+<script>
+// spec: { slides: [ ...one of... ] }  First slide should be a cover, last a cta. 5 to 10 slides.
+//  { type:"cover", kicker, title, sub }
+//  { type:"point", n, title, body }
+//  { type:"list",  kicker, title, items:[...], mark:"tick"|"cross" }   (3 to 5 items; cross for red flags or mistakes)
+//  { type:"quote", text, attribution }
+//  { type:"cta",   kicker, title, url, button }
+function render(spec){const n=spec.slides.length;
+document.getElementById('root').innerHTML=spec.slides.map((s,i)=>{
+ const dark=s.type==='quote'||s.type==='cta';
+ const foot=`<div class="foot">${logo(50)}<span class="mute">${i+1} / ${n}</span></div>`;
+ let inner='';
+ if(s.type==='cover')inner=`<div class="hand k">${esc(s.kicker)}</div><h1 class="fitme">${fmt(s.title)}</h1>${s.sub?`<p class="sub mute">${fmt(s.sub)}</p>`:''}<div class="swipe">swipe <svg width="70" height="34" viewBox="0 0 70 34" fill="none" stroke="#16180f" stroke-width="4" stroke-linecap="round"><path d="M3 20c14-10 34-12 60-4M50 6l14 10-14 12"/></svg></div>`;
+ if(s.type==='point')inner=`<span class="badge big">${esc(s.n)}</span><h2 class="fitme">${fmt(s.title)}</h2><p class="body mute fitme grow">${fmt(s.body)}</p>`;
+ if(s.type==='list')inner=`${s.kicker?`<div class="hand k">${esc(s.kicker)}</div>`:''}<h2 class="fitme">${fmt(s.title)}</h2><ul class="items fitme grow">${s.items.map(t=>`<li><span class="check${s.mark==='cross'?' x':''}">${s.mark==='cross'?CROSS:TICK}</span><span>${fmt(t)}</span></li>`).join('')}</ul>`;
+ if(s.type==='quote')inner=`<div class="q">&ldquo;</div><h2 class="fitme">${fmt(s.text)}</h2><div class="attr mute">${esc(s.attribution||'Divya Sadanandan')}</div><div style="flex:1"></div>`;
+ if(s.type==='cta')inner=`<div class="hand k">${esc(s.kicker||'want the full version?')}</div><h2>${fmt(s.title)}</h2><span class="pill">${esc(s.button||'Read the article')}</span><div class="url mute">${esc(s.url)}</div><div style="flex:1"></div>`;
+ return `<section class="frame s ${dark?'dark':'light'} ${s.type}">${inner}${foot}</section>`}).join('');
+document.querySelectorAll('.fitme').forEach(el=>fit(el,28))}
+</script></body></html>

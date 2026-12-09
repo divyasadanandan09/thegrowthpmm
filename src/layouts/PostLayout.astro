@@ -107,7 +107,7 @@ const serviceSchema = d.service
 const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: "/blog/", label: "Back to blog" };
 ---
 
-<Layout title={d.seoTitle} description={d.description}>
+<Layout title={d.seoTitle} description={d.description} image={d.image} imageAlt={d.image ? d.title : undefined}>
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
   {serviceSchema && <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />}
