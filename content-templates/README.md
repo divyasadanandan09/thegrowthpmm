@@ -19,7 +19,9 @@ At most one LinkedIn visual per article: a carousel **or** a single image, never
 2. `npm run render:visuals -- content-assets/<slug>/spec.json`
 3. Look at `content-assets/<slug>/preview/` before committing.
 
-The render refuses specs that break house rules (dashes, prices, "Head of PMM", "B2B SaaS", 7.35x). Every number on a visual must also be in the article and come from client context section 5 or a cited source.
+**Word limits** (the render refuses anything longer, so cut words rather than shrink type): link-image title 12, carousel cover title 8 and sub 12, point title 6 and body 30, list title 7 and 8 per item, quote 14, cta title 6, social quote 14, stat label 4, document title 10. A visual is read mid-scroll, so a long title belongs in the article.
+
+The render also refuses specs that break house rules (dashes, prices, "Head of PMM", "B2B SaaS", 7.35x). Every number on a visual must also be in the article and come from client context section 5 or a cited source.
 
 ## Editing in Canva
 
