@@ -1,5 +1,5 @@
 {
-  "_about": "The 60-day article queue (plan: https://claude.ai/artifact/X13AcgsWQzWtxNxuu8TidP). The weekly scheduled run drafts every item whose draftOn date has arrived and whose status is 'planned', oldest first, at most 2 per run, following content-plan/RUNBOOK.md. Status: planned -> drafted (PR open) -> published (PR merged). Edit this file to reorder, retitle or skip (status 'skipped') an article.",
+  "_about": "The article queue (60-day plan https://claude.ai/artifact/X13AcgsWQzWtxNxuu8TidP, extended to March 2027 from founder-question research on 9 Dec 2026, see content-plan/RESEARCH.md). The weekly scheduled run drafts every item whose draftOn date has arrived and whose status is 'planned', oldest first, at most 2 per run, following content-plan/RUNBOOK.md. Two items can share a draftOn date (two articles that week). Status: planned -> drafted (PR open) -> published (PR merged). founderQuestions and sources are the research behind each item: use them in the brief. Edit this file to reorder, retitle or skip (status 'skipped') an article. The monthly research run adds and reorders items; it never touches drafted or published ones.",
   "articles": [
     {
       "n": 1,
@@ -45,6 +45,50 @@
       "pr": null
     },
     {
+      "n": 8,
+      "slug": "customers-dont-get-it-messaging-fix",
+      "title": "Sales says customers \"don't get it\": the messaging fix",
+      "primaryKeyword": "customers don't understand our product",
+      "secondaryKeywords": [
+        "messaging framework for startups",
+        "sales messaging",
+        "positioning consultant"
+      ],
+      "intent": "problem-aware, bottom-of-funnel",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "product marketing consultant"
+        }
+      ],
+      "angle": "Diagnose comprehension vs capability. Story bank #5 (the Fi salary product nobody understood) told qualitatively, with only the approved 25% number.",
+      "draftOn": "2026-12-21",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 5,
+      "slug": "fix-positioning-without-rebrand",
+      "title": "How to fix startup positioning without a rebrand",
+      "primaryKeyword": "fix positioning without rebranding",
+      "secondaryKeywords": [
+        "SaaS positioning",
+        "repositioning a startup",
+        "positioning consultant"
+      ],
+      "intent": "informational, bottom-of-funnel",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "The plan's working title said 'SaaS positioning'; visible copy says 'startup' per the post-PMF rule, and 'SaaS positioning' may appear in seoTitle and description only. Proof: the 25% repositioning result. Don't publish the Positioning Sprint method as numbered steps.",
+      "draftOn": "2026-12-28",
+      "status": "planned",
+      "pr": null
+    },
+    {
       "n": 3,
       "slug": "agency-vs-consultant-vs-fractional-pmm",
       "title": "Agency, consultant or fractional PMM: how to choose",
@@ -66,29 +110,7 @@
         }
       ],
       "angle": "Decision guide by situation: what you need fixed, who owns it afterwards, how long. Exactly one link to each owner page.",
-      "draftOn": "2026-12-21",
-      "status": "planned",
-      "pr": null
-    },
-    {
-      "n": 4,
-      "slug": "signs-you-need-a-product-marketer",
-      "title": "Signs you need a product marketer, and when it's too early",
-      "primaryKeyword": "when to hire a product marketer",
-      "secondaryKeywords": [
-        "signs you need product marketing",
-        "first product marketing hire",
-        "is it too early to hire a PMM"
-      ],
-      "intent": "informational",
-      "links": [
-        {
-          "href": "/fractional-head-of-product-marketing/",
-          "anchor": "fractional Head of Product Marketing"
-        }
-      ],
-      "angle": "Honest about 'too early' (pre-PMF: founder should do it). The signs after PMF. Don't duplicate the owner page's four signs cards; go further.",
-      "draftOn": "2026-12-28",
+      "draftOn": "2027-01-04",
       "status": "planned",
       "pr": null
     },
@@ -116,14 +138,67 @@
       "pr": null
     },
     {
-      "n": 5,
-      "slug": "fix-positioning-without-rebrand",
-      "title": "How to fix startup positioning without a rebrand",
-      "primaryKeyword": "fix positioning without rebranding",
+      "n": 4,
+      "slug": "signs-you-need-a-product-marketer",
+      "title": "Signs you need a product marketer, and when it's too early",
+      "primaryKeyword": "when to hire a product marketer",
       "secondaryKeywords": [
-        "SaaS positioning",
-        "repositioning a startup",
-        "positioning consultant"
+        "signs you need product marketing",
+        "first product marketing hire",
+        "is it too early to hire a PMM"
+      ],
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional Head of Product Marketing"
+        }
+      ],
+      "angle": "Honest about 'too early' (pre-PMF: founder should do it). The signs after PMF. Don't duplicate the owner page's four signs cards; go further.",
+      "draftOn": "2027-01-11",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 10,
+      "slug": "positioning-vs-messaging",
+      "title": "Positioning vs messaging: what's the difference, and which do you fix first?",
+      "primaryKeyword": "positioning vs messaging",
+      "secondaryKeywords": [
+        "difference between positioning and messaging",
+        "positioning vs messaging vs copy",
+        "what is positioning in marketing"
+      ],
+      "intent": "informational, definition",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "Research-led. Open with a two-sentence definition an AI assistant can lift. Positioning is the decision (who it's for, what it beats, why it wins), messaging is how that decision is said, copy is the words on one surface. Use April Dunford's components, attributed. End with the order to fix them in, and the symptom that tells a founder which one is broken. Also link /tools/messaging-score/ once.",
+      "founderQuestions": [
+        "What is the actual difference between positioning, messaging and copy?",
+        "What is positioning in plain English, and why does everyone insist we've got it wrong?"
+      ],
+      "sources": [
+        "https://echai.ventures/explore/positioning",
+        "https://forgetthefunnel.com/resources/ep-24-positioning-vs-messaging",
+        "https://www.aha.io/blog/positioning-vs-messaging"
+      ],
+      "draftOn": "2027-01-11",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 12,
+      "slug": "position-against-a-bigger-competitor",
+      "title": "How to position against a bigger, better-funded competitor",
+      "primaryKeyword": "how to compete with a bigger competitor",
+      "secondaryKeywords": [
+        "positioning against an incumbent",
+        "competitive positioning for startups",
+        "how to differentiate from competitors"
       ],
       "intent": "informational, bottom-of-funnel",
       "links": [
@@ -132,8 +207,138 @@
           "anchor": "positioning consultant"
         }
       ],
-      "angle": "The plan's working title said 'SaaS positioning'; visible copy says 'startup' per the post-PMF rule, and 'SaaS positioning' may appear in seoTitle and description only. Proof: the 25% repositioning result. Don't publish the Positioning Sprint method as numbered steps.",
-      "draftOn": "2027-01-11",
+      "angle": "Founders ask this more than any other positioning question. The answer is segment, not feature war: pick the buyers the incumbent serves worst and be the obvious choice there. Cover how to answer 'how are you different from X?' on a first call without trashing X. Research-led (Dunford's competitive alternatives), her point of view on choosing the segment.",
+      "founderQuestions": [
+        "Buyers keep comparing us to a big incumbent. How do I respond on a first call?",
+        "Our competitor's category is bigger and better funded. How do I carve out a segment we can win?",
+        "Everyone we sell to already uses the incumbent. How do I position against them without trashing them?"
+      ],
+      "sources": [
+        "https://echai.ventures/explore/positioning",
+        "https://lsvp.com/stories/how-to-stand-out-from-your-competition/"
+      ],
+      "draftOn": "2027-01-18",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 17,
+      "slug": "ai-startups-all-sound-the-same",
+      "title": "Every AI startup sounds the same. How to position yours so it doesn't",
+      "primaryKeyword": "AI product positioning",
+      "secondaryKeywords": [
+        "how to position an AI product",
+        "AI startup differentiation",
+        "AI startup messaging"
+      ],
+      "intent": "informational, timely",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "Timely: AI launches all claim speed, copilots and agents. The fix is the job and the proof, not the model. Lead with what changes for the buyer and what it replaces. Link /ai-product-marketing/ once (her AI pillar) and keep the owner link. Research-led with her stance; no named competitors mocked.",
+      "founderQuestions": [
+        "Hundreds of AI products launch every week. How do you even get noticed?",
+        "Do we even need positioning if AI agents handle our marketing?"
+      ],
+      "sources": [
+        "https://www.eu-startups.com/2026/02/how-startups-differentiate-when-everything-sounds-like-ai",
+        "https://withrival.com/blog/why-most-ai-startups-have-terrible-positioning"
+      ],
+      "draftOn": "2027-01-18",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 13,
+      "slug": "losing-deals-to-no-decision",
+      "title": "Losing deals to \"no decision\"? Your real competitor is the status quo",
+      "primaryKeyword": "losing deals to no decision",
+      "secondaryKeywords": [
+        "competing against the status quo",
+        "no decision losses",
+        "how to beat do nothing in sales"
+      ],
+      "intent": "problem-aware, bottom-of-funnel",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "Research-led. Cite Matt Dixon and Ted McKenna's JOLT research on customer indecision from a primary source (open it, copy the figure exactly, or cut the number). The product marketing fix: message the cost of staying put, not just the gain of switching, and give buyers a smaller first step. Her stance: most 'lost to competitor' deals are really lost to doing nothing.",
+      "founderQuestions": [
+        "A big share of our losses are to nobody at all. How do we sell against doing nothing?"
+      ],
+      "sources": [
+        "https://echai.ventures/explore/positioning",
+        "https://www.lennysnewsletter.com/p/close-more-deals-matt-dixon",
+        "https://challengerinc.com/losing-to-customer-indecision/"
+      ],
+      "draftOn": "2027-01-25",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 11,
+      "slug": "explain-what-your-startup-does-in-one-sentence",
+      "title": "How to explain what your startup does in one sentence",
+      "primaryKeyword": "how to explain what your startup does",
+      "secondaryKeywords": [
+        "one-line description of a startup",
+        "startup one-liner",
+        "what does your company do in one sentence"
+      ],
+      "intent": "informational, problem-aware",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "Research-led with a worked method. The test: a stranger can repeat it back. Category + who it's for + the outcome, and why the clever version loses to the plain one. Show two or three before/after one-liners for invented, clearly hypothetical companies (label them as examples, never as clients). Link /tools/messaging-score/ as the way to check a homepage.",
+      "founderQuestions": [
+        "How do I write a one-line description of what we do that a normal person actually understands?",
+        "How do I position my startup so people instantly 'get' it?"
+      ],
+      "sources": [
+        "https://echai.ventures/explore/positioning",
+        "https://www.growthmentor.com/blog/say-what-you-do-one-sentence",
+        "https://builtin.com/articles/startups-market-positioning"
+      ],
+      "draftOn": "2027-01-25",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 14,
+      "slug": "one-story-every-rep-tells",
+      "title": "Every rep pitches it differently: how to build one story the whole company tells",
+      "primaryKeyword": "sales messaging consistency",
+      "secondaryKeywords": [
+        "strategic narrative",
+        "sales narrative",
+        "messaging alignment between sales and marketing"
+      ],
+      "intent": "problem-aware",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional Head of Product Marketing"
+        }
+      ],
+      "angle": "The symptom founders describe: the website reads fine but every rep says something different on calls, and product, sales and founders disagree on the pitch. Explain the strategic narrative (attribute Andy Raskin), why it breaks after the first sales hires, and who should own it (this is the Head of Product Marketing's job). Experience-led where she has a story; otherwise research-led.",
+      "founderQuestions": [
+        "Our positioning reads fine on the website but every rep says something different on calls. How do I fix that?",
+        "How do I build a narrative the whole company tells the same way?",
+        "How do we get positioning agreed when product, sales and the founders all disagree?"
+      ],
+      "sources": [
+        "https://echai.ventures/explore/positioning"
+      ],
+      "draftOn": "2027-02-01",
       "status": "planned",
       "pr": null
     },
@@ -154,7 +359,215 @@
         }
       ],
       "angle": "Buyer-intent version of a jobs query: what the role owns at a 10 to 60 person startup, how it differs from big-company PMM, and when it can be fractional. Avoid sounding like a job description.",
-      "draftOn": "2027-01-18",
+      "draftOn": "2027-02-01",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 15,
+      "slug": "beyond-founder-led-sales",
+      "title": "Moving beyond founder-led sales: what to write down before your first sales hire",
+      "primaryKeyword": "moving beyond founder-led sales",
+      "secondaryKeywords": [
+        "founder-led sales to sales team",
+        "first sales hire messaging",
+        "sales playbook for startups"
+      ],
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional Head of Product Marketing"
+        }
+      ],
+      "angle": "The founder carries the pitch in their head. Before the first AE: the ICP in one paragraph, the three objections and answers, the competitive one-pager, the discovery questions, the story. Frame it as product marketing's handover kit. Research-led (First Round's founder-led sales pieces, Pete Kazanjy), sourced.",
+      "founderQuestions": [
+        "How do I figure out the right GTM motion for the business?",
+        "How do I know if I'm any good at selling?"
+      ],
+      "sources": [
+        "https://review.firstround.com/the-most-common-go-to-market-questions-from-founders/",
+        "https://review.firstround.com/0-5m-how-to-nail-founder-led-sales",
+        "https://www.hubspot.com/startups/scaling-founder-led-sales"
+      ],
+      "draftOn": "2027-02-08",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 16,
+      "slug": "narrow-your-icp-after-pmf",
+      "title": "Your ICP is too broad: how to narrow it after product-market fit",
+      "primaryKeyword": "how to define your ideal customer profile",
+      "secondaryKeywords": [
+        "ICP too broad",
+        "narrow ICP",
+        "ideal customer profile after product market fit"
+      ],
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "After PMF the customer list is wider than the customers who actually retain and expand. Show how to find the best-fit segment from the data a startup already has (retention, expansion, sales cycle, who refers). Research-led (cite a16z's ICP framework and Lenny's ICP research from the pages themselves). Also link /growth-stalled-after-pmf/ once.",
+      "founderQuestions": [
+        "How do I figure out my ICP?",
+        "How do I know if I've defined my ICP too narrowly?"
+      ],
+      "sources": [
+        "https://a16z.com/framework-define-refine-icp/",
+        "https://www.lennysnewsletter.com/p/how-to-identify-your-ideal-customer-profile-icp",
+        "https://posthog.com/newsletter/ideal-customer-profile-framework"
+      ],
+      "draftOn": "2027-02-08",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 18,
+      "slug": "position-an-indian-startup-for-global-buyers",
+      "title": "Selling from India to global buyers: how to make it read as an advantage",
+      "primaryKeyword": "Indian startup selling to US customers",
+      "secondaryKeywords": [
+        "positioning an Indian startup for the US market",
+        "India to US go-to-market",
+        "global positioning for Indian startups"
+      ],
+      "intent": "informational, niche",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "A gap almost nobody covers well, and her home turf. US and European buyers hesitate when they learn the team is in India; the answer is proof, specificity and local customer stories, not hiding the address. Experience-led where she can add a story; otherwise research-led from founder interviews (cite sources). Never list her former employers as clients.",
+      "founderQuestions": [
+        "US buyers hesitate when they learn we are an India-based team. How do I handle that in our messaging?",
+        "How do Indian companies compete against a US incumbent without pretending to be American?"
+      ],
+      "sources": [
+        "https://echai.ventures/explore/positioning",
+        "https://yourstory.com/2026/11/how-illumine-cracked-the-us-saas-market-india-ai-gtm-growth-playbook"
+      ],
+      "draftOn": "2027-02-15",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 20,
+      "slug": "test-messaging-before-rewriting-your-website",
+      "title": "How to test new messaging before you rewrite the website",
+      "primaryKeyword": "how to test messaging",
+      "secondaryKeywords": [
+        "message testing",
+        "messaging research",
+        "test positioning before launch"
+      ],
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "Everyone has an opinion on the new messaging and nobody can settle it. Cheap tests in order: sales calls, outbound reply rates, a five-second test, ad variants, then the page. Say what each test can and can't tell you. Link /tools/messaging-score/ once. Research-led.",
+      "founderQuestions": [
+        "Everyone has an opinion on our new messaging and nobody can settle the argument. How do I test it?",
+        "How do I test whether a category name lands before we commit the whole website to it?"
+      ],
+      "sources": [
+        "https://echai.ventures/explore/positioning"
+      ],
+      "draftOn": "2027-02-15",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 22,
+      "slug": "first-marketing-hire-growth-or-product",
+      "title": "Your first marketing hire: growth marketer, product marketer, or neither yet?",
+      "primaryKeyword": "first marketing hire for a startup",
+      "secondaryKeywords": [
+        "product marketing vs growth marketing",
+        "first marketing hire",
+        "why the first marketing hire fails"
+      ],
+      "intent": "comparison, bottom-of-funnel",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional PMM"
+        }
+      ],
+      "angle": "Founders ask which marketer to hire first, and many say the first hire failed. Explain why (no positioning for them to amplify), compare growth vs product marketing honestly, and where a fractional PMM fits before a full-time hire. Pairs with article 4: link it if published, don't repeat its signs. Research-led (First Round, SignalFire, Meghan Gill), sourced.",
+      "founderQuestions": [
+        "When should we hire our first marketer, and what kind?",
+        "Why did our first marketing hire not work out?"
+      ],
+      "sources": [
+        "https://review.firstround.com/so-you-think-youre-ready-to-hire-a-marketer-read-this-first/",
+        "https://www.signalfire.com/blog/the-first-marketing-hire-that-startups-often-get-wrong",
+        "https://meghangill.substack.com/p/why-the-first-startup-marketing-hire"
+      ],
+      "draftOn": "2027-02-22",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 21,
+      "slug": "launch-features-customers-adopt",
+      "title": "Why your launches don't move adoption, and how to fix the next one",
+      "primaryKeyword": "product launch strategy for startups",
+      "secondaryKeywords": [
+        "feature adoption",
+        "how to launch a new feature",
+        "launch plan for startups"
+      ],
+      "intent": "problem-aware",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional Head of Product Marketing"
+        }
+      ],
+      "angle": "Founders ship, announce, and adoption stays flat. Cover tiering launches, who the launch is for, the in-product moment, and what to measure after week one. Experience-led: the approved Practo Insurance launch (strategy to launch in 10 days) can appear; no other numbers.",
+      "founderQuestions": [
+        "How do I launch a new feature so customers actually use it?"
+      ],
+      "sources": [
+        "https://appcues.com/blog/product-launch-questions"
+      ],
+      "draftOn": "2027-02-22",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 23,
+      "slug": "paid-acquisition-stopped-working",
+      "title": "Paid acquisition stopped working after product-market fit. Now what?",
+      "primaryKeyword": "CAC rising startup",
+      "secondaryKeywords": [
+        "paid ads stopped working",
+        "rising customer acquisition cost",
+        "fix unprofitable paid channel"
+      ],
+      "intent": "problem-aware",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional Head of Product Marketing"
+        }
+      ],
+      "angle": "Founders report ads that worked for months, then costs doubled. Experience-led: the Practo paid-acquisition turnaround (loss-making channel to profitable) and her method (work back from the revenue target, sort campaigns into scale / automate / shut, renegotiate affiliates, rebuild search and social). Don't state how long it took, and give no figures beyond the approved proof in client context section 5. Also link /growth-stalled-after-pmf/ once.",
+      "founderQuestions": [
+        "Our paid ads worked great for six months. Then costs doubled. What now?"
+      ],
+      "sources": [
+        "https://painonsocial.com/blog/startup-growth-challenges-reddit"
+      ],
+      "draftOn": "2027-03-01",
       "status": "planned",
       "pr": null
     },
@@ -175,29 +588,124 @@
         }
       ],
       "angle": "What to bring (customer calls, win/loss, numbers), who needs to be in the room, how to define done. A short brief checklist is fine.",
-      "draftOn": "2027-01-25",
+      "draftOn": "2027-03-01",
       "status": "planned",
       "pr": null
     },
     {
-      "n": 8,
-      "slug": "customers-dont-get-it-messaging-fix",
-      "title": "Sales says customers \"don't get it\": the messaging fix",
-      "primaryKeyword": "customers don't understand our product",
+      "n": 19,
+      "slug": "reposition-after-a-pivot-or-second-product",
+      "title": "You pivoted or launched a second product. Now what's the story?",
+      "primaryKeyword": "how to reposition after a pivot",
       "secondaryKeywords": [
-        "messaging framework for startups",
-        "sales messaging",
-        "positioning consultant"
+        "multi-product messaging",
+        "platform vs product messaging",
+        "repositioning a startup"
       ],
-      "intent": "problem-aware, bottom-of-funnel",
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "Two questions founders ask together: the market still knows us for the old thing, and we have three products now, do we tell one platform story? Give a decision rule for one story vs separate stories and the order to roll changes out (website, deck, sales calls) without breaking pipeline mid-quarter.",
+      "founderQuestions": [
+        "We pivoted, but the market still knows us for the old thing. How do we reposition?",
+        "We have three products now. Do we message them separately or tell one platform story?",
+        "How do I roll out new positioning without breaking the pipeline mid-quarter?"
+      ],
+      "sources": [
+        "https://echai.ventures/explore/positioning"
+      ],
+      "draftOn": "2027-03-08",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 24,
+      "slug": "should-your-startup-create-a-category",
+      "title": "Should your startup create a new category?",
+      "primaryKeyword": "should a startup create a new category",
+      "secondaryKeywords": [
+        "category creation",
+        "category design",
+        "new category vs existing category"
+      ],
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "Founders hear 'pick a category' and 'create a category' in the same week. Give the honest answer: most post-PMF startups should win a segment of an existing category first. Attribute category design to Play Bigger and the counter view to April Dunford, from their own pages.",
+      "founderQuestions": [
+        "Should we create a new category or say we're a better version of something that exists?",
+        "When is category creation the right call, and when is it just an excuse?"
+      ],
+      "sources": [
+        "https://echai.ventures/explore/positioning"
+      ],
+      "draftOn": "2027-03-08",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 25,
+      "slug": "win-loss-interviews-for-startups",
+      "title": "Win-loss interviews: the cheapest positioning research a startup can do",
+      "primaryKeyword": "win loss analysis",
+      "secondaryKeywords": [
+        "win loss interviews",
+        "why we lose deals",
+        "win loss analysis for startups"
+      ],
+      "intent": "informational",
       "links": [
         {
           "href": "/product-marketing-consultant/",
           "anchor": "product marketing consultant"
         }
       ],
-      "angle": "Diagnose comprehension vs capability. Story bank #5 (the Fi salary product nobody understood) told qualitatively, with only the approved 25% number.",
-      "draftOn": "2027-02-01",
+      "angle": "How to run ten win-loss conversations without a research team: who to call, the questions, what to listen for, and how the answers change positioning and messaging. Research-led with her method; a short question list is fine.",
+      "founderQuestions": [
+        "How can I know what's going on with my sales funnel?",
+        "Why are we losing deals we should win?"
+      ],
+      "sources": [
+        "https://review.firstround.com/the-most-common-go-to-market-questions-from-founders/"
+      ],
+      "draftOn": "2027-03-15",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 26,
+      "slug": "losing-product-market-fit",
+      "title": "Are you losing product-market fit? The early signs",
+      "primaryKeyword": "losing product market fit",
+      "secondaryKeywords": [
+        "falling out of product market fit",
+        "product market fit decline",
+        "signs product market fit is slipping"
+      ],
+      "intent": "informational",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional Head of Product Marketing"
+        }
+      ],
+      "angle": "Pairs with article 9 (how you know you're past PMF): link it. The signs it is slipping: cohort retention bending down, longer cycles, more discounting, the ICP drifting. Cite SaaStr's piece on falling out of PMF from the page itself. Her stance: often it's the story that drifted, not the product. Also link /growth-stalled-after-pmf/ once.",
+      "founderQuestions": [
+        "Are we falling out of product-market fit?",
+        "We had 50 paying customers and none renewed. Did we ever have PMF?"
+      ],
+      "sources": [
+        "https://www.saastr.com/more-and-more-saas-startups-are-falling-out-of-product-market-fit"
+      ],
+      "draftOn": "2027-03-15",
       "status": "planned",
       "pr": null
     }

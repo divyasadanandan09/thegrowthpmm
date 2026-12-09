@@ -16,9 +16,13 @@ For each article in `content-plan/queue.json` with status `drafted` and a `pr` n
 
 ## 2. Pick the work
 
-Take every article with status `planned` and `draftOn` on or before today, oldest `draftOn` first, at most **2** per run. If there are none, stop: post nothing and open no PR. If every article is `published` or `skipped`, stop and say in the session summary that the 60-day queue is finished.
+**Review backlog guard.** First list open PRs whose title starts with `Blog:` (`gh api 'repos/divyasadanandan09/thegrowthpmm/pulls?state=open&per_page=100'`). If 4 or more are open, draft nothing this run: Divya hasn't reviewed the last two weeks yet, and more PRs only bury them. End with a one-line summary naming the open PRs. The queue's dates simply slide; the next run picks up where this one would have.
+
+Take every article with status `planned` and `draftOn` on or before today, oldest `draftOn` first, at most **2** per run. If there are none, stop: post nothing and open no PR. If every article is `published` or `skipped`, stop and say in the session summary that the queue is finished (the monthly research run, `content-plan/RESEARCH.md`, normally keeps it topped up).
 
 Do sections 3 to 6 once per article. Each article gets its own branch and PR.
+
+**Two articles in one run:** Divya publishes them on different days (decided 9 Dec 2026): the first on Monday, the second on Thursday, each with its LinkedIn post on its own publish day. Open the PR for the earlier `n` in the plan order first. In the second PR's title add ` (publish Thursday)`, set its `published` frontmatter to that Thursday's date, and open its body with one line: "Hold this one: merge it on Thursday, and post the LinkedIn draft that day."
 
 ## 3. Brief (skill: `growthpmm-seo-blog:content-brief`)
 
