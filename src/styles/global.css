@@ -92,7 +92,7 @@ main p { text-align: justify; text-justify: inter-word; }
 /* Justify is for wide single-column prose only. In narrow columns (service and
    process cards, the proof stat strip, the recognition band) it opens visible
    word-gaps at desktop, so those stay left-aligned. */
-.proof-strip p, .proof-bottom p, .recognition-band p { text-align: left; }
+.proof-strip p, .proof-bottom p, .recognition-line { text-align: left; }
 
 /* Visible, consistent keyboard focus (was relying on UA default). */
 :where(a, button, summary, [tabindex]):focus-visible {
@@ -837,8 +837,6 @@ body.scrolled #nav-cta-corner {
 
 .proof-bottom { grid-template-columns: 1fr !important; }
   .proof-bottom > div:last-child { border-left: none !important; padding-left: 0 !important; border-top: 1px solid var(--hairline); padding-top: 24px; margin-top: 8px; }
-  .recognition-band { flex-direction: column !important; align-items: flex-start !important; }
-  .recognition-band > div:nth-child(3) { display: none !important; }
   /* The justified hero is desktop only. Divya asked for justify on 2026-12-01,
      and at full width it reads well. In a phone-width column the same setting
      opens word-gaps wide enough to look broken ("I   make   growth" across one
