@@ -10,7 +10,7 @@ const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
 // Prices were confirmed 7 Dec 2026. Two gates, not one: pricesConfirmed turns
 // the feature on at all, and each tier's own showPrice decides whether that
 // tier renders a number. Divya chose to surface the Positioning Sprint only,
-// so Advisory is fully priced in pricing.json and still shows no price line.
+// so the Fractional Head of Product Marketing tier is fully priced in pricing.json and still shows no price line.
 // A tier needs all three (flag, showPrice, a prices object) to render one,
 // which keeps an unconfirmed or deliberately-withheld figure off the page.
 const showPrices = pricing.pricesConfirmed;
@@ -346,7 +346,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
         <p style="font-size:18px;line-height:1.62;color:var(--ink-mute);margin:20px 0 0;">I've spent more than a decade leading Product Marketing across companies like Fi Money, Practo, MakeMyTrip, and Raymond, among others.</p>
         <p class="about-lean-hide" style="font-size:18px;line-height:1.62;color:var(--ink-mute);margin:16px 0 0;">One lesson has stayed consistent. Most companies don't struggle because they build the wrong product. They struggle because customers don't clearly understand its value, teams aren't aligned around the same story, and launches fail to translate into adoption.</p>
         <p style="font-size:18px;line-height:1.62;color:var(--ink-deep);font-weight:600;margin:16px 0 0;">That's the gap Product Marketing fills.</p>
-        <p style="font-size:18px;line-height:1.62;color:var(--ink-mute);margin:16px 0 0;">Today, I work with post-PMF founders as their <span class="marker">fractional Head of Product Marketing.</span> Most start with a Positioning Sprint, then take on a Growth Sprint to move one number, or keep me on Advisory until they are ready to hire full-time.</p>
+        <p style="font-size:18px;line-height:1.62;color:var(--ink-mute);margin:16px 0 0;">Today, I work with post-PMF founders on positioning and growth. Most start with a Positioning Sprint, then take on a Growth Sprint to move one number, or keep me on as their <span class="marker">Fractional Head of Product Marketing</span> until they are ready to hire full-time.</p>
       </div>
       <!-- Save the chosen photo (gold-saree portrait) as public/divya.jpg for this to render. -->
       <div class="about-photo-col">
@@ -420,7 +420,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
       <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:16px;padding:15px 30px;box-shadow:0 8px 30px rgba(0,0,0,0.25);">Book free consultation</a>
       {/* Deliberately NOT "See pricing", even though prices are now confirmed.
           One tier of three renders a number, so that label would promise a price
-          list and deliver a single figure. Revisit if Advisory's showPrice goes
+          list and deliver a single figure. Revisit if the Fractional Head of Product Marketing tier's showPrice goes
           true; with two of three priced, "See pricing" earns its keep. */}
       <a href="#how-we-work" class="btn-ghost-dark" style="font-size:16px;padding:15px 30px;">See how we work</a>
     </div>
