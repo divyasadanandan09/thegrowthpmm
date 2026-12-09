@@ -2,8 +2,8 @@
   "_note": "Single source for the How-we-work tiers. pricesConfirmed gates the whole feature; showPrice gates each tier individually. A tier renders a price only when BOTH are true AND it has a prices object, so a tier can be priced in this file without being priced on the page.",
   "pricesConfirmed": true,
   "_confirmStatus": {
-    "IN": "CONFIRMED 7 Dec 2026 by Divya: Positioning Sprint 4 lakh, Advisory 1 lakh/month for 4 working days. This SUPERSEDES the 3 lakh / 1.5 lakh figures in the 1 Dec 2026 copy doc.",
-    "AE_EU_DEFAULT": "Positioning Sprint: CONFIRMED. Derived from the 4 lakh India price, which is the confirmed price again, so AED 16,500 / EUR 4,000 / US$4,500 line up. Advisory: CONFIRMED 7 Dec 2026 - priced for each market rather than converted from 1 lakh, because a straight conversion lands near US$300/day against a category that charges 1,000-2,000. These are price points per market, not live FX conversions; rate drift does not require re-deriving them.",
+    "IN": "CONFIRMED 7 Dec 2026 by Divya: Positioning Sprint 4 lakh, Advisory (renamed Fractional Head of Product Marketing 9 Dec 2026) 1 lakh/month for 4 working days. This SUPERSEDES the 3 lakh / 1.5 lakh figures in the 1 Dec 2026 copy doc.",
+    "AE_EU_DEFAULT": "Positioning Sprint: CONFIRMED. Derived from the 4 lakh India price, which is the confirmed price again, so AED 16,500 / EUR 4,000 / US$4,500 line up. Fractional Head of Product Marketing (was Advisory): CONFIRMED 7 Dec 2026 - priced for each market rather than converted from 1 lakh, because a straight conversion lands near US$300/day against a category that charges 1,000-2,000. These are price points per market, not live FX conversions; rate drift does not require re-deriving them.",
     "growthSprint": "DELIBERATELY UNPRICED. Confirmed 7 Dec 2026: scoped per engagement, varying with company stage and objectives. This is a decision, not a gap - do not fill it in."
   },
   "regions": {
@@ -51,8 +51,8 @@
       "showPrice": false
     },
     {
-      "id": "advisory",
-      "name": "Advisory",
+      "id": "fractional-head-of-product-marketing",
+      "name": "Fractional Head of Product Marketing",
       "duration": "Monthly · 4 working days",
       "featured": false,
       "prices": {

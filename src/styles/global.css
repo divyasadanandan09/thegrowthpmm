@@ -956,20 +956,6 @@ body.scrolled #nav-cta-corner {
   transform: rotate(-2deg);
 }
 
-.tier-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #eef6c8;
-  color: var(--ink-deep);
-  font-size: 13px;
-  font-weight: 800;
-  margin-bottom: 14px;
-}
-
 .tier-name {
   font-size: 23px;
   font-weight: 800;
