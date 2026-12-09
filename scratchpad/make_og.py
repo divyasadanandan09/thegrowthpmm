@@ -31,7 +31,8 @@ for y in range(0, H, 48):
     d.line([(0, y), (W, y)], fill=(22, 24, 15, 12), width=1)
 
 # ---------- fonts: the site's real display system, not Arial ----------
-FONT_DIR = "/Users/divyaabhilash/AI_Projects/thegrowthpmm/scratchpad/fonts"
+import os
+FONT_DIR = os.environ.get("OG_FONT_DIR", os.path.join(os.path.dirname(__file__), "fonts"))
 
 def bricolage(size, weight="ExtraBold"):
     f = ImageFont.truetype(f"{FONT_DIR}/BricolageGrotesque.ttf", size)
@@ -102,25 +103,19 @@ rotated_paste(img, stamp_w, stamp_h, 5, W - PAD - stamp_w / 2 + 6, 96, draw_stam
 
 # ---------- headline (matches the live hero H1) ----------
 head_f = bricolage(46, "ExtraBold")
-line1 = "Product Marketing that turns early traction"
-line2 = "into scalable growth."
+line1 = "I make growth repeatable for startups"
+line2 = "past product-market fit."
 hx = PAD
 hy = 214
 lh = 60
-d.text((hx, hy), line1, font=head_f, fill=INK)
 
-# marker highlight: a hand-swiped shape, not a perfect rectangle, so it reads
-# as drawn rather than a CSS box. Slight rotation + a soft alpha fade at both
-# ends, mirroring the site's `.marker` gradient + irregular border-radius.
-mark_phrase = "scalable growth."
-pre = "into "
+mark_phrase = "repeatable"
+pre = "I make growth "
 pre_w = d.textlength(pre, font=head_f)
 mark_w = d.textlength(mark_phrase, font=head_f)
 mx0 = hx + pre_w
-my0 = hy + lh
+my0 = hy
 
-# covers roughly the same visible band as the site's `.marker` (padding
-# 0.04em/0.18em around the glyphs): cap-height to just past the baseline.
 mk_w, mk_h = int(mark_w + 24), 50
 def draw_marker(ld, layer):
     top_y, bot_y = 4, mk_h - 6
@@ -129,7 +124,6 @@ def draw_marker(ld, layer):
         (mk_w - 1, bot_y + 3), (mk_w * 0.65, bot_y + 6), (mk_w * 0.25, bot_y + 1), (1, bot_y + 5),
     ]
     ld.polygon(pts, fill=(219, 255, 0, 232))
-    # feathered ends so the stroke reads hand-swiped, not ruled
     fade = Image.new("RGBA", (mk_w, mk_h), (0, 0, 0, 0))
     fd = ImageDraw.Draw(fade)
     fade_w = 26
@@ -140,18 +134,14 @@ def draw_marker(ld, layer):
     layer.alpha_composite(fade)
 rotated_paste(img, mk_w, mk_h, -1.4, mx0 + mark_w / 2, my0 + 33, draw_marker)
 
-d.text((hx, my0), line2, font=head_f, fill=INK)
-
-# a small coral dot closes the highlighted thought, echoing the logo's coral
-# drop and the funnel drop-off color (the site's one deliberate accent color)
-dot_x, dot_y = mx0 + mark_w + 16, my0 + 30
-d.ellipse([dot_x - 5, dot_y - 5, dot_x + 5, dot_y + 5], fill=CORAL)
+d.text((hx, hy), line1, font=head_f, fill=INK)
+d.text((hx, hy + lh), line2, font=head_f, fill=INK)
 
 # ---------- subtext ----------
 sub_f = inter(25, "Regular")
 sub_lines = [
-    "I help post-PMF startups build the positioning, messaging, and",
-    "GTM that turn early traction into scalable growth.",
+    "I find what's already driving your growth, build your story and channels",
+    "around it, and hand your team a system that keeps working.",
 ]
 sy = hy + lh * 2 + 34
 for i, ln in enumerate(sub_lines):
@@ -159,7 +149,7 @@ for i, ln in enumerate(sub_lines):
 
 # ---------- footer row: role tag, worn at a tilt like a stuck-on note ----------
 fy = H - 88
-tag = "Fractional Head of PMM"
+tag = "Fractional Head of Product Marketing"
 tag_f = inter(20, "Bold")
 tw = tag_f.getlength(tag)
 tag_w, tag_h = int(tw + 40), 44
@@ -201,5 +191,5 @@ for da in (-2.5, 2.5):
 # bottom lime accent bar
 d.rectangle([0, H - 12, W, H], fill=LIME)
 
-img.save("/Users/divyaabhilash/AI_Projects/thegrowthpmm/public/og-image.png")
+img.save(os.path.join(os.path.dirname(__file__), "..", "public", "og-image.png"))
 print("saved", img.size)
