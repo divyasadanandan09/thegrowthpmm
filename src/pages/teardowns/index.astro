@@ -1,0 +1,123 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Logo from "../../components/Logo.astro";
+import { getTeardowns, teardownHref } from "../../lib/teardowns";
+const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
+const SITE = "https://www.thegrowthpmm.com";
+
+// Built from src/content/teardowns/, newest first. Adding a file is the only edit.
+const teardowns = (await getTeardowns()).map((t) => ({
+  href: teardownHref(t),
+  company: t.data.company,
+  sector: t.data.sector,
+  title: t.data.title,
+  excerpt: t.data.excerpt,
+  rewrite: t.data.after.headline,
+}));
+
+// The Story That Sells Scorecard, Divya's framework. TeardownLayout links here.
+const LAYERS = [
+  { name: "The moment", desc: "One named customer, one specific incident, with a time and a place." },
+  { name: "The cost", desc: "What that incident cost them in money, time or risk. Counted if possible." },
+  { name: "The one-liner", desc: "What the product does, and for whom, in a sentence a stranger could repeat." },
+  { name: "The pillars", desc: "Three reasons to believe. A reason to believe, not a feature name." },
+  { name: "The proof", desc: "Evidence that already exists: a customer result, a credential, a demo, a number you'd defend twice." },
+];
+
+const listSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Homepage messaging teardowns",
+  description: "Startup homepage heroes, torn down and rewritten with a message house.",
+  url: `${SITE}/teardowns/`,
+  author: { "@type": "Person", name: "Divya Sadanandan" },
+  hasPart: teardowns.map((t) => ({ "@type": "Article", headline: t.title.replace(/\.$/, ""), url: `${SITE}${t.href}` })),
+};
+---
+
+<Layout
+  title="Homepage messaging teardowns | The Growth PMM"
+  description="Startup homepage heroes, read and rewritten with the Story That Sells Scorecard: what works, what could land harder, and the hero I'd test instead. By Divya Sadanandan."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(listSchema)} />
+  <div style="border-bottom:1px solid var(--hairline);background:#fff;">
+    <div style="max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <a href="/" style="display:flex;align-items:center;text-decoration:none;">
+        <Logo size={28} wordSize={16} />
+      </a>
+      <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:13px;padding:9px 18px;flex:none;">Book free consultation</a>
+    </div>
+  </div>
+
+  <main style="background:var(--canvas);">
+    <section class="grid-canvas" style="background:var(--hero-bg);border-bottom:1px solid var(--warm-line);">
+      <div style="max-width:880px;margin:0 auto;padding:84px 24px 64px;">
+        <a href="/" style="font-size:14px;font-weight:600;color:var(--ink);">&larr; Back to home</a>
+        <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;color:var(--ink-deep);">true, but forgettable</span>
+        <h1 style="font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;margin:8px 0 0;color:var(--ink);">Homepage teardowns.</h1>
+        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;text-align:left;">My read of startup homepages, one at a time. Each teardown quotes the hero word for word, scores it with the Story That Sells Scorecard, and ends with the hero I'd test instead.</p>
+      </div>
+    </section>
+
+    <!-- THE FRAMEWORK. Every teardown links here (#story-that-sells). -->
+    <section id="story-that-sells" style="background:var(--canvas);border-bottom:1px solid var(--hairline);">
+      <div style="max-width:880px;margin:0 auto;padding:64px 24px 56px;">
+        <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">how I read a homepage</span>
+        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">The Story That Sells Scorecard.</h2>
+        <p class="sts-p">Most startup messaging isn't wrong. It's forgettable, because a competitor could have written it. The Story That Sells Scorecard is the framework I use to find the version only one company can say. It builds a message from the ground up, starting with one real customer moment.</p>
+        <ol class="sts-layers">
+          {LAYERS.map((l, i) => (
+            <li>
+              <span class="sts-num">{i + 1}</span>
+              <div><p class="sts-name">{l.name}</p><p class="sts-desc">{l.desc}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="sts-p">Each layer is scored <strong>Strong</strong>, <strong>Room to grow</strong> or <strong>Not yet</strong>. Two questions run through all of it: could a competitor say the same line, and does it name the buyer's problem or only describe the product? Then the one-liner becomes a hook, a short line with some tension in it, and that hook leads the rewritten hero.</p>
+        <p class="sts-p">Each teardown is my point of view on a public page, not client work. The customer moment is a hypothesis built from what the company publishes.</p>
+      </div>
+    </section>
+
+    <section style="background:var(--canvas);">
+      <div style="max-width:880px;margin:0 auto;padding:56px 24px 84px;">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          {teardowns.map((t) => (
+            <a href={t.href} class="td-card">
+              <span class="sticky-tag gold" style="font-size:11px;padding:6px 12px;align-self:flex-start;">{t.sector}</span>
+              <h2 style="font-size:26px;font-weight:800;line-height:1.18;letter-spacing:-0.5px;margin:16px 0 0;color:var(--ink);">{t.title}</h2>
+              <p style="font-size:16px;line-height:1.6;color:var(--ink-mute);margin:10px 0 0;text-align:left;">{t.excerpt}</p>
+              <p style="font-size:16px;font-weight:700;color:var(--ink-deep);margin:14px 0 0;text-align:left;">My rewrite: "{t.rewrite}"</p>
+              <span style="font-size:14px;font-weight:700;color:var(--ink);margin-top:16px;display:inline-block;">Read the teardown &rarr;</span>
+            </a>
+          ))}
+        </div>
+        <p style="font-size:16px;color:var(--ink-mute);margin:32px 0 0;text-align:left;">Want yours scored first? Try the free <a href="/tools/messaging-score/" style="font-weight:700;color:var(--ink);">messaging checker</a>.</p>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .sts-p { font-size: 18px; line-height: 1.65; color: var(--ink-mute); margin: 18px 0 0; text-align: left; }
+  .sts-p strong { color: var(--ink-deep); }
+  .sts-layers { list-style: none; padding: 0; margin: 28px 0 8px; border-top: 1px solid var(--hairline); }
+  .sts-layers li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--hairline); }
+  .sts-num { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--ink); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .sts-name { font-weight: 800; font-size: 18px; color: var(--ink); margin: 2px 0 0; text-align: left; }
+  .sts-desc { font-size: 16px; line-height: 1.55; color: var(--ink-mute); margin: 4px 0 0; text-align: left; }
+  .td-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 30px 32px;
+    box-shadow: 0 1px 3px rgba(27,42,107,0.05);
+    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s, border-color 0.15s;
+  }
+  .td-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 34px rgba(27,42,107,0.12);
+    border-color: var(--navy);
+  }
+</style>

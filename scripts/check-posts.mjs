@@ -8,9 +8,10 @@ import { join, basename } from "node:path";
 const DIR = "src/content/posts";
 const queue = JSON.parse(readFileSync("content-plan/queue.json", "utf8")).articles;
 const args = process.argv.slice(2);
-const files = args.length
-  ? args
-  : readdirSync(DIR).filter((f) => /\.(md|mdx)$/.test(f) && !f.startsWith("_")).map((f) => join(DIR, f));
+// Teardowns (src/content/teardowns/) follow the same house rules.
+const list = (dir) =>
+  existsSync(dir) ? readdirSync(dir).filter((f) => /\.(md|mdx)$/.test(f) && !f.startsWith("_")).map((f) => join(dir, f)) : [];
+const files = args.length ? args : [...list(DIR), ...list("src/content/teardowns")];
 
 const BANNED = [
   "delve", "leverage", "utilize", "facilitate", "showcase", "underscore", "foster", "embark", "garner",

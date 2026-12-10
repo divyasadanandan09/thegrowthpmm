@@ -1,0 +1,18 @@
+---
+// Every file in src/content/teardowns/ is served at /teardowns/<file name>/.
+import { render } from "astro:content";
+import TeardownLayout from "../../layouts/TeardownLayout.astro";
+import { getTeardowns, type Teardown } from "../../lib/teardowns";
+
+export async function getStaticPaths() {
+  const all = await getTeardowns();
+  return all.map((teardown) => ({ params: { slug: teardown.id }, props: { teardown } }));
+}
+
+const { teardown } = Astro.props as { teardown: Teardown };
+const { Content } = await render(teardown);
+---
+
+<TeardownLayout teardown={teardown}>
+  <Content />
+</TeardownLayout>

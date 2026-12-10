@@ -94,4 +94,65 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// Homepage messaging teardowns, served at /teardowns/<file name>/. One file
+// per company. The structured parts (their hero quoted verbatim, my rewrite of
+// it, the layer scorecard) live in frontmatter so every
+// teardown renders the same way; the body carries the reasoning. Rules for
+// writing about a real company (quote, never paraphrase; date the capture;
+// no private errors in public) are in src/content/teardowns/_README.md.
+// Gentle on purpose: these pages are an outside point of view, never a put-down.
+const rating = z.enum(["Strong", "Room to grow", "Not yet"]);
+const teardowns = defineCollection({
+  loader: glob({ base: "./src/content/teardowns", pattern: "**/[^_]*.{md,mdx}" }),
+  schema: z.object({
+    company: z.string(),
+    // The page that was torn down, exactly as captured.
+    url: z.string().url(),
+    // e.g. "Healthtech", "Fintech". Shown as the sticky tag.
+    sector: z.string(),
+    // The day the hero was read. Pages change, so this is printed on the page.
+    captured: z.coerce.date(),
+    published: z.coerce.date(),
+    modified: z.coerce.date().optional(),
+    // H1, e.g. "Plum's homepage, torn down."
+    title: z.string(),
+    seoTitle: z.string(),
+    description: z.string(),
+    excerpt: z.string(),
+    kicker: z.string().default("homepage teardown"),
+    lede: z.string(),
+    // "My take" and "The one change I'd make" in the hero. Third person about
+    // the company: the reader is a prospect, not the company.
+    verdict: z.string(),
+    biggestFix: z.string(),
+    // Their hero, quoted verbatim. Never paraphrase: a founder who reads a
+    // headline they never wrote stops trusting the rest.
+    before: z.object({
+      eyebrow: z.string().optional(),
+      h1: z.string(),
+      subhead: z.string().optional(),
+      cta: z.string().optional(),
+      proof: z.array(z.string()).default([]),
+    }),
+    // Story That Sells Scorecard layers: Moment, Cost, One-liner, Pillars, Proof.
+    scorecard: z.array(z.object({ layer: z.string(), rating, note: z.string() })),
+    // My rewrite, shown beside `before` as the "after" hero. One hero only:
+    // the recommended one. Proof chips are what I'd move above the fold.
+    after: z.object({
+      headline: z.string(),
+      subhead: z.string(),
+      cta: z.string(),
+      proof: z.array(z.string()).default([]),
+    }),
+    // Closing sections. Prediction: what I
+    // expect would change if the company made the move. Assumptions: what I
+    // could be wrong about, and the question that would settle it.
+    prediction: z.string(),
+    assumptions: z.array(z.string()).min(1),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+    image: z.string().regex(/^\/og\/[a-z0-9-]+\.png$/).optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, teardowns };
