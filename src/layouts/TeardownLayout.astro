@@ -66,6 +66,9 @@ const faqSchema = d.faqs?.length
   : null;
 
 const letters = ["A", "B", "C"];
+// Divya's framework. One name, used the same way on every teardown.
+const FRAMEWORK = "Story That Sells Scorecard";
+const chip = (r: string) => (r === "Strong" ? "strong" : r === "Room to grow" ? "grow" : "notyet");
 ---
 
 <Layout title={d.seoTitle} description={d.description} image={d.image} imageAlt={d.image ? d.title : undefined}>
@@ -93,8 +96,8 @@ const letters = ["A", "B", "C"];
         <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;text-align:left;">{d.lede}</p>
         <p class="td-site">The page: <a href={d.url} target="_blank" rel="nofollow noopener">{host} &#8599;</a> <span>opens in a new tab</span></p>
         <dl class="td-verdict">
-          <div><dt>Verdict</dt><dd>{d.verdict}</dd></div>
-          <div><dt>Biggest fix</dt><dd>{d.biggestFix}</dd></div>
+          <div><dt>My take</dt><dd>{d.verdict}</dd></div>
+          <div><dt>The one change I'd make</dt><dd>{d.biggestFix}</dd></div>
         </dl>
       </div>
     </section>
@@ -126,12 +129,13 @@ const letters = ["A", "B", "C"];
     <section style="background:var(--canvas);">
       <div style="max-width:880px;margin:0 auto;padding:48px 24px 24px;">
         <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">layer by layer</span>
-        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">The message house scorecard.</h2>
+        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">The {FRAMEWORK}.</h2>
+        <p class="td-attrib">My framework for whether a message sticks. It builds up from one real customer moment, to what that moment costs, to a one-liner, the pillars and the proof. Each layer is scored Strong, Room to grow or Not yet.</p>
         <div class="td-score">
           {d.scorecard.map((row) => (
             <div class="td-score-row">
               <span class="td-score-layer">{row.layer}</span>
-              <span class:list={["td-chip", `td-chip--${row.rating.toLowerCase()}`]}>{row.rating}</span>
+              <span class:list={["td-chip", `td-chip--${chip(row.rating)}`]}>{row.rating}</span>
               <span class="td-score-note">{row.note}</span>
             </div>
           ))}
@@ -158,8 +162,8 @@ const letters = ["A", "B", "C"];
     <!-- THREE OPTIONS -->
     <section style="background:var(--cream);">
       <div style="max-width:1040px;margin:0 auto;padding:72px 24px;">
-        <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">pick one, test it</span>
-        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">Three heroes I'd test.</h2>
+        <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">three directions</span>
+        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">Three heroes worth testing.</h2>
         <div class="td-options">
           {d.options.map((o, i) => (
             <article class:list={["td-option", { "td-option--rec": o.recommended }]}>
@@ -174,11 +178,23 @@ const letters = ["A", "B", "C"];
       </div>
     </section>
 
+    <!-- PREDICTION + ASSUMPTIONS -->
+    <section style="background:var(--canvas);">
+      <div class="td-prose" style="max-width:880px;margin:0 auto;padding:72px 24px 8px;">
+        <h2>My prediction</h2>
+        <p>{d.prediction}</p>
+        <h2>My assumptions</h2>
+        <ul>
+          {d.assumptions.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+    </section>
+
     <!-- FAIRNESS NOTE -->
     <section style="background:var(--canvas);">
       <div style="max-width:880px;margin:0 auto;padding:48px 24px 8px;">
         <p class="td-fair">
-          <strong>How this was made.</strong> This is an outside read of a public page, not client work, and {d.company} did not ask for it. The customer moment is a hypothesis built from what {d.company} publishes, and every quote is taken from their site as it read on {captured}. Founder of {d.company} and something is wrong or out of date? Email <!--email_off--><a href="mailto:divya@thegrowthpmm.com">divya@thegrowthpmm.com</a><!--/email_off--> and I'll fix it or take it down.
+          <strong>How this was made.</strong> This is my point of view, an outside read of a public page using the {FRAMEWORK}. It isn't client work, and {d.company} did not ask for it. The customer moment is a hypothesis built from what {d.company} publishes, and every quote is taken from their site as it read on {captured}. Founder of {d.company} and something is wrong or out of date? Email <!--email_off--><a href="mailto:divya@thegrowthpmm.com">divya@thegrowthpmm.com</a><!--/email_off--> and I'll fix it or take it down.
         </p>
       </div>
     </section>
@@ -220,7 +236,7 @@ const letters = ["A", "B", "C"];
   .td-site a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .td-site span { font-weight: 400; font-size: 13px; margin-left: 6px; }
   .td-verdict { margin: 32px 0 0; display: grid; gap: 14px; }
-  .td-verdict div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; }
+  .td-verdict div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; }
   .td-verdict dt { font-size: 13px; font-weight: 700; color: var(--ink-mute); }
   .td-verdict dd { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; color: var(--ink-deep); }
 
@@ -246,17 +262,18 @@ const letters = ["A", "B", "C"];
   .td-browser figcaption { font-size: 14px; color: var(--ink-mute); margin-top: 12px; }
   .td-browser figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
+  .td-attrib { font-size: 16px; line-height: 1.6; color: var(--ink-mute); margin: 14px 0 0; text-align: left; }
   .td-score { margin-top: 24px; border-top: 1px solid var(--hairline); }
   .td-score-row {
-    display: grid; grid-template-columns: 120px 96px 1fr; gap: 16px; align-items: baseline;
+    display: grid; grid-template-columns: 120px 120px 1fr; gap: 16px; align-items: baseline;
     padding: 16px 0; border-bottom: 1px solid var(--hairline);
   }
   .td-score-layer { font-weight: 700; color: var(--ink); font-size: 16px; }
   .td-score-note { font-size: 16px; line-height: 1.55; color: var(--ink-mute); }
   .td-chip { justify-self: start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
   .td-chip--strong { background: var(--navy); color: var(--ink); }
-  .td-chip--weak { background: #fde3d9; color: #9a3412; }
-  .td-chip--missing { background: var(--ink-deep); color: #fff; }
+  .td-chip--grow { background: #fde3d9; color: #9a3412; }
+  .td-chip--notyet { background: var(--blue-tint); color: var(--ink); border: 1px solid var(--warm-line); }
 
   /* Same values as .post-prose in PostLayout.astro, whose global styles only
      ship on post pages. */

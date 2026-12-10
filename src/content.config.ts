@@ -100,7 +100,8 @@ const posts = defineCollection({
 // teardown renders the same way; the body carries the reasoning. Rules for
 // writing about a real company (quote, never paraphrase; date the capture;
 // no private errors in public) are in src/content/teardowns/_README.md.
-const rating = z.enum(["Strong", "Weak", "Missing"]);
+// Gentle on purpose: these pages are an outside point of view, never a put-down.
+const rating = z.enum(["Strong", "Room to grow", "Not yet"]);
 const teardowns = defineCollection({
   loader: glob({ base: "./src/content/teardowns", pattern: "**/[^_]*.{md,mdx}" }),
   schema: z.object({
@@ -120,6 +121,8 @@ const teardowns = defineCollection({
     excerpt: z.string(),
     kicker: z.string().default("homepage teardown"),
     lede: z.string(),
+    // "My take" and "The one change I'd make" in the hero. Third person about
+    // the company: the reader is a prospect, not the company.
     verdict: z.string(),
     biggestFix: z.string(),
     hook: z.string(),
@@ -133,7 +136,7 @@ const teardowns = defineCollection({
       cta: z.string().optional(),
       proof: z.array(z.string()).default([]),
     }),
-    // Moment, Cost, One-liner, Pillars, Proof: Strong / Weak / Missing.
+    // Story That Sells Scorecard layers: Moment, Cost, One-liner, Pillars, Proof.
     scorecard: z.array(z.object({ layer: z.string(), rating, note: z.string() })),
     options: z
       .array(
@@ -146,6 +149,11 @@ const teardowns = defineCollection({
         })
       )
       .length(3),
+    // Closing sections, rendered after the three heroes. Prediction: what I
+    // expect would change if the company made the move. Assumptions: what I
+    // could be wrong about, and the question that would settle it.
+    prediction: z.string(),
+    assumptions: z.array(z.string()).min(1),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
     image: z.string().regex(/^\/og\/[a-z0-9-]+\.png$/).optional(),
     draft: z.boolean().default(false),
