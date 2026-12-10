@@ -12,7 +12,7 @@ const teardowns = (await getTeardowns()).map((t) => ({
   sector: t.data.sector,
   title: t.data.title,
   excerpt: t.data.excerpt,
-  hook: t.data.hook,
+  rewrite: t.data.after.headline,
 }));
 
 // The Story That Sells Scorecard, Divya's framework. TeardownLayout links here.
@@ -37,7 +37,7 @@ const listSchema = {
 
 <Layout
   title="Homepage messaging teardowns | The Growth PMM"
-  description="Startup homepage heroes, torn down and rewritten: why the headline doesn't stick, the line I'd lead with, and three heroes to test. By Divya Sadanandan."
+  description="Startup homepage heroes, read and rewritten with the Story That Sells Scorecard: what works, what could land harder, and the hero I'd test instead. By Divya Sadanandan."
 >
   <script type="application/ld+json" set:html={JSON.stringify(listSchema)} />
   <div style="border-bottom:1px solid var(--hairline);background:#fff;">
@@ -55,7 +55,7 @@ const listSchema = {
         <a href="/" style="font-size:14px;font-weight:600;color:var(--ink);">&larr; Back to home</a>
         <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;color:var(--ink-deep);">true, but forgettable</span>
         <h1 style="font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;margin:8px 0 0;color:var(--ink);">Homepage teardowns.</h1>
-        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;text-align:left;">My read of startup homepages, one at a time. Each teardown quotes the hero word for word, scores it with the Story That Sells Scorecard, and ends with three heroes worth testing.</p>
+        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;text-align:left;">My read of startup homepages, one at a time. Each teardown quotes the hero word for word, scores it with the Story That Sells Scorecard, and ends with the hero I'd test instead.</p>
       </div>
     </section>
 
@@ -73,7 +73,7 @@ const listSchema = {
             </li>
           ))}
         </ol>
-        <p class="sts-p">Each layer is scored <strong>Strong</strong>, <strong>Room to grow</strong> or <strong>Not yet</strong>. Two questions run through all of it: could a competitor say the same line, and does it name the buyer's problem or only describe the product? Then the one-liner becomes a hook, a short line with some tension in it, and that becomes the first of three heroes worth testing.</p>
+        <p class="sts-p">Each layer is scored <strong>Strong</strong>, <strong>Room to grow</strong> or <strong>Not yet</strong>. Two questions run through all of it: could a competitor say the same line, and does it name the buyer's problem or only describe the product? Then the one-liner becomes a hook, a short line with some tension in it, and that hook leads the rewritten hero.</p>
         <p class="sts-p">Each teardown is my point of view on a public page, not client work. The customer moment is a hypothesis built from what the company publishes.</p>
       </div>
     </section>
@@ -86,7 +86,7 @@ const listSchema = {
               <span class="sticky-tag gold" style="font-size:11px;padding:6px 12px;align-self:flex-start;">{t.sector}</span>
               <h2 style="font-size:26px;font-weight:800;line-height:1.18;letter-spacing:-0.5px;margin:16px 0 0;color:var(--ink);">{t.title}</h2>
               <p style="font-size:16px;line-height:1.6;color:var(--ink-mute);margin:10px 0 0;text-align:left;">{t.excerpt}</p>
-              <p style="font-size:16px;font-weight:700;color:var(--ink-deep);margin:14px 0 0;text-align:left;">The hook: "{t.hook}"</p>
+              <p style="font-size:16px;font-weight:700;color:var(--ink-deep);margin:14px 0 0;text-align:left;">My rewrite: "{t.rewrite}"</p>
               <span style="font-size:14px;font-weight:700;color:var(--ink);margin-top:16px;display:inline-block;">Read the teardown &rarr;</span>
             </a>
           ))}

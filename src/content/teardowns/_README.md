@@ -8,8 +8,8 @@ Publish gradually: two or three a week at most. Each one has to stand on its own
 
 ## How to produce one
 
-1. Run the `hero-message-house-v2` skill on the company's homepage. Its output maps onto this file almost one to one: Verdict, Biggest fix, Hook (and alternate), the hero verbatim, the layer scorecard, three hero options with the recommended one, and the message house.
-2. Put the structured parts in frontmatter (fields below). Put the reasoning in the body, always these three sections in this order: "What's working", "Where it could land harder", "The message house, rebuilt". The page adds "My prediction" and "My assumptions" from frontmatter after the three heroes.
+1. Run the `hero-message-house-v2` skill on the company's homepage. Its output maps onto this file: Verdict, Biggest fix, the hero verbatim (`before`), the scorecard, the message house, and its recommended hero option, which becomes `after`. Only the recommended hero goes on the page, shown beside today's hero as a before and after.
+2. Put the structured parts in frontmatter (fields below). Put the reasoning in the body, always these three sections in this order: "What's working", "Where it could land harder", "The message house, rebuilt". The page shows the before and after near the top and adds "My prediction" and "My assumptions" from frontmatter at the end.
 3. Run `npm run check:posts` (it checks teardowns too) and `npm run build`.
 4. Open the live homepage once more and check every quoted line against it, character for character, before merging.
 
@@ -50,8 +50,6 @@ excerpt: "One or two sentences for the index card."
 lede: "The hero paragraph under the H1."
 verdict: "One sentence, third person: what holds the hero back."
 biggestFix: "One sentence."
-hook: "The tension-led line."
-hookAlt: "An alternate from a different hook pattern."   # optional
 before:                     # VERBATIM from their page
   eyebrow: "..."            # optional
   h1: "..."
@@ -61,10 +59,11 @@ before:                     # VERBATIM from their page
 scorecard:                  # rating is Strong, Room to grow or Not yet
   - { layer: "Moment", rating: "Not yet", note: "One line." }
   # Cost, One-liner, Pillars, Proof
-options:                    # exactly three; mark one recommended
-  - { angle: "Moment-led", headline: "...", subhead: "...", cta: "..." }
-  - { angle: "Hook-led", headline: "...", subhead: "...", cta: "...", recommended: true }
-  - { angle: "Proof-led", headline: "...", subhead: "...", cta: "..." }
+after:                      # my rewrite, the recommended hero only
+  headline: "The hook, as the headline."
+  subhead: "..."
+  cta: "..."
+  proof: ["proof I'd move above the fold"]
 prediction: "What I'd expect to change if they made the move."
 assumptions: ["What I could be wrong about, and the question that settles it."]
 faqs:                       # optional

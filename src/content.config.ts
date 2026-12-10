@@ -95,8 +95,8 @@ const posts = defineCollection({
 });
 
 // Homepage messaging teardowns, served at /teardowns/<file name>/. One file
-// per company. The structured parts (their hero quoted verbatim, the layer
-// scorecard, the hook, three hero options) live in frontmatter so every
+// per company. The structured parts (their hero quoted verbatim, my rewrite of
+// it, the layer scorecard) live in frontmatter so every
 // teardown renders the same way; the body carries the reasoning. Rules for
 // writing about a real company (quote, never paraphrase; date the capture;
 // no private errors in public) are in src/content/teardowns/_README.md.
@@ -125,8 +125,6 @@ const teardowns = defineCollection({
     // the company: the reader is a prospect, not the company.
     verdict: z.string(),
     biggestFix: z.string(),
-    hook: z.string(),
-    hookAlt: z.string().optional(),
     // Their hero, quoted verbatim. Never paraphrase: a founder who reads a
     // headline they never wrote stops trusting the rest.
     before: z.object({
@@ -138,18 +136,15 @@ const teardowns = defineCollection({
     }),
     // Story That Sells Scorecard layers: Moment, Cost, One-liner, Pillars, Proof.
     scorecard: z.array(z.object({ layer: z.string(), rating, note: z.string() })),
-    options: z
-      .array(
-        z.object({
-          angle: z.string(),
-          headline: z.string(),
-          subhead: z.string(),
-          cta: z.string(),
-          recommended: z.boolean().default(false),
-        })
-      )
-      .length(3),
-    // Closing sections, rendered after the three heroes. Prediction: what I
+    // My rewrite, shown beside `before` as the "after" hero. One hero only:
+    // the recommended one. Proof chips are what I'd move above the fold.
+    after: z.object({
+      headline: z.string(),
+      subhead: z.string(),
+      cta: z.string(),
+      proof: z.array(z.string()).default([]),
+    }),
+    // Closing sections. Prediction: what I
     // expect would change if the company made the move. Assumptions: what I
     // could be wrong about, and the question that would settle it.
     prediction: z.string(),

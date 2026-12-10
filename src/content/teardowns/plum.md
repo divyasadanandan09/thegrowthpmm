@@ -6,13 +6,11 @@ captured: 2026-12-10
 published: 2026-12-10
 title: "Plum's homepage, torn down."
 seoTitle: "Plum homepage messaging teardown | The Growth PMM"
-description: "My read of Plum's homepage hero: what already works, the proof sitting below the fold, and three heroes worth testing. A Story That Sells Scorecard teardown."
+description: "My read of Plum's homepage hero: what already works, the proof sitting below the fold, and the hero I'd test instead. A Story That Sells Scorecard teardown."
 excerpt: "Plum has some of the strongest proof in employee health benefits. In my read, it sits in a testimonial halfway down the page while the headline stays general."
-lede: "Plum has the kind of proof most benefits companies are still working toward. In my read, the hero doesn't put it to work yet. Here's what the page says today, where I think it could land harder, and three heroes worth testing."
+lede: "Plum has the kind of proof most benefits companies are still working toward. In my read, the hero doesn't put it to work yet. Here's the hero today, the one I'd test instead, and why."
 verdict: "Plum's strongest line is a customer quote halfway down the page, while the headline is one many benefits providers could also use."
 biggestFix: "Bring claim speed into the hero, written for the People leader who hears first when a claim goes wrong."
-hook: "Claims stuck for six months. Settled within a week."
-hookAlt: "Stop chasing the insurer for your team's claims."
 before:
   h1: "Employee benefits your team deserves"
   subhead: "Comprehensive insurance and care, built for growing companies."
@@ -41,20 +39,14 @@ scorecard:
   - layer: "Proof"
     rating: "Strong"
     note: "100,000 claims, 6000 companies and named CHROs. The proof is there. It isn't yet connected to a claim in the hero."
-options:
-  - angle: "Moment-led"
-    headline: "Your employee's claim is in month six. You've run out of answers."
-    subhead: "Plum runs group health insurance for growing companies and owns every claim end to end, so your People team stops being the claims desk."
-    cta: "Get a quote"
-  - angle: "Hook-led"
-    headline: "Claims stuck for six months. Settled within a week."
-    subhead: "That's WeWork India after moving to Plum. Group health insurance for growing companies, with cashless discharge that can take 20 minutes."
-    cta: "Get a quote"
-    recommended: true
-  - angle: "Proof-led"
-    headline: "100,000 claims processed. Ask any of our 6,000 companies how fast."
-    subhead: "Group health insurance for growing companies, judged on the one moment your team remembers: the day they need to get paid."
-    cta: "Get a quote"
+after:
+  headline: "Claims stuck for six months. Settled within a week."
+  subhead: "That's WeWork India after moving to Plum. Group health insurance for growing companies, with cashless discharge that can take 20 minutes."
+  cta: "Get a quote"
+  proof:
+    - "100,000 claims processed"
+    - "6000 companies covered"
+    - "People leaders at WeWork, Postman and Meesho"
 prediction: "If Plum moved claim speed into the hero, I'd expect People leaders to recognise themselves in the first line and arrive at the quote form already convinced on the thing they worry about most. It may filter out some visitors shopping only on the cheapest premium, which in my experience is usually a trade worth making."
 assumptions:
   - "That settling a claim within a week is typical for Plum customers and not a best case. A published median settlement time would confirm it."
@@ -62,7 +54,7 @@ assumptions:
   - "That slow claims are the pain buyers feel most. The question I'd put to three customers who switched: when a claim went wrong at your last provider, who heard about it first?"
 faqs:
   - q: "What is a homepage messaging teardown?"
-    a: "It's my read of a company's homepage hero, quoted word for word and scored with the Story That Sells Scorecard: the customer moment, its cost, the one-liner, the pillars and the proof. The output is three heroes worth testing, not a finished page."
+    a: "It's my read of a company's homepage hero, quoted word for word and scored with the Story That Sells Scorecard: the customer moment, its cost, the one-liner, the pillars and the proof. The output is a rewritten hero worth testing, not a finished page."
   - q: "Can you do this for my startup's homepage?"
     a: "Yes. Book a free 20-minute consultation and bring your homepage. You'll leave with the line I'd test first. If you want the full message house built with your own customer interviews, that is the Positioning Sprint."
 ---
