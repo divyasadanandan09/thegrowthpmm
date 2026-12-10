@@ -130,7 +130,7 @@ const chip = (r: string) => (r === "Strong" ? "strong" : r === "Room to grow" ? 
       <div style="max-width:880px;margin:0 auto;padding:48px 24px 24px;">
         <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">layer by layer</span>
         <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">The {FRAMEWORK}.</h2>
-        <p class="td-attrib">My framework for whether a message sticks. It builds up from one real customer moment, to what that moment costs, to a one-liner, the pillars and the proof. Each layer is scored Strong, Room to grow or Not yet.</p>
+        <p class="td-attrib">My framework for whether a message sticks. It builds up from one real customer moment, to what that moment costs, to a one-liner, the pillars and the proof. Each layer is scored Strong, Room to grow or Not yet. <a href="/teardowns/#story-that-sells">How the scorecard works</a>.</p>
         <div class="td-score">
           {d.scorecard.map((row) => (
             <div class="td-score-row">
@@ -263,6 +263,7 @@ const chip = (r: string) => (r === "Strong" ? "strong" : r === "Room to grow" ? 
   .td-browser figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   .td-attrib { font-size: 16px; line-height: 1.6; color: var(--ink-mute); margin: 14px 0 0; text-align: left; }
+  .td-attrib a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .td-score { margin-top: 24px; border-top: 1px solid var(--hairline); }
   .td-score-row {
     display: grid; grid-template-columns: 120px 120px 1fr; gap: 16px; align-items: baseline;
