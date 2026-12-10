@@ -94,4 +94,62 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// Homepage messaging teardowns, served at /teardowns/<file name>/. One file
+// per company. The structured parts (their hero quoted verbatim, the layer
+// scorecard, the hook, three hero options) live in frontmatter so every
+// teardown renders the same way; the body carries the reasoning. Rules for
+// writing about a real company (quote, never paraphrase; date the capture;
+// no private errors in public) are in src/content/teardowns/_README.md.
+const rating = z.enum(["Strong", "Weak", "Missing"]);
+const teardowns = defineCollection({
+  loader: glob({ base: "./src/content/teardowns", pattern: "**/[^_]*.{md,mdx}" }),
+  schema: z.object({
+    company: z.string(),
+    // The page that was torn down, exactly as captured.
+    url: z.string().url(),
+    // e.g. "Healthtech", "Fintech". Shown as the sticky tag.
+    sector: z.string(),
+    // The day the hero was read. Pages change, so this is printed on the page.
+    captured: z.coerce.date(),
+    published: z.coerce.date(),
+    modified: z.coerce.date().optional(),
+    // H1, e.g. "Plum's homepage hero, torn down."
+    title: z.string(),
+    seoTitle: z.string(),
+    description: z.string(),
+    excerpt: z.string(),
+    kicker: z.string().default("homepage teardown"),
+    lede: z.string(),
+    verdict: z.string(),
+    biggestFix: z.string(),
+    hook: z.string(),
+    hookAlt: z.string().optional(),
+    // Their hero, quoted verbatim. Never paraphrase: a founder who reads a
+    // headline they never wrote stops trusting the rest.
+    before: z.object({
+      eyebrow: z.string().optional(),
+      h1: z.string(),
+      subhead: z.string().optional(),
+      cta: z.string().optional(),
+      proof: z.array(z.string()).default([]),
+    }),
+    // Moment, Cost, One-liner, Pillars, Proof: Strong / Weak / Missing.
+    scorecard: z.array(z.object({ layer: z.string(), rating, note: z.string() })),
+    options: z
+      .array(
+        z.object({
+          angle: z.string(),
+          headline: z.string(),
+          subhead: z.string(),
+          cta: z.string(),
+          recommended: z.boolean().default(false),
+        })
+      )
+      .length(3),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+    image: z.string().regex(/^\/og\/[a-z0-9-]+\.png$/).optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, teardowns };

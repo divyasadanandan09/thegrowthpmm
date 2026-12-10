@@ -1,0 +1,299 @@
+---
+// Frame for every homepage teardown (src/content/teardowns/). The structured
+// parts come from frontmatter so every teardown reads the same way:
+// their hero quoted verbatim, the layer scorecard, the reasoning (the Markdown
+// body, passed in as the slot), the hook, three hero options, and a fairness
+// note. Top bar, hero and closing band match PostLayout.astro.
+import Layout from "./Layout.astro";
+import Logo from "../components/Logo.astro";
+import { isoDate } from "../lib/posts";
+import { type Teardown, longDate } from "../lib/teardowns";
+
+interface Props {
+  teardown: Teardown;
+}
+const { teardown } = Astro.props;
+const d = teardown.data;
+const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
+const SITE = "https://www.thegrowthpmm.com";
+const url = `${SITE}/teardowns/${teardown.id}/`;
+const headline = d.title.replace(/\.$/, "");
+const captured = longDate(d.captured);
+const host = new URL(d.url).hostname.replace(/^www\./, "");
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline,
+  description: d.excerpt,
+  author: {
+    "@type": "Person",
+    name: "Divya Sadanandan",
+    jobTitle: "Fractional Head of Product Marketing",
+    url: `${SITE}/`,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "The Growth PMM",
+    logo: { "@type": "ImageObject", url: `${SITE}/og-image.png` },
+  },
+  datePublished: isoDate(d.published),
+  dateModified: isoDate(d.modified ?? d.published),
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  about: { "@type": "Organization", name: d.company, url: d.url },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Teardowns", item: `${SITE}/teardowns/` },
+    { "@type": "ListItem", position: 3, name: headline },
+  ],
+};
+
+const faqSchema = d.faqs?.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: d.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    }
+  : null;
+
+const letters = ["A", "B", "C"];
+---
+
+<Layout title={d.seoTitle} description={d.description} image={d.image} imageAlt={d.image ? d.title : undefined}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+
+  <!-- top bar -->
+  <div style="border-bottom:1px solid var(--hairline);background:#fff;">
+    <div style="max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <a href="/" style="display:flex;align-items:center;text-decoration:none;">
+        <Logo size={28} wordSize={16} />
+      </a>
+      <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:13px;padding:9px 18px;flex:none;">Book free consultation</a>
+    </div>
+  </div>
+
+  <main style="background:var(--canvas);">
+    <!-- HERO -->
+    <section class="grid-canvas" style="background:var(--hero-bg);border-bottom:1px solid var(--warm-line);">
+      <div style="max-width:880px;margin:0 auto;padding:84px 24px 64px;">
+        <a href="/teardowns/" style="font-size:14px;font-weight:600;color:var(--ink);">&larr; All teardowns</a>
+        <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;color:var(--ink-deep);">{d.kicker}</span>
+        <h1 style="font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;margin:8px 0 0;color:var(--ink);">{d.title}</h1>
+        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;max-width:640px;text-align:left;">{d.lede}</p>
+        <dl class="td-verdict">
+          <div><dt>Verdict</dt><dd>{d.verdict}</dd></div>
+          <div><dt>Biggest fix</dt><dd>{d.biggestFix}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- THEIR HERO, VERBATIM -->
+    <section style="background:var(--canvas);">
+      <div style="max-width:880px;margin:0 auto;padding:72px 24px 24px;">
+        <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">word for word</span>
+        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">What the hero says today.</h2>
+        <figure class="td-browser">
+          <div class="td-browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>{host}</em></div>
+          <div class="td-browser-body">
+            {d.before.eyebrow && <p class="td-before-eyebrow">{d.before.eyebrow}</p>}
+            <p class="td-before-h1">{d.before.h1}</p>
+            {d.before.subhead && <p class="td-before-sub">{d.before.subhead}</p>}
+            {d.before.cta && <span class="td-before-cta">{d.before.cta}</span>}
+            {d.before.proof.length > 0 && (
+              <ul class="td-before-proof">
+                {d.before.proof.map((p) => <li>{p}</li>)}
+              </ul>
+            )}
+          </div>
+          <figcaption>Quoted from <a href={d.url} rel="nofollow noopener" target="_blank">{host}</a> on {captured}. Pages change, so it may read differently now.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SCORECARD -->
+    <section style="background:var(--canvas);">
+      <div style="max-width:880px;margin:0 auto;padding:48px 24px 24px;">
+        <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">layer by layer</span>
+        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">The message house scorecard.</h2>
+        <div class="td-score">
+          {d.scorecard.map((row) => (
+            <div class="td-score-row">
+              <span class="td-score-layer">{row.layer}</span>
+              <span class:list={["td-chip", `td-chip--${row.rating.toLowerCase()}`]}>{row.rating}</span>
+              <span class="td-score-note">{row.note}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- THE REASONING (Markdown body) -->
+    <section style="background:var(--canvas);">
+      <div class="td-prose" style="max-width:880px;margin:0 auto;padding:40px 24px 72px;">
+        <slot />
+      </div>
+    </section>
+
+    <!-- THE HOOK -->
+    <section style="background:var(--ink-deep);color:#fff;">
+      <div style="max-width:880px;margin:0 auto;padding:72px 24px;">
+        <span class="handwritten light" style="font-size:26px;display:block;">the line I'd lead with</span>
+        <p class="td-hook">"{d.hook}"</p>
+        {d.hookAlt && <p style="font-size:17px;line-height:1.55;color:var(--on-navy-mute);margin:18px 0 0;text-align:left;">Alternate: "{d.hookAlt}"</p>}
+      </div>
+    </section>
+
+    <!-- THREE OPTIONS -->
+    <section style="background:var(--cream);">
+      <div style="max-width:1040px;margin:0 auto;padding:72px 24px;">
+        <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">pick one, test it</span>
+        <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">Three heroes I'd test.</h2>
+        <div class="td-options">
+          {d.options.map((o, i) => (
+            <article class:list={["td-option", { "td-option--rec": o.recommended }]}>
+              {o.recommended && <span class="sticky-tag purple td-rec-tag">my pick</span>}
+              <p class="td-option-angle">{letters[i]}. {o.angle}</p>
+              <p class="td-option-h">{o.headline}</p>
+              <p class="td-option-sub">{o.subhead}</p>
+              <span class="td-option-cta">{o.cta}</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIRNESS NOTE -->
+    <section style="background:var(--canvas);">
+      <div style="max-width:880px;margin:0 auto;padding:48px 24px 8px;">
+        <p class="td-fair">
+          <strong>How this was made.</strong> This is an outside read of a public page, not client work, and {d.company} did not ask for it. The customer moment is a hypothesis built from what {d.company} publishes, and every quote is taken from their site as it read on {captured}. Founder of {d.company} and something is wrong or out of date? Email <!--email_off--><a href="mailto:divya@thegrowthpmm.com">divya@thegrowthpmm.com</a><!--/email_off--> and I'll fix it or take it down.
+        </p>
+      </div>
+    </section>
+
+    {d.faqs?.length && (
+      <section style="background:var(--canvas);">
+        <div style="max-width:760px;margin:0 auto;padding:56px 24px 16px;">
+          <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">straight answers</span>
+          <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">Questions founders ask.</h2>
+        </div>
+        <div class="faq-list" style="padding:16px 24px 8px;">
+          {d.faqs.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- CLOSING CTA -->
+    <section style="background:var(--ink-deep);color:#fff;margin-top:64px;">
+      <div style="max-width:840px;margin:0 auto;padding:84px 24px;text-align:center;">
+        <span class="handwritten light" style="font-size:26px;display:block;margin-bottom:6px;">your turn</span>
+        <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.8px;margin:0 auto;max-width:620px;">Want this done on your homepage?</h2>
+        <p style="font-size:18px;line-height:1.55;color:var(--on-navy-mute);margin:18px auto 0;max-width:520px;text-align:center;">A 20-minute call, no pitch. Bring your hero and you'll leave with the line I'd test first.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;">
+          <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:17px;padding:16px 34px;">Book free consultation</a>
+          <a href="/tools/messaging-score/" style="font-size:15px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;align-self:center;">Score your hero first</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style is:global>
+  .td-verdict { margin: 32px 0 0; display: grid; gap: 14px; max-width: 680px; }
+  .td-verdict div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; }
+  .td-verdict dt { font-size: 13px; font-weight: 700; color: var(--ink-mute); }
+  .td-verdict dd { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; color: var(--ink-deep); }
+
+  .td-browser { margin: 28px 0 0; }
+  .td-browser > div { background: #fff; }
+  .td-browser-bar {
+    display: flex; align-items: center; gap: 6px; padding: 10px 14px;
+    border: 1px solid var(--hairline); border-bottom: 0; border-radius: 14px 14px 0 0;
+    background: var(--blue-tint) !important;
+  }
+  .td-browser-bar span { width: 9px; height: 9px; border-radius: 50%; background: var(--warm-line); }
+  .td-browser-bar em { font-style: normal; font-size: 12px; color: var(--ink-mute); margin-left: 10px; }
+  .td-browser-body {
+    border: 1px solid var(--hairline); border-radius: 0 0 14px 14px; padding: 40px 36px 32px;
+    box-shadow: 0 12px 34px rgba(22, 24, 15, 0.08);
+  }
+  .td-before-eyebrow { font-size: 13px; font-weight: 700; color: var(--ink-mute); margin: 0 0 10px; }
+  .td-before-h1 { text-align: left; font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.15; color: var(--ink); margin: 0; }
+  .td-before-sub { font-size: 17px; line-height: 1.55; color: var(--ink-mute); margin: 12px 0 0; text-align: left; }
+  .td-before-cta { display: inline-block; margin-top: 20px; padding: 10px 18px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .td-before-proof { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .td-before-proof li { font-size: 13px; color: var(--ink-mute); background: var(--blue-tint); border-radius: 999px; padding: 6px 12px; }
+  .td-browser figcaption { font-size: 14px; color: var(--ink-mute); margin-top: 12px; }
+  .td-browser figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  .td-score { margin-top: 24px; border-top: 1px solid var(--hairline); }
+  .td-score-row {
+    display: grid; grid-template-columns: 120px 96px 1fr; gap: 16px; align-items: baseline;
+    padding: 16px 0; border-bottom: 1px solid var(--hairline);
+  }
+  .td-score-layer { font-weight: 700; color: var(--ink); font-size: 16px; }
+  .td-score-note { font-size: 16px; line-height: 1.55; color: var(--ink-mute); }
+  .td-chip { justify-self: start; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .td-chip--strong { background: var(--navy); color: var(--ink); }
+  .td-chip--weak { background: #fde3d9; color: #9a3412; }
+  .td-chip--missing { background: var(--ink-deep); color: #fff; }
+
+  /* Same values as .post-prose in PostLayout.astro, whose global styles only
+     ship on post pages. */
+  .td-prose > :first-child { margin-top: 0; }
+  .td-prose p, .td-prose li { font-size: 18px; line-height: 1.65; color: var(--ink-mute); margin: 16px 0 0; text-align: left; }
+  .td-prose h2 { font-size: 34px; font-weight: 800; line-height: 1.18; letter-spacing: -0.6px; margin: 48px 0 0; color: var(--ink); }
+  .td-prose h2 + p { margin-top: 18px; }
+  .td-prose h3 { font-size: 22px; font-weight: 800; line-height: 1.25; margin: 32px 0 0; color: var(--ink); }
+  .td-prose ul, .td-prose ol { margin: 16px 0 0; padding-left: 1.3em; }
+  .td-prose ul { list-style: disc; }
+  .td-prose ol { list-style: decimal; }
+  .td-prose li { margin-top: 8px; }
+  .td-prose li > p { margin: 0; }
+  .td-prose strong { color: var(--ink-deep); }
+  .td-prose a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .td-prose blockquote { margin: 28px 0 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--ink-deep); }
+  .td-prose blockquote p { color: var(--ink-deep); font-weight: 600; }
+
+  .td-hook { text-align: left; font-family: var(--font-display); font-size: 44px; font-weight: 800; line-height: 1.12; letter-spacing: -1px; margin: 12px 0 0; color: var(--navy); }
+
+  .td-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+  .td-option { position: relative; background: #fff; border: 1px solid var(--hairline); border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; }
+  .td-option--rec { border: 2px solid var(--ink-deep); }
+  .td-rec-tag { position: absolute; top: -14px; right: 16px; font-size: 11px; padding: 6px 12px; }
+  .td-option-angle { font-size: 13px; font-weight: 700; color: var(--ink-mute); margin: 0; }
+  .td-option-h { text-align: left; font-family: var(--font-display); font-size: 23px; font-weight: 800; line-height: 1.2; color: var(--ink); margin: 12px 0 0; }
+  .td-option-sub { font-size: 15px; line-height: 1.55; color: var(--ink-mute); margin: 12px 0 0; text-align: left; flex: 1; }
+  .td-option-cta { align-self: flex-start; margin-top: 18px; padding: 8px 16px; background: var(--ink-deep); color: var(--navy); border-radius: 999px; font-size: 13px; font-weight: 700; }
+
+  .td-fair { font-size: 15px; line-height: 1.6; color: var(--ink-mute); border-top: 1px solid var(--hairline); padding-top: 20px; margin: 0; text-align: left; }
+  .td-fair strong { color: var(--ink-deep); }
+  .td-fair a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .td-verdict div { grid-template-columns: 1fr; gap: 2px; }
+    .td-browser-body { padding: 28px 22px 24px; }
+    .td-before-h1 { font-size: 27px; }
+    .td-score-row { grid-template-columns: 1fr auto; }
+    .td-score-note { grid-column: 1 / -1; }
+    .td-hook { font-size: 32px; }
+    .td-prose h2 { font-size: 28px; margin-top: 40px; }
+    .td-options { grid-template-columns: 1fr; gap: 26px; }
+  }
+</style>

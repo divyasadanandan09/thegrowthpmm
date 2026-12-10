@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getBlogPosts, getPosts, isoDate } from "../lib/posts";
+import { getTeardowns } from "../lib/teardowns";
 
 // Built at deploy time. Posts come from the collection, so publishing one adds
 // it here with no extra edit. Hand-built pages are listed below: add one when
@@ -24,6 +25,7 @@ const PAGES = [
 export const GET: APIRoute = async () => {
   const posts = await getPosts();
   const newest = (await getBlogPosts())[0];
+  const teardowns = await getTeardowns();
   const entries = [
     ...PAGES,
     ...posts.map((p) => ({
@@ -32,6 +34,15 @@ export const GET: APIRoute = async () => {
       changefreq: "monthly",
       priority: "0.8",
     })),
+    ...teardowns.map((t) => ({
+      path: `/teardowns/${t.id}/`,
+      lastmod: isoDate(t.data.modified ?? t.data.published),
+      changefreq: "monthly",
+      priority: "0.6",
+    })),
+    ...(teardowns.length
+      ? [{ path: "/teardowns/", lastmod: isoDate(teardowns[0].data.modified ?? teardowns[0].data.published), changefreq: "weekly", priority: "0.6" }]
+      : []),
     {
       path: "/blog/",
       lastmod: newest ? isoDate(newest.data.modified ?? newest.data.published) : "2026-08-04",
