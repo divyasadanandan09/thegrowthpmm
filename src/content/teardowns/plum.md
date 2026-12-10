@@ -41,7 +41,7 @@ scorecard:
     note: "100,000 claims, 6000 companies and named CHROs. The proof is there. It isn't yet connected to a claim in the hero."
 after:
   headline: "Claims stuck for six months. Settled within a week."
-  subhead: "That's WeWork India after moving to Plum. Group health insurance for growing companies, with cashless discharge that can take 20 minutes."
+  subhead: "Group health insurance for growing companies, with claims handled end to end and cashless discharge that can take 20 minutes."
   cta: "Get a quote"
   proof:
     - "100,000 claims processed"
