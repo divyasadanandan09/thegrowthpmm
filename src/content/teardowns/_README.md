@@ -35,7 +35,7 @@ url: "https://www.plumhq.com/"      # the exact page you read
 sector: "Healthtech"                # sticky tag on the index card
 captured: 2026-12-10                # day the hero was read (printed on the page)
 published: 2026-12-10
-title: "Plum's homepage hero, torn down."
+title: "Plum's homepage, torn down."
 seoTitle: "Plum homepage messaging teardown | The Growth PMM"
 description: "Meta description, about 150 characters."
 excerpt: "One or two sentences for the index card."

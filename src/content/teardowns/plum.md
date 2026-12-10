@@ -4,7 +4,7 @@ url: "https://www.plumhq.com/"
 sector: "Healthtech"
 captured: 2026-12-10
 published: 2026-12-10
-title: "Plum's homepage hero, torn down."
+title: "Plum's homepage, torn down."
 seoTitle: "Plum homepage messaging teardown | The Growth PMM"
 description: "A teardown of Plum's homepage hero: why 'Employee benefits your team deserves' doesn't stick, the proof buried below the fold, and three heroes to test."
 excerpt: "Plum has some of the strongest proof in employee health benefits. It sits in a testimonial halfway down the page while the headline says what every provider says."

@@ -113,7 +113,7 @@ const teardowns = defineCollection({
     captured: z.coerce.date(),
     published: z.coerce.date(),
     modified: z.coerce.date().optional(),
-    // H1, e.g. "Plum's homepage hero, torn down."
+    // H1, e.g. "Plum's homepage, torn down."
     title: z.string(),
     seoTitle: z.string(),
     description: z.string(),

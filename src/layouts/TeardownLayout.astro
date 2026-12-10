@@ -90,7 +90,8 @@ const letters = ["A", "B", "C"];
         <a href="/teardowns/" style="font-size:14px;font-weight:600;color:var(--ink);">&larr; All teardowns</a>
         <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;color:var(--ink-deep);">{d.kicker}</span>
         <h1 style="font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;margin:8px 0 0;color:var(--ink);">{d.title}</h1>
-        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;max-width:640px;text-align:left;">{d.lede}</p>
+        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;text-align:left;">{d.lede}</p>
+        <p class="td-site">The page: <a href={d.url} target="_blank" rel="nofollow noopener">{host} &#8599;</a> <span>opens in a new tab</span></p>
         <dl class="td-verdict">
           <div><dt>Verdict</dt><dd>{d.verdict}</dd></div>
           <div><dt>Biggest fix</dt><dd>{d.biggestFix}</dd></div>
@@ -215,7 +216,10 @@ const letters = ["A", "B", "C"];
 </Layout>
 
 <style is:global>
-  .td-verdict { margin: 32px 0 0; display: grid; gap: 14px; max-width: 680px; }
+  .td-site { font-size: 15px; font-weight: 600; color: var(--ink-mute); margin: 18px 0 0; text-align: left; }
+  .td-site a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .td-site span { font-weight: 400; font-size: 13px; margin-left: 6px; }
+  .td-verdict { margin: 32px 0 0; display: grid; gap: 14px; }
   .td-verdict div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; }
   .td-verdict dt { font-size: 13px; font-weight: 700; color: var(--ink-mute); }
   .td-verdict dd { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 600; color: var(--ink-deep); }
