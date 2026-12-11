@@ -135,5 +135,5 @@ Full voice profile: `voice-profiles/divya-sadanandan.md`. Summary: a senior prac
 
 - **Claims we cannot make:** any number not in section 5. Client names as "clients" (Fi Money, Practo, MakeMyTrip, Raymond, TCS were employers, not clients). Guarantees of rankings or revenue.
 - **Topics to avoid:** prices, rates, discounts, "cheap". Hiring-market commentary that reads as job seeking.
-- **IP:** don't publish the Positioning Sprint method as numbered build steps; describe outcomes and the principle.
+- **IP:** the Positioning Sprint steps are public on one page only, `/positioning-sprint-process/` (Divya's decision, 11 Dec 2026). Other articles link to that page instead of repeating the steps. The toolkit stays private everywhere: the interview question bank, the trigger-and-barrier mapping template, and how answers are scored and weighted.
 - **Approval process:** every article goes to Divya as a GitHub pull request. Merging the PR publishes it.
