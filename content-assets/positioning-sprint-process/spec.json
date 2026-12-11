@@ -1,0 +1,57 @@
+{
+  "slug": "positioning-sprint-process",
+  "tag": "Positioning",
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "kicker": "growth on purpose",
+        "title": "How I find a startup's ==real story==.",
+        "sub": "Four steps from customer calls to a homepage you can ship."
+      },
+      {
+        "type": "point",
+        "n": "1",
+        "title": "Talk to 20 to 30 customers.",
+        "body": "Users and people who walked away. Listen for triggers and barriers. Barriers Product or Ops own go to them, so the homepage never overpromises."
+      },
+      {
+        "type": "point",
+        "n": "2",
+        "title": "Write the positioning statement.",
+        "body": "One internal paragraph: who it's for, the moment, the alternative, what you are, the one reason to pick you. Every later line must agree."
+      },
+      {
+        "type": "list",
+        "kicker": "step 3",
+        "title": "Build the message house:",
+        "items": [
+          "The moment: one customer, one incident",
+          "The cost: money, time or risk",
+          "The one-liner a stranger could repeat",
+          "Three pillars, each answering a barrier",
+          "Proof you'd defend twice"
+        ],
+        "mark": "tick"
+      },
+      {
+        "type": "point",
+        "n": "4",
+        "title": "Get sign-off, then ship.",
+        "body": "Sales, Product and Marketing sign off first. Then the homepage hero, because it's where most buyers meet the story. Deck and demo come after."
+      },
+      {
+        "type": "quote",
+        "text": "Sometimes the biggest positioning decision is a word you leave out.",
+        "attribution": "Divya Sadanandan"
+      },
+      {
+        "type": "cta",
+        "kicker": "run it on your homepage",
+        "title": "Read the full process.",
+        "button": "Link in the comments",
+        "url": "thegrowthpmm.com/positioning-sprint-process"
+      }
+    ]
+  }
+}
