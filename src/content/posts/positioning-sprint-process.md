@@ -26,7 +26,7 @@ That gap is a positioning problem, and it gets more expensive as you grow. Every
 
 I've closed this gap in fintech and healthtech startups and, most recently, as head of product marketing at an AI startup. The process has held up each time. Here it is.
 
-## Step 1: Talk to 20 to 30 customers
+## Step 1: Talk to 20 to 30 customers, then sort what you hear
 
 I don't start with the website. I start with customer interviews, at least 20 and usually closer to 30. I talk to people who use the product and to people who looked at it and chose not to.
 
@@ -35,17 +35,17 @@ The interview starts with their day. I ask them to walk me through a day in thei
 - **Triggers.** What happened right before they went looking for something like you? What pushed them to use it, or to use it more?
 - **Barriers.** What nearly stopped them? For the people who said no, what did stop them?
 
-By the last call I have a long list of triggers and barriers in the customers' own words. That list is the raw material for everything that follows. The words matter as much as the ideas, because the best line on your homepage is often one a customer already said.
+By the last call I have a long list of triggers and barriers in the customers' own words. Then I map each one to the team that owns it. Some are messaging problems. Many belong to Product, Customer Experience, Operations, Design or UI/UX, and no headline will fix them. Those go to the teams that can act on them, with the customer's words attached, so marketing never promises what the product can't deliver yet.
 
-## Step 2: Map every trigger and barrier to the team that owns it
+## Step 2: Write the positioning statement
 
-Positioning work often stops at marketing. Some barriers are messaging problems. Many belong to Product, Customer Experience, Operations, Design or UI/UX, and no headline will fix them.
+The triggers and barriers that marketing owns become the positioning statement. It's a short internal paragraph that answers five questions: who you're for, the moment they need you, what they'd do instead, what you are, and the one reason they should choose you.
 
-So I map each trigger and barrier to the function that owns it. Marketing gets the ones it can act on. The rest go to the teams that can, with the customer's words attached. Two things come out of this. Marketing stops promising what the product can't deliver yet, and every team gets a short, specific list from real customers instead of opinions from the last meeting.
+It stays internal and never goes on the website as written. Every line you write later has to agree with it. Most of the hard calls happen here, including which words you use for what you are.
 
 ## Step 3: Build the message house
 
-With the triggers and barriers sorted, I build the story with my Story That Sells framework. It has five layers, built from the ground up:
+With the positioning statement agreed, I turn it into a story buyers can follow, using my Story That Sells framework. It has five layers, built from the ground up:
 
 1. **The moment.** One specific customer, one specific incident. Usually it's a trigger from Step 1.
 2. **The cost.** What that moment cost them in money, time or risk. Counted if possible.
@@ -65,9 +65,9 @@ As a sprint, the whole thing takes three to four weeks, and the interviews are m
 
 ## What it looked like in practice
 
-**Fi: leading with the reason people switched.** Fi's salary account was marketed as an all-in-one salary account. That was accurate, and it was also what every bank says. The interviews showed what mattered most to customers: cashback. So the message changed to lead with it. Keep a set balance, transact through your salary account, and earn up to 3% cashback. After the change, qualified conversion rose 25%.
+**A salary account: leading with the reason people switched.** At a fintech startup, a salary account was marketed as an all-in-one salary account. That was accurate, and it was also what every bank says. The interviews showed what mattered most to customers: cashback. So the message changed to lead with it. Keep a set balance, transact through your salary account, and earn up to 3% cashback. After the change, qualified conversion rose 25%.
 
-**Practo Insurance: the word we never used.** Practo Insurance went from strategy to launch in 10 days, and I still ran customer interviews inside that window. They showed that insurance as a category carried a negative connotation for many Indian consumers. So I made one deliberate decision: we would never call it insurance. It launched as a health cover, with the benefits of a traditional policy plus health services like online consultations, doctor appointments and medicine orders.
+**A health insurance launch: the word we never used.** At a healthtech startup, an insurance product went from strategy to launch in 10 days, and I still ran customer interviews inside that window. They showed that insurance as a category carried a negative connotation for many Indian consumers. So I made one deliberate decision: we would never call it insurance. It launched as a health cover, with the benefits of a traditional policy plus health services like online consultations, doctor appointments and medicine orders.
 
 Sometimes the most important positioning call is a word you leave out.
 
