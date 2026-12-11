@@ -22,7 +22,7 @@ Take every article with status `planned` and `draftOn` on or before today, oldes
 
 Do sections 3 to 6 once per article. Each article gets its own branch and PR.
 
-**Two articles in one run:** Divya publishes them on different days (decided 9 Dec 2026): the first on Monday, the second on Thursday, each with its LinkedIn post on its own publish day. Open the PR for the earlier `n` in the plan order first. In the second PR's title add ` (publish Thursday)`, set its `published` frontmatter to that Thursday's date, and open its body with one line: "Hold this one: merge it on Thursday, and post the LinkedIn draft that day."
+**Two articles in one run:** Divya publishes them on different days (decided 9 Dec 2026): the first on Monday, the second on Thursday. LinkedIn is planned separately (decided 11 Dec 2026): her weekly LinkedIn plan gives articles a Tuesday slot, and she picks which article and which angle. Open the PR for the earlier `n` in the plan order first. In the second PR's title add ` (publish Thursday)`, set its `published` frontmatter to that Thursday's date, and open its body with one line: "Hold this one: merge it on Thursday."
 
 ## 3. Brief (skill: `growthpmm-seo-blog:content-brief`)
 
@@ -85,12 +85,20 @@ Read `content-templates/README.md`. Never edit a template file; `npm run check:t
 3. In `content-plan/queue.json` set the article's status to `drafted` (the PR number goes in after step 5).
 4. Commit on a new branch (`claude/blog-<slug>`, or the branch the session is told to use), push, and open a PR against `main`:
    - Title: `Blog: <title without the final period>`
-   - Body, in this order: the attribution lines the session requires; **Full article for approval** (the complete article exactly as it will appear: title, intro, every section and every FAQ, as readable text, not a diff. Divya, 9 Dec 2026: nothing goes live until she has read the exact text, and merging is her approval, so she must be able to approve from the PR description alone); **What to check** (any claim she should confirm, the external sources used with links, and anything cut for lack of a source); **Make it yours** (two or three specific questions where a story or number from her own work would make a section stronger, each naming the section); **Visuals** (which ones you made and why, with the link image and the first carousel slide or the single image embedded from the branch, and where the files are); **LinkedIn post** (see step 7, and say which visual to attach); **After you merge** (the steps below, verbatim); the SWA readiness numbers; the brief, inside a `<details>` block.
+   - Body, in this order: the attribution lines the session requires; **Full article for approval** (the complete article exactly as it will appear: title, intro, every section and every FAQ, as readable text, not a diff. Divya, 9 Dec 2026: nothing goes live until she has read the exact text, and merging is her approval, so she must be able to approve from the PR description alone); **What to check** (any claim she should confirm, the external sources used with links, and anything cut for lack of a source); **Make it yours** (two or three specific questions where a story or number from her own work would make a section stronger, each naming the section); **Visuals** (which ones you made and why, with the link image and the first carousel slide or the single image embedded from the branch, and where the files are); **LinkedIn angles** (see step 7); **After you merge** (the steps below, verbatim); the SWA readiness numbers; the brief, inside a `<details>` block.
 5. Put the PR number into the queue item's `pr`, commit and push again. Add `divyasadanandan09` as assignee, then request her review (two separate calls).
 
-## 7. LinkedIn post (skill: `growthpmm-linkedin-content:founder-post`)
+## 7. LinkedIn angles (no finished post)
 
-Run founder-post for Divya Sadanandan with the article's main argument as the topic. POV/craft structure, hook first line never starting with "I", 150 to 250 words, ends with a question or a dry one-liner, "Link in the first comment." and two or three hashtags. Put the main post and one alternative hook in the PR body. Never post it anywhere.
+Divya, 11 Dec 2026: she writes her own LinkedIn posts. Give her **three angles** from the article and let her choose; never write the finished post.
+
+Read the voice profile's hook rules first. For each angle give:
+- **The angle** in one line: the single argument this post would make, aimed at a founder who has never heard of her ("assume the reader has no context").
+- **Hook option**: 4 to 8 words, first word never "I", takes a stance.
+- **Three points** as short notes, not sentences, drawn from the article.
+- **Visual**: which visual from step 5b fits this angle, or none.
+
+Make the three angles genuinely different (for example: a contrarian claim, a mistake founders make, a before/after from the article), not three wordings of one idea. Number them 1 to 3 so she can reply "angle 2". Never post anything anywhere.
 
 ## "After you merge" block (paste into every PR)
 
@@ -99,4 +107,4 @@ Run founder-post for Divya Sadanandan with the article's main argument as the to
 > 2. Go to search.google.com/search-console, signed in as divya@thegrowthpmm.com. *Search Console is where you ask Google to read a new page.*
 > 3. Click the search bar at the very top ("Inspect any URL"), paste the address from step 1, press Enter, wait for the check to finish.
 > 4. Click **Request indexing**, wait for "Indexing requested", click **Got it**. *This puts the article at the front of Google's queue instead of waiting weeks.*
-> 5. Post the LinkedIn draft below, then add the article link as the first comment. *LinkedIn sends you more visitors than Google today, and gives AI assistants a second place to find the article.*
+> 5. Pick one of the three LinkedIn angles below and write the post in your own words for your Tuesday slot, then add the article link as the first comment. *LinkedIn sends you more visitors than Google today, and gives AI assistants a second place to find the article.*

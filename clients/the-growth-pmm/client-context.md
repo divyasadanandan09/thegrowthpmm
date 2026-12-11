@@ -126,7 +126,7 @@ Full voice profile: `voice-profiles/divya-sadanandan.md`. Summary: a senior prac
 | Channel | Cadence | Primary CTA | Notes |
 |---|---|---|---|
 | Blog (thegrowthpmm.com) | One article a week, per `content-plan/queue.json` | Book free consultation (20-minute call). Secondary: the free Growth Audit at `/growth-audit/` | Astro content collection, `src/content/posts/`. 1,400 to 2,000 words. |
-| LinkedIn (personal) | One post per article | Article link in the first comment | Written in her voice, she posts it herself |
+| LinkedIn (personal) | Five posts a week (Mon and Fri personal, Tue article, Wed teardown, Thu growth), planned in her own Notion | Article link in the first comment | Each article PR gives three angles; she picks one and writes the post herself |
 | Reddit | Per `reddit/60-day-credibility-plan.md` | Link only when it answers the thread | |
 
 **Content log:** `content-plan/queue.json` (status per article). No SEMrush account is connected to the automated run, so the SWA step runs as a readiness check (word count, sentence length, keyword density, em dash count) and the score is left blank.
