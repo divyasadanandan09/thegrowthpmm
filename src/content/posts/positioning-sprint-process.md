@@ -10,8 +10,8 @@ published: 2026-12-11
 about: "B2B positioning process"
 closing:
   kicker: "growth on purpose"
-  heading: "Want a second pair of eyes on your story?"
-  body: "A 20-minute call, no pitch. Bring your homepage and you'll leave with a clear first move."
+  heading: "Want this done on your homepage?"
+  body: "Book a 20-minute call about the Positioning Sprint. You'll leave with a clear first move."
   links:
     - { href: "/product-marketing-consultant/", label: "See the Positioning Sprint" }
 ---
@@ -26,11 +26,11 @@ Ten minutes in, they ask: "So what exactly do you do?"
 
 The product works. The story on the page doesn't.
 
-You got to product-market fit by selling it yourself. On calls, in demos, reading the room and saying the thing that landed. None of that made it to the homepage. It still describes the product in words half your category could use.
+You got to product-market fit through conversations. On calls and in demos, someone close to the product read the room and said the thing that landed. None of that made it to the homepage. It still describes the product in words half your category could use.
 
 And the gap compounds. Every new salesperson, every ad, every launch picks up the homepage version of the story. The weaker one.
 
-I've closed this gap in fintech, in healthtech and, most recently, as head of product marketing at an AI startup. Same process every time. Here it is.
+I've done this in fintech, in healthtech and, most recently, as head of product marketing at an AI startup. Same process every time. Here it is.
 
 ## Step 1: Talk to 20 to 30 customers, then sort what you hear
 
@@ -87,9 +87,9 @@ So I made one call and held it. We'd never call it insurance. It launched as a h
 
 Sometimes the biggest positioning decision is a word you leave out.
 
-## Score your own homepage
+## This is where you start
 
-You can run a rough version of this today. Open your homepage and rate five things as Strong, Room to grow or Not yet:
+Run a rough version of this today. Open your homepage and rate five things as Strong, Room to grow or Not yet:
 
 1. **Moment.** Does the top of the page show a specific customer situation, or a general promise?
 2. **Cost.** Does it say what that situation costs the buyer?
@@ -103,4 +103,4 @@ Want to see it done on a real page? Here's my [teardown of Plum's homepage](/tea
 
 ## If you'd rather not run it alone
 
-This is the process behind my [Positioning Sprint](/product-marketing-consultant/). The interviews, the sorting, the statement, the message house and a hero you can ship, in three to four weeks. If you'd rather spend those weeks selling, that's what the call below is for.
+Want me to run it for you? That's my [Positioning Sprint](/product-marketing-consultant/). Three to four weeks, and you finish with a homepage hero you can ship.
