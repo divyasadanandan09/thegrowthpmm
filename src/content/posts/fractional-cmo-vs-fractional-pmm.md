@@ -90,9 +90,9 @@ One quick test: pull your last ten lost deals. If most of them died after a good
 
 Channels multiply whatever message you put into them. With a clear story, more spend brings in more buyers who get it. With an unclear one, it brings in more buyers who don't, and your cost per customer climbs while everyone argues about which channel is broken.
 
-I've seen the first case fixed without touching spend. At Fi Money, a salary product with real depth kept stalling in sales conversations. The work was positioning around a category buyers already understood, persona battlecards, objection handling and messaging matched to how mature each buyer was. Qualified conversion rose 25%. That's product marketing work, and a channel plan wouldn't have found it.
+I've seen the first case fixed without touching spend. At a Series C neobank, a salary product with real depth kept stalling in sales conversations. The work was positioning around a category buyers already understood, persona battlecards, objection handling and messaging matched to how mature each buyer was. Qualified conversion rose 25%. That's product marketing work, and a channel plan wouldn't have found it.
 
-Channel work has its moment too. At Practo, I took a loss-making paid acquisition channel to profitable in four months. That kind of work pays off most once buyers already understand what they're being sold. If you're not yet sure the problem is the story at all, [why growth stalls after product-market fit](/growth-stalled-after-pmf/) covers how to tell a product problem from a story problem.
+Channel work has its moment too. At a Series E healthtech startup, I took a loss-making paid acquisition channel to profitable in four months. That kind of work pays off most once buyers already understand what they're being sold. If you're not yet sure the problem is the story at all, [why growth stalls after product-market fit](/growth-stalled-after-pmf/) covers how to tell a product problem from a story problem.
 
 ## When a fractional CMO is the right call
 
