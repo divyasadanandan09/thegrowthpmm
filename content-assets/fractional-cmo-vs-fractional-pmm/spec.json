@@ -1,0 +1,64 @@
+{
+  "slug": "fractional-cmo-vs-fractional-pmm",
+  "tag": "Fractional PMM",
+  "linkImage": {
+    "kicker": "two hires that get confused",
+    "title": "Fractional CMO or fractional PMM: which do you ==need first==?"
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "kicker": "two hires that get confused",
+        "title": "Fractional CMO or ==fractional PMM==?",
+        "sub": "Start with where your deals die."
+      },
+      {
+        "type": "point",
+        "n": "1",
+        "title": "The CMO grows reach.",
+        "body": "Budget, channels, the marketing team and the pipeline number. The question: how do we get more of the right buyers into a conversation?"
+      },
+      {
+        "type": "point",
+        "n": "2",
+        "title": "The PMM fixes understanding.",
+        "body": "Positioning, messaging, launches and what Sales says. The question: when the right buyer arrives, do they understand why you?"
+      },
+      {
+        "type": "list",
+        "kicker": "you need a PMM first if",
+        "title": "Deals stall after a good call:",
+        "items": [
+          "Prospects nod, then go quiet",
+          "Your sales hire can't close like you",
+          "A launch didn't move usage"
+        ],
+        "mark": "tick"
+      },
+      {
+        "type": "list",
+        "kicker": "you need a CMO first if",
+        "title": "The story works, volume doesn't:",
+        "items": [
+          "Too few real conversations",
+          "Nobody sets budget across channels",
+          "A team to design and hire"
+        ],
+        "mark": "tick"
+      },
+      {
+        "type": "quote",
+        "text": "Channels multiply whatever message you put into them. Fix the story first.",
+        "attribution": "Divya Sadanandan"
+      },
+      {
+        "type": "cta",
+        "kicker": "want the full comparison?",
+        "title": "Read the full guide.",
+        "button": "Link in the comments",
+        "url": "thegrowthpmm.com/fractional-cmo-vs-fractional-pmm"
+      }
+    ]
+  }
+}
