@@ -14,7 +14,7 @@ const { bg = "canvas", kicker, title, wide = false } = Astro.props;
 
 <section style={`background:var(--${bg});`}>
   <div class:list={["post-section", { "post-section--wide": wide }]} style={`max-width:${wide ? 980 : 880}px;margin:0 auto;padding:72px 24px;`}>
-    {kicker && <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">{kicker}</span>}
+    {kicker && <span class="handwritten" style="font-size:24px;display:block;">{kicker}</span>}
     {title && <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">{title}</h2>}
     <slot />
   </div>

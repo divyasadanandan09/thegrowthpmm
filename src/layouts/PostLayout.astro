@@ -135,7 +135,7 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
     <section class="grid-canvas" style="background:var(--hero-bg);border-bottom:1px solid var(--warm-line);">
       <div style="max-width:880px;margin:0 auto;padding:72px 24px 52px;">
         <a href={back.href} style="font-size:14px;font-weight:600;color:var(--ink);">&larr; {back.label}</a>
-        {isPage && d.kicker && <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;color:var(--ink-deep);">{d.kicker}</span>}
+        {isPage && d.kicker && <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;">{d.kicker}</span>}
         <h1 class="post-title" style={`font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;margin:${isPage && d.kicker ? "8px" : "22px"} 0 0;color:var(--ink);`}>{d.title}</h1>
         {d.lede && <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;max-width:640px;text-align:left;">{d.lede}</p>}
         {!isPage && (
@@ -168,7 +168,7 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
     {d.faqs?.length && (
       <section style="background:var(--canvas);">
         <div style="max-width:760px;margin:0 auto;padding:72px 24px 16px;">
-          <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">{d.faqKicker}</span>
+          <span class="handwritten" style="font-size:24px;display:block;">{d.faqKicker}</span>
           <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">{d.faqTitle}</h2>
         </div>
         <div class="faq-list" style="padding:16px 24px 80px;">
@@ -423,7 +423,7 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
     position: absolute;
     left: 20px;
     top: 6px;
-    font-family: "Caveat", cursive;
+    font-family: var(--font-pen);
     font-size: 96px;
     line-height: 1;
     color: var(--navy);

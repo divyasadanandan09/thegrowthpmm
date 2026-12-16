@@ -343,8 +343,8 @@ const startNumber = stages.map((_, i) =>
   border: 1px solid var(--warm-line); border-radius: 9px;
 }
 #workEmail:focus { outline: none; border-color: var(--ink-deep); }
-#workEmail[aria-invalid="true"] { border-color: #cc4117; }
-.field-error { font-size: 13px; color: #cc4117; margin: 8px 0 0; font-weight: 600; }
+#workEmail[aria-invalid="true"] { border-color: #D24F2E; }
+.field-error { font-size: 13px; color: #D24F2E; margin: 8px 0 0; font-weight: 600; }
 
 .quiz-nav { display: flex; gap: 10px; justify-content: flex-end; margin-top: 26px; }
 .btn-ghost {
@@ -373,7 +373,7 @@ const startNumber = stages.map((_, i) =>
 /* Lime only ever as a fill, never as text on light. Coral marks drop-off. */
 .bar-fill.healthy { background: var(--navy); }
 .bar-fill.risk    { background: #f0b429; }
-.bar-fill.leaking { background: #ec6a43; }
+.bar-fill.leaking { background: #D24F2E; }
 .bar-meta { font-size: 13px; font-weight: 700; color: var(--ink-deep); white-space: nowrap; }
 .bar-tag { display: block; font-size: 11px; font-weight: 700; color: var(--ink-mute); }
 
@@ -395,7 +395,7 @@ const startNumber = stages.map((_, i) =>
 /* A failed send is not a footnote. Coral is the site's "something dropped"
    colour, same as the leaking bars above. */
 .res-note[data-state="failed"] {
-  color: #cc4117;
+  color: #D24F2E;
   font-weight: 600;
   max-width: 44ch;
   margin-inline: auto;
