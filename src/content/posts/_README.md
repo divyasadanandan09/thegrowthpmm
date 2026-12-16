@@ -70,7 +70,7 @@ Lead-in paragraph above the cards.
 </Section>
 
 <Receipts claim="The bold proof sentence.">Smaller supporting note, on one line.</Receipts>
-<!-- Renders as a dark "proof of work" card: lime handwritten note, white claim, lime check stamp. -->
+<!-- Renders as a dark "proof of work" card: lime handwritten note, white claim, round lime rubber stamp ("real work · real numbers"). -->
 ```
 
 `bg` is `canvas` (default), `cream` or `blue-tint`. Card icons: trend, question, launch, network, search, pen, refresh, layers (add more in `src/components/post/Card.astro`, monoline SVG only).

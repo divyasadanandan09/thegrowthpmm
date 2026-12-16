@@ -20,7 +20,14 @@ const { claim } = Astro.props;
         <p class="post-proof-sub"><slot /></p>
       </div>
       <div class="post-proof-stamp" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="38" height="38"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 120 120" width="112" height="112">
+          <defs><path id="proofRing" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
+          <circle cx="60" cy="60" r="57" fill="currentColor" class="post-proof-stamp-disc" />
+          <circle cx="60" cy="60" r="53" fill="none" stroke="var(--ink-deep)" stroke-width="1.4" />
+          <circle cx="60" cy="60" r="33" fill="none" stroke="var(--ink-deep)" stroke-width="1.4" stroke-dasharray="2.5 3" />
+          <text class="post-proof-stamp-text"><textPath href="#proofRing" textLength="280" lengthAdjust="spacing">REAL WORK · REAL NUMBERS ·</textPath></text>
+          <path d="M60 46 L63.2 56.8 L74 60 L63.2 63.2 L60 74 L56.8 63.2 L46 60 L56.8 56.8 Z" fill="var(--ink-deep)" />
+        </svg>
       </div>
     </div>
   </div>
@@ -87,18 +94,23 @@ const { claim } = Astro.props;
   }
   .post-proof-stamp {
     position: relative;
-    width: 92px;
-    height: 92px;
+    width: 112px;
+    height: 112px;
     border-radius: 50%;
-    background: var(--navy);
-    color: var(--ink-deep);
-    display: grid;
-    place-items: center;
-    transform: rotate(-8deg);
-    box-shadow: 0 0 0 6px rgba(219, 255, 0, .16);
-    transition: transform .2s ease;
+    color: var(--navy);
+    transform: rotate(-12deg);
+    box-shadow: 0 0 0 6px rgba(219, 255, 0, .14);
+    transition: transform .25s ease;
   }
-  .post-proof:hover .post-proof-stamp { transform: rotate(0deg) scale(1.05); }
+  .post-proof-stamp svg { display: block; }
+  .post-proof-stamp-text {
+    font-family: var(--font-display, inherit);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    fill: var(--ink-deep);
+  }
+  .post-proof:hover .post-proof-stamp { transform: rotate(8deg) scale(1.04); }
   @media (max-width: 900px) {
     .post-proof { grid-template-columns: 1fr; padding: 30px 24px 32px; gap: 0; }
     .post-proof-stamp { display: none; }
