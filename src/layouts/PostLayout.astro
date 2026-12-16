@@ -183,62 +183,53 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
       </section>
     )}
 
-    <!-- CLOSING CTA: same 1100px width as the top bar. Text on the left,
-         the button and the quiet secondary links on the right. -->
+    <!-- CLOSING CTA: text spans the site's content width (1100px, like the
+         top bar), centered; the button sits centered under it with the
+         secondary links as a quiet line below. -->
     <section style="background:var(--ink-deep);color:#fff;">
       <div class="post-close">
-        <div>
-          <span class="handwritten light" style="font-size:26px;display:block;margin-bottom:6px;">{d.closing.kicker}</span>
-          <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.8px;margin:0;">{d.closing.heading}</h2>
-          <p style="font-size:18px;line-height:1.55;color:var(--on-navy-mute);margin:16px 0 0;max-width:640px;text-align:left;">{d.closing.body}</p>
-        </div>
-        <div class="post-close-actions">
+        <span class="handwritten light" style="font-size:26px;display:block;margin-bottom:6px;">{d.closing.kicker}</span>
+        <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.8px;margin:0 auto;">{d.closing.heading}</h2>
+        <p style="font-size:18px;line-height:1.55;color:var(--on-navy-mute);margin:16px auto 0;max-width:860px;text-align:center;">{d.closing.body}</p>
+        <div style="margin-top:32px;">
           <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:17px;padding:16px 34px;">Book free consultation</a>
-          {d.closing.links.length > 0 && (
-            <p class="post-close-links">
-              <span>Not ready for a call?</span>
-              {d.closing.links.map((l) => (
-                <a href={l.href}>{l.label}</a>
-              ))}
-            </p>
-          )}
         </div>
+        {d.closing.links.length > 0 && (
+          <p class="post-close-links">
+            <span>Not ready for a call?</span>
+            {d.closing.links.map((l) => (
+              <a href={l.href}>{l.label}</a>
+            ))}
+          </p>
+        )}
       </div>
     </section>
   </main>
 </Layout>
 
 <style is:global>
-  /* Closing band: full content width (1100px, like the top bar), text left,
-     button right with the secondary links as a quiet muted list under it
-     (Divya, 2026-12-16: links in the background, content not cramped). */
+  /* Closing band: text spans the content width (1100px, like the top bar),
+     centered. The button sits alone under it and the secondary links are a
+     quiet muted line below (Divya, 2026-12-16). */
   .post-close {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 76px 24px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 40px 64px;
-    align-items: center;
-  }
-  .post-close-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
+    padding: 80px 24px;
+    text-align: center;
   }
   .post-close-links {
-    margin: 0;
+    margin: 22px auto 0;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px 18px;
     font-size: 15px;
     line-height: 1.5;
     color: var(--on-navy-mute);
   }
   .post-close-links span { color: rgba(255,255,255,.45); }
   .post-close-links a {
-    align-self: flex-start;
     color: var(--on-navy-mute);
     text-decoration: none;
     border-bottom: 1px solid rgba(183,191,164,.35);
@@ -247,7 +238,7 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
   .post-close-links a:hover,
   .post-close-links a:focus-visible { color: #fff; border-color: #fff; }
   @media (max-width: 900px) {
-    .post-close { grid-template-columns: 1fr; padding: 60px 24px; gap: 28px; }
+    .post-close { padding: 60px 24px; }
     .post-close h2 { font-size: 30px !important; }
   }
   /* Markdown paragraphs inside a <Section>. Same values the hand-built pages
