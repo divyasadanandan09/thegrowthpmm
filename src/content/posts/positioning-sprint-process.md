@@ -4,7 +4,6 @@ seoTitle: "My positioning process for post-PMF startups, step by step | The Grow
 description: "My positioning process for post-PMF startups: 20 to 30 customer interviews, a Story That Sells message house, and a homepage hero you can ship."
 excerpt: "The exact positioning process I run after product-market fit, with two real examples and a five-question check you can use on your own homepage today."
 tag: "Positioning"
-kicker: "growth on purpose"
 lede: "Most post-PMF startups tell two stories. The one that wins deals on calls, and the one on the homepage. Here's how I close that gap, step by step, so you can run it yourself."
 published: 2026-12-11
 about: "B2B positioning process"

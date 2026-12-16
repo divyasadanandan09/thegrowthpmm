@@ -4,8 +4,6 @@ seoTitle: "Fractional PMM: what the first 90 days deliver | The Growth PMM"
 description: "What a fractional PMM delivers in 90 days depends on how you engage them: a one-off project, a retainer across tasks, or ongoing ownership of product marketing."
 excerpt: "A one-off project, a retainer across tasks, or someone who owns product marketing. What each should deliver in the first 90 days, and how to tell it's working."
 tag: "Fractional PMM"
-kicker: "before you sign anything"
-lede: "Fractional PMMs don't all work the same way. Some take a single project, some take a retainer and pick up whatever matters most that month, some own product marketing outright. Here is what each should deliver in the first 90 days, and how to tell which one you need."
 published: 2026-12-09
 about: "Fractional product marketing engagement models, first 90 days"
 image: "/og/fractional-pmm-first-90-days.png"

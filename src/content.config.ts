@@ -36,10 +36,13 @@ const posts = defineCollection({
     excerpt: z.string(),
     // Sticky tag on the blog card, e.g. "Fractional PMM".
     tag: z.string(),
-    // Handwritten Caveat line above the H1.
-    kicker: z.string(),
-    // Hero paragraph under the H1.
-    lede: z.string(),
+    // Handwritten Caveat line above the H1. Shown on service pages (type
+    // "page") only: blog posts dropped it (Divya, 2026-12-16, "header is too
+    // loaded"), so a post can leave it out.
+    kicker: z.string().optional(),
+    // Hero paragraph under the H1. Leave it out when the body opens with the
+    // bold one-line answer, which already does this job.
+    lede: z.string().optional(),
     // DATES ARE HAND-MAINTAINED, YYYY-MM-DD. Cloudflare builds from a shallow
     // clone, so git dates and file mtimes would both report the deploy, making
     // every page look freshly edited. Bump `modified` when the copy changes.

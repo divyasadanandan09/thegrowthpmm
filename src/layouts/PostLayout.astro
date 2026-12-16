@@ -6,7 +6,7 @@
 import Layout from "./Layout.astro";
 import Logo from "../components/Logo.astro";
 import Section from "../components/post/Section.astro";
-import { type Post, isoDate, postHeadline } from "../lib/posts";
+import { type Post, isoDate, postHeadline, displayDate, readingMinutes } from "../lib/posts";
 
 interface Props {
   post: Post;
@@ -104,6 +104,11 @@ const serviceSchema = d.service
     }
   : null;
 
+// Byline (2026-12-16): readers and answer engines both look for who wrote a
+// post and when. Shown on blog posts, not on service pages.
+const minutes = readingMinutes(post);
+const showUpdated = d.modified && isoDate(d.modified) !== isoDate(d.published);
+
 const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: "/blog/", label: "Back to blog" };
 ---
 
@@ -125,13 +130,30 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
   </div>
 
   <main style="background:var(--canvas);">
-    <!-- HERO -->
+    <!-- HERO. Posts carry title + byline only; the handwritten kicker stays on
+         service pages (Divya, 2026-12-16: "header is too loaded"). -->
     <section class="grid-canvas" style="background:var(--hero-bg);border-bottom:1px solid var(--warm-line);">
-      <div style="max-width:880px;margin:0 auto;padding:84px 24px 64px;">
+      <div style="max-width:880px;margin:0 auto;padding:72px 24px 52px;">
         <a href={back.href} style="font-size:14px;font-weight:600;color:var(--ink);">&larr; {back.label}</a>
-        <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;color:var(--ink-deep);">{d.kicker}</span>
-        <h1 style="font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;margin:8px 0 0;color:var(--ink);">{d.title}</h1>
-        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;max-width:640px;">{d.lede}</p>
+        {isPage && d.kicker && <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;color:var(--ink-deep);">{d.kicker}</span>}
+        <h1 class="post-title" style={`font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;margin:${isPage && d.kicker ? "8px" : "22px"} 0 0;color:var(--ink);`}>{d.title}</h1>
+        {d.lede && <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;max-width:640px;text-align:left;">{d.lede}</p>}
+        {!isPage && (
+          <div class="post-byline">
+            <a href="/#about" class="post-byline-photo" aria-hidden="true" tabindex="-1">
+              <img src="/divya-portrait.jpg" alt="" width="44" height="44" decoding="async" />
+            </a>
+            <div>
+              <a href="/#about" class="post-byline-name">Divya Sadanandan</a>
+              <span class="post-byline-role">Fractional Head of Product Marketing</span>
+              <span class="post-byline-meta">
+                <time datetime={isoDate(d.published)}>{displayDate(d.published)}</time>
+                {showUpdated && <> &middot; Updated <time datetime={isoDate(d.modified!)}>{displayDate(d.modified!)}</time></>}
+                &middot; {minutes} min read
+              </span>
+            </div>
+          </div>
+        )}
       </div>
     </section>
 
@@ -225,15 +247,177 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
   .post-prose ol { list-style: decimal; }
   .post-prose li { margin-top: 8px; }
   .post-prose li > p { margin: 0; }
-  .post-prose blockquote {
-    margin: 28px 0 0;
-    padding: 4px 0 4px 22px;
-    border-left: 3px solid var(--ink-deep);
-  }
-  .post-prose blockquote p { color: var(--ink-deep); font-weight: 600; }
   .post-prose hr { border: 0; border-top: 1px solid var(--hairline); margin: 48px 0 0; }
+
+  /* ---- Reading layer, 2026-12-16 (Divya: "formatting can be improved").
+     Byline, a lead paragraph, marked sub-heads, a real table, callout and
+     quote cards. Every rule is scoped to .post-prose or the byline. ---- */
+
+  .post-byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .post-byline-photo {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--navy);
+    padding: 2px;
+  }
+  .post-byline-photo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    display: block;
+  }
+  .post-byline-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .post-byline-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .post-byline-role { font-size: 15px; color: var(--ink-mute); }
+  .post-byline-role::before { content: " \00b7  "; }
+  .post-byline-meta {
+    display: block;
+    font-size: 14px;
+    color: var(--ink-mute);
+    margin-top: 2px;
+  }
+
+  /* Body copy sits ragged-right: the global justify opened word gaps. */
+  .post-prose p,
+  .post-prose li { text-align: left; }
+
+  /* The bold one-line answer that opens a post reads as the lead. */
+  .post-prose > p:first-child {
+    font-size: 21px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .post-prose strong { color: var(--ink-deep); }
+
+  /* H3s ("You probably need a fractional PMM first if") get the lime marker
+     so the eye finds them when scanning. */
+  .post-prose h3 {
+    width: fit-content;
+    max-width: 100%;
+    background-image: linear-gradient(101deg, rgba(219,255,0,0) 0.6%, rgba(219,255,0,0.85) 2.2%, rgba(219,255,0,0.72) 96%, rgba(219,255,0,0) 99.4%);
+    border-radius: 0.7em 0.3em 0.6em 0.2em;
+    padding: 0.06em 0.28em;
+    margin-left: -0.28em;
+  }
+  .post-prose h3 + ul,
+  .post-prose h3 + ol { margin-top: 14px; }
+
+  /* Tables: a white card with a dark header and a bold first column. */
+  .post-prose table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    margin: 28px 0 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(22,24,15,.06);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .post-prose thead th {
+    background: var(--ink-deep);
+    color: #fff;
+    font-weight: 700;
+    text-align: left;
+    padding: 14px 18px;
+  }
+  .post-prose thead th:first-child { color: transparent; }
+  .post-prose td {
+    padding: 14px 18px;
+    vertical-align: top;
+    color: var(--ink-mute);
+    border-top: 1px solid var(--hairline);
+    min-width: 180px;
+  }
+  .post-prose tbody tr:first-child td { border-top: 0; }
+  .post-prose td:first-child {
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 150px;
+  }
+  .post-prose tbody tr:nth-child(even) td { background: rgba(22,24,15,.025); }
+
+  /* Blockquote = a callout card (definitions, key points). */
+  .post-prose blockquote {
+    margin: 32px 0 0;
+    padding: 22px 26px;
+    border: 1px solid var(--hairline);
+    border-left: 1px solid var(--hairline);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(22,24,15,.06);
+  }
+  .post-prose blockquote > :first-child { margin-top: 0; }
+  .post-prose blockquote p { color: var(--ink); font-weight: 500; }
+
+  /* Quote card: <figure class="post-quote"> with a <blockquote> and an
+     optional <figcaption>. Same oversized Caveat mark as the homepage
+     testimonial, on a near-black card. */
+  .post-prose .post-quote {
+    position: relative;
+    margin: 36px 0 0;
+    padding: 34px 32px 28px 76px;
+    background: var(--ink-deep);
+    border-radius: 20px;
+    color: #fff;
+  }
+  .post-prose .post-quote::before {
+    content: "\201C";
+    position: absolute;
+    left: 20px;
+    top: 6px;
+    font-family: "Caveat", cursive;
+    font-size: 96px;
+    line-height: 1;
+    color: var(--navy);
+    pointer-events: none;
+  }
+  .post-prose .post-quote blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .post-prose .post-quote blockquote p {
+    margin: 0;
+    font-size: 23px;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .post-prose .post-quote figcaption {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--on-navy-mute);
+  }
+  .post-prose .post-quote figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   @media (max-width: 900px) {
     .post-prose h2 { font-size: 28px; margin-top: 44px; }
+    .post-title { font-size: 36px !important; letter-spacing: -0.8px !important; }
+    .post-prose > p:first-child { font-size: 19px; }
+    .post-byline-role { display: none; }
+    .post-prose .post-quote { padding: 54px 22px 22px; }
+    .post-prose .post-quote::before { left: 16px; top: 0; font-size: 80px; }
+    .post-prose .post-quote blockquote p { font-size: 20px; }
   }
 </style>
