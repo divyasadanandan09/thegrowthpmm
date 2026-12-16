@@ -141,4 +141,4 @@ Between 2026-08-04 and 2026-08-17 GA counted 7 `generate_lead` events from 3 use
 - Post dates are frontmatter, hand-maintained, for the shallow-clone reason in the schema comments.
 - `src/content/posts/fractional-head-of-product-marketing.mdx` — `/fractional-head-of-product-marketing` (was /fractional-head-of-pmm, 301s via public/_redirects) pillar ("The fractional Head of Product Marketing, explained."): what it is / signs you need one (4 monoline-icon cards) / fractional vs full-time / receipts / 4-Q FAQ / closing CTA, plus a `DefinedTerm`. AEO target for "fractional Head of Product Marketing". Its FAQ quotes prices from `pricing.json`; change them there first.
 
-See `HANDOFF.md` for full decision log and to-dos.
+See `HANDOFF.md` for full decision log and to-dos. Post closing band: the booking button sits alone and centered, the secondary links are a quiet muted line under it ("Not ready for a call?"), underlined only faintly, so nothing competes with the button.

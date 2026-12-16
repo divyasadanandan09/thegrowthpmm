@@ -189,18 +189,47 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
         <span class="handwritten light" style="font-size:26px;display:block;margin-bottom:6px;">{d.closing.kicker}</span>
         <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.8px;margin:0 auto;max-width:620px;">{d.closing.heading}</h2>
         <p style="font-size:18px;line-height:1.55;color:var(--on-navy-mute);margin:18px auto 0;max-width:520px;text-align:center;">{d.closing.body}</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;">
+        <div style="margin-top:32px;">
           <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:17px;padding:16px 34px;">Book free consultation</a>
-          {d.closing.links.map((l) => (
-            <a href={l.href} style="font-size:15px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;align-self:center;">{l.label}</a>
-          ))}
         </div>
+        {d.closing.links.length > 0 && (
+          <p class="post-close-links">
+            <span>Not ready for a call?</span>
+            {d.closing.links.map((l) => (
+              <a href={l.href}>{l.label}</a>
+            ))}
+          </p>
+        )}
       </div>
     </section>
   </main>
 </Layout>
 
 <style is:global>
+  /* Closing band: one CTA, then the secondary links as a quiet line under it.
+     Muted, no underline until hover, so the button is the only thing that
+     pulls the eye (Divya, 2026-12-16: "stray links in the background"). */
+  .post-close-links {
+    margin: 22px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--on-navy-mute);
+    text-align: center;
+  }
+  .post-close-links span { color: rgba(255,255,255,.45); }
+  .post-close-links a {
+    color: var(--on-navy-mute);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(183,191,164,.35);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .post-close-links a:hover,
+  .post-close-links a:focus-visible { color: #fff; border-color: #fff; }
   /* Markdown paragraphs inside a <Section>. Same values the hand-built pages
      set inline: 18px body, 18px under the H2, 16px between paragraphs. */
   .post-section > p,
