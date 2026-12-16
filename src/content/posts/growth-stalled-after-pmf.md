@@ -4,8 +4,6 @@ seoTitle: "Why growth stalls after product-market fit (and how to restart it) | 
 description: "Growth flat since product-market fit? Why post-PMF startups stall, a five-question self-test for whether it's positioning, and how to restart growth. By Divya Sadanandan."
 excerpt: "What a post-PMF stall looks like, why it happens, how to tell a product problem from a story problem, and how to restart growth this quarter."
 tag: "Growth stalls"
-kicker: "flat since PMF?"
-lede: "You found product-market fit, customers renew, and the product keeps shipping. Then new revenue goes flat for a quarter, then two. Here is why that happens, how to tell whether it is the product or the story, and what to do about it."
 published: 2026-12-07
 about: "Growth stalls after product-market fit"
 faqKicker: "straight answers"

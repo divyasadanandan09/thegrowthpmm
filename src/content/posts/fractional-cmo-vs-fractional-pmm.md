@@ -4,8 +4,6 @@ seoTitle: "Fractional CMO vs fractional PMM: which do you need? | The Growth PMM
 description: "A fractional CMO grows how many buyers you reach. A fractional PMM fixes whether they understand you. How to tell which your startup needs first."
 excerpt: "One grows how many buyers you reach. The other fixes whether they understand you once they arrive. How to tell which problem you have, and when the CMO is the right call."
 tag: "Fractional PMM"
-kicker: "two hires that get confused"
-lede: "Both titles get used loosely, and plenty of fractional hires do a little of each. The core of each job is different, though, and hiring the wrong one costs you a quarter. Here is how to tell which problem you have."
 published: 2026-12-14
 about: "Fractional CMO compared with fractional product marketing leadership for post-PMF startups"
 faqKicker: "straight answers"
@@ -64,29 +62,33 @@ So the first month looks different. Recorded sales calls, conversations with rec
 | The number they move | Volume and cost of pipeline | Conversion, from first visit to closed deal |
 | The wrong hire when | Buyers arrive and don't get it | The story is clear and nobody is scaling it |
 
-The last row is the one to read twice. Each hire is excellent at its own problem and expensive when pointed at the other one.
+> **The last row is the one to read twice.** Each hire is excellent at its own problem and expensive when pointed at the other one.
 
 ## Which one does your startup need first?
 
 Start with where deals die, not with the title you like the sound of.
 
-You probably need a fractional PMM first if:
+### You probably need a fractional PMM first if
 
 - Prospects take the meeting, nod through the demo, then go quiet.
 - Your first sales hire can't close the way you do, because the story lives in your head.
 - A launch went out and usage didn't move.
 - Your homepage, your deck and your sales team describe three slightly different products.
 
-You probably need a fractional CMO first if:
+### You probably need a fractional CMO first if
 
 - Once someone is in a real conversation, they buy at a healthy rate. There just aren't enough conversations.
 - You have marketers or agencies, and nobody setting budget and priorities across them.
 - A new round came with a growth target, and nobody owns the plan to hit it.
 - You're about to build a marketing team and need someone to design it and hire into it.
 
-One quick test: pull your last ten lost deals. If most of them died after a good first call, the gap is the story. If most never started, the gap is reach.
+> **One quick test:** pull your last ten lost deals. If most of them died after a good first call, the gap is the story. If most never started, the gap is reach.
 
 ## Why does the order matter?
+
+<figure class="post-quote">
+<blockquote><p>Channels multiply whatever message you put into them. Fix the story first.</p></blockquote>
+</figure>
 
 Channels multiply whatever message you put into them. With a clear story, more spend brings in more buyers who get it. With an unclear one, it brings in more buyers who don't, and your cost per customer climbs while everyone argues about which channel is broken.
 
@@ -100,7 +102,12 @@ To be fair to the CMO: plenty of startups hire a product marketer when the real 
 
 A fractional CMO is the better first hire when your positioning is settled and Sales repeats it without you in the room, when marketing spans brand, events, partnerships and paid with nobody setting priorities across them, or when the board expects a marketing plan, a budget and a team. Breadth matters more than depth in those situations, and a CMO is built for breadth.
 
-There's a fair challenge to the CMO title too, though. Amanda Natividad of SparkToro argues that many early startups would do better with a hands-on [fractional marketing director than a fractional CMO](https://sparktoro.com/blog/maybe-you-need-a-fractional-marketing-director-not-a-fractional-cmo/), because what they need is someone who runs the channels, and "the fMD is a tactical strategist, not someone you hire for the grand, chief-level vision." If what you want is execution in two or three channels, a C-level title may be more than you need.
+There's a fair challenge to the CMO title too, though. Amanda Natividad of SparkToro argues that many early startups would do better with a hands-on [fractional marketing director than a fractional CMO](https://sparktoro.com/blog/maybe-you-need-a-fractional-marketing-director-not-a-fractional-cmo/), because what they need is someone who runs the channels. If what you want is execution in two or three channels, a C-level title may be more than you need.
+
+<figure class="post-quote">
+<blockquote><p>The fMD is a tactical strategist, not someone you hire for the grand, chief-level vision.</p></blockquote>
+<figcaption>Amanda Natividad, <a href="https://sparktoro.com/blog/maybe-you-need-a-fractional-marketing-director-not-a-fractional-cmo/">SparkToro</a></figcaption>
+</figure>
 
 ## Can one person do both?
 

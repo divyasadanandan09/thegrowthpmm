@@ -17,8 +17,7 @@ seoTitle: "Search title | The Growth PMM"    # browser tab / search result
 description: "Meta description, ~150 chars."
 excerpt: "One or two sentences for the blog card."
 tag: "Positioning"                           # sticky tag on the card
-kicker: "handwritten line above the H1"
-lede: "The hero paragraph under the H1."
+lede: "Optional. Hero paragraph under the H1. Leave it out when the body opens with the bold one-line answer."
 published: 2026-12-14                        # YYYY-MM-DD, newest sorts first
 # Optional
 modified: 2026-12-20        # bump when the copy changes (dates are hand-kept on purpose)
@@ -76,3 +75,24 @@ Lead-in paragraph above the cards.
 `bg` is `canvas` (default), `cream` or `blue-tint`. Card icons: trend, question, launch, network, search, pen, refresh, layers (add more in `src/components/post/Card.astro`, monoline SVG only).
 
 House rules still apply: zero em dashes, `$` for revenue metrics, prices only from `src/content/pricing.json`, and any proof number must be one the homepage can source.
+
+## Post layout (2026-12-16)
+
+The hero shows the title, then a byline: Divya's photo and name, the `published` date (plus `modified` when it differs) and a reading time worked out from the body. There is no handwritten kicker on blog posts any more. Service pages (`type: page`) still take `kicker`.
+
+In a plain `.md` post:
+
+- The first paragraph is the lead. Open with the bold one-line answer and it renders larger.
+- `### Heading` gets the lime marker. Use it for scannable sub-heads such as "You probably need a fractional PMM first if".
+- A Markdown table renders as a card with a dark header row and a bold first column.
+- `> text` renders as a white callout card. Good for a key test, a definition or the line to read twice.
+- A quote card is raw HTML:
+
+```html
+<figure class="post-quote">
+<blockquote><p>The line.</p></blockquote>
+<figcaption>Name, <a href="https://source">Source</a></figcaption>
+</figure>
+```
+
+Leave out `<figcaption>` for a pull quote from the post itself.

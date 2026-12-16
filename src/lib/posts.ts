@@ -21,3 +21,17 @@ export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
 export const postHeadline = (post: Post) =>
   post.data.headline ?? post.data.title.replace(/\.$/, "");
+
+/** "14 Dec 2026", the date readers see. UTC so the build machine's zone can't shift the day. */
+export const displayDate = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** Minutes to read the body at about 230 words a minute, never under 1. */
+export const readingMinutes = (post: Post) => {
+  const words = (post.body ?? "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .split(/\s+/)
+    .filter((w) => /\w/.test(w)).length;
+  return Math.max(1, Math.round(words / 230));
+};
