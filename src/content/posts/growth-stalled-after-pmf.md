@@ -5,6 +5,7 @@ description: "Growth flat since product-market fit? Why post-PMF startups stall,
 excerpt: "What a post-PMF stall looks like, why it happens, how to tell a product problem from a story problem, and how to restart growth this quarter."
 tag: "Growth stalls"
 published: 2026-12-07
+modified: 2026-12-16
 about: "Growth stalls after product-market fit"
 faqKicker: "straight answers"
 faqTitle: "Questions founders ask about stalled growth."
@@ -159,4 +160,4 @@ Each time, the reason customers bought was already there. Someone had to find it
 
 If the self-test scored three or more, start with the [free Growth Audit](/growth-audit/). It takes a few minutes and gives you a written read of where growth is breaking, which is a useful thing to have before talking to anyone, including me.
 
-If you already know the story has drifted, the [Positioning Sprint](/#how-we-work) is where I start every engagement. It runs three to four weeks and ends with positioning your team signs off on, a message house, and a rewritten homepage hero you can ship that month. It's complete on its own if your team will run the rest.
+If you already know the story has drifted, that's work for a [product marketing consultant](/product-marketing-consultant/). My Positioning Sprint runs three to four weeks and ends with positioning your team signs off on, a message house, and a rewritten homepage hero you can ship that month. It's complete on its own if your team will run the rest.

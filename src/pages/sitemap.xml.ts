@@ -15,7 +15,7 @@ import { getTeardowns } from "../lib/teardowns";
 const SITE = "https://www.thegrowthpmm.com";
 
 const PAGES = [
-  { path: "/", lastmod: "2026-08-04", changefreq: "monthly", priority: "1.0" },
+  { path: "/", lastmod: "2026-12-16", changefreq: "monthly", priority: "1.0" },
   { path: "/faq/", lastmod: "2026-08-04", changefreq: "monthly", priority: "0.8" },
   { path: "/growth-audit/", lastmod: "2026-12-08", changefreq: "monthly", priority: "0.8" },
   { path: "/tools/messaging-score/", lastmod: "2026-12-07", changefreq: "monthly", priority: "0.7" },
