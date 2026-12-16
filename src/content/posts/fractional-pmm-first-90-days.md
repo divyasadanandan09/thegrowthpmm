@@ -72,7 +72,7 @@ What a retainer doesn't give you is someone accountable for where product market
 
 With ongoing ownership, the fractional PMM is part of your leadership team, part-time. They sit in planning, decide what product marketing works on, and answer for a number. Because they set the agenda, the first 90 days follow a clear arc.
 
-**Days 1 to 30: find the reason customers already buy.** In a post-PMF startup, the real positioning usually lives in the founder's head. The first month is getting it out: recorded sales calls, the last ten wins and losses, where new users stall in the product, conversations with recent customers. By day 30 you should have a short written diagnosis that names the constraint and the number it costs you.
+**Days 1 to 30: find the reason customers already buy.** In a post-PMF startup, the real positioning usually lives in the founder's head. The first month is getting it out: recorded sales calls, the last ten wins and losses, where new users stall in the product, conversations with recent customers. [AI for product marketing](/ai-product-marketing/) earns its place here, sorting hours of calls into the words buyers repeat, as long as someone checks it by hand. By day 30 you should have a short written diagnosis that names the constraint and the number it costs you.
 
 At Fi Money, I sat in demos for a B2B salary product with real feature depth. Prospects nodded along and didn't buy. Buyers couldn't place it in a category they understood, so every demo turned into a feature tour. That diagnosis set the work that followed.
 

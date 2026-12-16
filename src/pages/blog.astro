@@ -1,43 +1,75 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
-import { getBlogPosts, postHref } from "../lib/posts";
+import { getBlogPosts, postHref, isoDate, displayDate, readingMinutes } from "../lib/posts";
 const BOOKING = "https://calendar.app.google/LXLo1623kmwa7NWr6";
+const SITE = "https://www.thegrowthpmm.com";
 
 // Built from the posts collection (src/content/posts/), newest first by
 // `published`. Adding a post file is the only edit needed; drafts are skipped.
+// Listing redesigned 2026-12-16 (Divya): no tag pill, no excerpt, no "Read the
+// piece". Each row is date, reading time and title. The excerpt still goes to
+// search engines and AI tools through the schema below and the RSS feed.
 const posts = (await getBlogPosts()).map((post) => ({
   href: postHref(post),
-  tag: post.data.tag,
   title: post.data.title,
   excerpt: post.data.excerpt,
+  published: post.data.published,
+  modified: post.data.modified ?? post.data.published,
+  minutes: readingMinutes(post),
+  image: post.data.image,
 }));
 
-// Generated from the same list as the cards, so the markup and the visible
-// list cannot drift apart.
+const author = {
+  "@type": "Person",
+  name: "Divya Sadanandan",
+  jobTitle: "Fractional Head of Product Marketing",
+  url: `${SITE}/`,
+};
+
+// Generated from the same list as the rows, so the markup and the visible
+// list cannot drift apart. postHref already ends in a slash.
 const blogSchema = {
   "@context": "https://schema.org",
   "@type": "Blog",
+  "@id": `${SITE}/blog/#blog`,
   name: "The Growth PMM Blog",
   description:
-    "Notes on product marketing, positioning, GTM, and AI PMM for post-PMF startups.",
-  url: "https://www.thegrowthpmm.com/blog/",
-  author: { "@type": "Person", name: "Divya Sadanandan" },
-  blogPost: posts.map((post, i) => ({
+    "Product marketing, positioning and GTM for startups past product-market fit, by Divya Sadanandan.",
+  url: `${SITE}/blog/`,
+  inLanguage: "en",
+  author,
+  publisher: { "@id": `${SITE}/#thegrowthpmm` },
+  blogPost: posts.map((post) => ({
     "@type": "BlogPosting",
-    headline: post.title,
+    headline: post.title.replace(/\.$/, ""),
     description: post.excerpt,
-    url: `https://www.thegrowthpmm.com${post.href}/`,
-    position: i + 1,
+    url: `${SITE}${post.href}`,
+    mainEntityOfPage: `${SITE}${post.href}`,
+    datePublished: isoDate(post.published),
+    dateModified: isoDate(post.modified),
+    author,
+    ...(post.image ? { image: `${SITE}${post.image}` } : {}),
   })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
+  ],
 };
 ---
 
 <Layout
-  title="Blog | The Growth PMM"
-  description="Notes on product marketing, positioning, GTM, and AI PMM for post-PMF startups. By Divya Sadanandan, fractional Head of Product Marketing."
+  title="Product marketing blog for post-PMF startups | The Growth PMM"
+  description="Positioning, messaging and GTM for startups past product-market fit. Practical pieces by Divya Sadanandan, fractional Head of Product Marketing."
 >
+  <link slot="head" rel="alternate" type="application/rss+xml" title="The Growth PMM Blog" href={`${SITE}/rss.xml`} />
   <script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <!-- top bar -->
   <div style="border-bottom:1px solid var(--hairline);background:#fff;">
     <div style="max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
@@ -49,46 +81,151 @@ const blogSchema = {
   </div>
 
   <main style="background:var(--canvas);">
+    <!-- Header, 2026-12-16: one H1 that says what the blog covers (the words
+         people search), one line, the author. No kicker, no back link. -->
     <section class="grid-canvas" style="background:var(--hero-bg);border-bottom:1px solid var(--warm-line);">
-      <div style="max-width:880px;margin:0 auto;padding:84px 24px 64px;">
-        <a href="/" style="font-size:14px;font-weight:600;color:var(--ink);">&larr; Back to home</a>
-        <span class="handwritten" style="font-size:26px;display:block;margin-top:20px;color:var(--ink-deep);">thinking out loud</span>
-        <h1 style="font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-1.4px;margin:8px 0 0;color:var(--ink);">The Blog.</h1>
-        <p style="font-size:19px;line-height:1.6;color:var(--ink-mute);margin:20px 0 0;max-width:640px;text-align:left;">Notes on product marketing, positioning, GTM, and AI PMM for post-PMF startups. Written from the actual work, not the playbook everyone reposts.</p>
+      <div class="blog-head">
+        <h1>Product marketing for startups past <span class="marker">product-market fit</span>.</h1>
+        <p class="blog-sub">Positioning, messaging and GTM, written from the work.</p>
+        <div class="blog-author">
+          <img src="/divya-portrait.jpg" alt="" width="40" height="40" decoding="async" />
+          <span>By <a href="/#about">Divya Sadanandan</a>, Fractional Head of Product Marketing</span>
+        </div>
       </div>
     </section>
 
     <section style="background:var(--canvas);">
-      <div style="max-width:880px;margin:0 auto;padding:56px 24px 84px;">
-        <div style="display:flex;flex-direction:column;gap:18px;">
+      <div class="blog-list-wrap">
+        <ol class="blog-list" reversed>
           {posts.map((post) => (
-            <a href={post.href} class="blog-card">
-              <span class="sticky-tag gold" style="font-size:11px;padding:6px 12px;align-self:flex-start;">{post.tag}</span>
-              <h2 style="font-size:26px;font-weight:800;line-height:1.18;letter-spacing:-0.5px;margin:16px 0 0;color:var(--ink);">{post.title}</h2>
-              <p style="font-size:16px;line-height:1.6;color:var(--ink-mute);margin:10px 0 0;text-align:left;">{post.excerpt}</p>
-              <span style="font-size:14px;font-weight:700;color:var(--ink);margin-top:16px;display:inline-block;">Read the piece &rarr;</span>
-            </a>
+            <li>
+              <article class="blog-row">
+                <p class="blog-meta">
+                  <time datetime={isoDate(post.published)}>{displayDate(post.published)}</time>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{post.minutes} min read</span>
+                </p>
+                <h2><a href={post.href}>{post.title}</a></h2>
+                <span class="blog-arrow" aria-hidden="true">&rarr;</span>
+              </article>
+            </li>
           ))}
-        </div>
+        </ol>
+        <p class="blog-feed"><a href="/rss.xml">RSS feed</a></p>
       </div>
     </section>
   </main>
 </Layout>
 
 <style>
-  .blog-card {
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    border: 1px solid var(--hairline);
-    border-radius: 16px;
-    padding: 30px 32px;
-    box-shadow: 0 1px 3px rgba(27,42,107,0.05);
-    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s, border-color 0.15s;
+  .blog-head {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 64px 24px 48px;
   }
-  .blog-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 34px rgba(27,42,107,0.12);
-    border-color: var(--navy);
+  .blog-head h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.2px;
+    margin: 0;
+    color: var(--ink);
+    max-width: 760px;
+  }
+  .blog-sub {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-mute);
+    margin: 16px 0 0;
+    text-align: left;
+  }
+  .blog-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    font-size: 15px;
+    color: var(--ink-mute);
+  }
+  .blog-author img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    background: var(--navy);
+    border: 2px solid var(--navy);
+  }
+  .blog-author a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  .blog-author a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .blog-list-wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 24px 24px 84px;
+  }
+  .blog-list { list-style: none; margin: 0; padding: 0; }
+  .blog-row {
+    position: relative;
+    padding: 30px 56px 30px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .blog-meta {
+    margin: 0;
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink-mute);
+    text-align: left;
+  }
+  .blog-row h2 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin: 8px 0 0;
+  }
+  /* The whole row is clickable through the title link's ::after. */
+  .blog-row h2 a {
+    color: var(--ink);
+    text-decoration: none;
+    background-image: linear-gradient(101deg, rgba(219,255,0,0) 0.6%, rgba(219,255,0,0.85) 2.2%, rgba(219,255,0,0.72) 96%, rgba(219,255,0,0) 99.4%);
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .blog-row h2 a::after { content: ""; position: absolute; inset: 0; }
+  .blog-row:hover h2 a,
+  .blog-row h2 a:focus-visible { background-size: 100% 100%; }
+  .blog-arrow {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: var(--ink);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .blog-row:hover .blog-arrow { transform: translate(6px, -50%); }
+
+  /* The newest post leads, a step larger. */
+  .blog-list li:first-child .blog-row h2 { font-size: 34px; letter-spacing: -0.7px; }
+
+  .blog-feed { margin: 28px 0 0; font-size: 14px; text-align: left; }
+  .blog-feed a { color: var(--ink-mute); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-row h2 a, .blog-arrow { transition: none; }
+  }
+  @media (max-width: 900px) {
+    .blog-head { padding: 44px 24px 36px; }
+    .blog-head h1 { font-size: 34px; letter-spacing: -0.8px; }
+    .blog-sub { font-size: 17px; }
+    .blog-row { padding: 24px 36px 24px 0; }
+    .blog-row h2 { font-size: 22px; }
+    .blog-list li:first-child .blog-row h2 { font-size: 26px; }
+    .blog-arrow { right: 0; font-size: 20px; }
   }
 </style>

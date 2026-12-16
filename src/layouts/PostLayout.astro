@@ -171,7 +171,7 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
           <span class="handwritten" style="font-size:24px;display:block;color:var(--ink-deep);">{d.faqKicker}</span>
           <h2 style="font-size:34px;font-weight:800;line-height:1.18;letter-spacing:-0.6px;margin:12px 0 0;">{d.faqTitle}</h2>
         </div>
-        <div class="faq-list" style="padding:16px 24px 8px;">
+        <div class="faq-list" style="padding:16px 24px 80px;">
           {d.faqs.map((item) => (
             <details class="faq-item">
               <summary>{item.q}</summary>
@@ -183,24 +183,64 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
       </section>
     )}
 
-    <!-- CLOSING CTA -->
+    <!-- CLOSING CTA: text spans the site's content width (1100px, like the
+         top bar), centered; the button sits centered under it with the
+         secondary links as a quiet line below. -->
     <section style="background:var(--ink-deep);color:#fff;">
-      <div style="max-width:840px;margin:0 auto;padding:84px 24px;text-align:center;">
+      <div class="post-close">
         <span class="handwritten light" style="font-size:26px;display:block;margin-bottom:6px;">{d.closing.kicker}</span>
-        <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.8px;margin:0 auto;max-width:620px;">{d.closing.heading}</h2>
-        <p style="font-size:18px;line-height:1.55;color:var(--on-navy-mute);margin:18px auto 0;max-width:520px;text-align:center;">{d.closing.body}</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;">
+        <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.8px;margin:0 auto;">{d.closing.heading}</h2>
+        <p style="font-size:18px;line-height:1.55;color:var(--on-navy-mute);margin:16px auto 0;max-width:860px;text-align:center;">{d.closing.body}</p>
+        <div style="margin-top:32px;">
           <a href={BOOKING} target="_blank" rel="noopener" class="btn-navy" style="font-size:17px;padding:16px 34px;">Book free consultation</a>
-          {d.closing.links.map((l) => (
-            <a href={l.href} style="font-size:15px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;align-self:center;">{l.label}</a>
-          ))}
         </div>
+        {d.closing.links.length > 0 && (
+          <p class="post-close-links">
+            <span>Not ready for a call?</span>
+            {d.closing.links.map((l) => (
+              <a href={l.href}>{l.label}</a>
+            ))}
+          </p>
+        )}
       </div>
     </section>
   </main>
 </Layout>
 
 <style is:global>
+  /* Closing band: text spans the content width (1100px, like the top bar),
+     centered. The button sits alone under it and the secondary links are a
+     quiet muted line below (Divya, 2026-12-16). */
+  .post-close {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    text-align: center;
+  }
+  .post-close-links {
+    margin: 22px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--on-navy-mute);
+  }
+  .post-close-links span { color: rgba(255,255,255,.45); }
+  .post-close-links a {
+    color: var(--on-navy-mute);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(183,191,164,.35);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .post-close-links a:hover,
+  .post-close-links a:focus-visible { color: #fff; border-color: #fff; }
+  @media (max-width: 900px) {
+    .post-close { padding: 60px 24px; }
+    .post-close h2 { font-size: 30px !important; }
+  }
   /* Markdown paragraphs inside a <Section>. Same values the hand-built pages
      set inline: 18px body, 18px under the H2, 16px between paragraphs. */
   .post-section > p,
@@ -216,7 +256,7 @@ const back = d.back === "home" ? { href: "/", label: "Back to home" } : { href: 
   .post-section--wide > p,
   .post-section--wide > h2 + p { line-height: 1.6; max-width: 680px; margin: 16px 0 24px; }
   .post-section a:not([class]),
-  .post-receipts a {
+  .post-proof a {
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;
