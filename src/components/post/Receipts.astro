@@ -1,7 +1,9 @@
 ---
-// The proof card: a "Receipts" sticky tag, one bold claim, then a smaller note
-// (the element's content, written on one line). Every claim here must be one
-// the homepage can source. See reddit/discrepancies.md before adding numbers.
+// The proof card: a lime handwritten "proof of work" note, one bold claim,
+// then a smaller note (the element's content, written on one line). A dark
+// card so the lime reads (lime is never text on a light background).
+// Every claim here must be one the homepage can source. See
+// reddit/discrepancies.md before adding numbers.
 interface Props {
   claim: string;
 }
@@ -10,10 +12,100 @@ const { claim } = Astro.props;
 
 <section style="background:var(--blue-tint);">
   <div style="max-width:880px;margin:0 auto;padding:64px 24px;">
-    <div class="post-receipts" style="background:#fff;border-radius:16px;padding:36px 40px;border:1px solid var(--hairline);">
-      <span class="sticky-tag gold" style="font-size:13px;padding:8px 16px;">Receipts</span>
-      <p style="font-size:20px;font-weight:700;line-height:1.4;margin:18px 0 0;color:var(--ink);">{claim}</p>
-      <p style="font-size:15px;color:var(--ink-mute);margin:12px 0 0;"><slot /></p>
+    <div class="post-proof">
+      <div class="post-proof-body">
+        <span class="handwritten light post-proof-note">proof of work</span>
+        <svg class="post-proof-squiggle" viewBox="0 0 140 12" aria-hidden="true"><path d="M2 8c14-6 26 4 40-1s26-6 40 0 30 4 56-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <p class="post-proof-claim">{claim}</p>
+        <p class="post-proof-sub"><slot /></p>
+      </div>
+      <div class="post-proof-stamp" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="38" height="38"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
     </div>
   </div>
 </section>
+
+<style is:global>
+  .post-proof {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px;
+    align-items: center;
+    background: var(--ink-deep);
+    color: #fff;
+    border-radius: 22px;
+    padding: 40px 44px 42px;
+    box-shadow: 0 22px 48px rgba(22, 24, 15, .18);
+    overflow: hidden;
+  }
+  /* faint lime glow in the corner, the only decoration */
+  .post-proof::before {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(219, 255, 0, .14), rgba(219, 255, 0, 0) 70%);
+    pointer-events: none;
+  }
+  .post-proof-body { position: relative; }
+  .post-proof-note {
+    display: inline-block;
+    font-size: 30px;
+    line-height: 1;
+    transform: rotate(-3deg);
+    transform-origin: left center;
+  }
+  .post-proof-squiggle {
+    display: block;
+    width: 140px;
+    height: 12px;
+    margin: 4px 0 0 4px;
+    color: var(--navy);
+    transform: rotate(-3deg);
+  }
+  .post-proof-claim {
+    font-size: 24px !important;
+    font-weight: 700;
+    line-height: 1.38 !important;
+    letter-spacing: -0.3px;
+    color: #fff !important;
+    margin: 20px 0 0 !important;
+    text-align: left !important;
+    max-width: 620px;
+  }
+  .post-proof-sub {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+    color: var(--on-navy-mute) !important;
+    margin: 12px 0 0 !important;
+    text-align: left !important;
+  }
+  .post-proof-stamp {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--ink-deep);
+    display: grid;
+    place-items: center;
+    transform: rotate(-8deg);
+    box-shadow: 0 0 0 6px rgba(219, 255, 0, .16);
+    transition: transform .2s ease;
+  }
+  .post-proof:hover .post-proof-stamp { transform: rotate(0deg) scale(1.05); }
+  @media (max-width: 900px) {
+    .post-proof { grid-template-columns: 1fr; padding: 30px 24px 32px; gap: 0; }
+    .post-proof-stamp { display: none; }
+    .post-proof-claim { font-size: 20px !important; }
+    .post-proof-note { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .post-proof-stamp { transition: none; }
+  }
+</style>
