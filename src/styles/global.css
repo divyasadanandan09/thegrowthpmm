@@ -54,6 +54,15 @@
   src: url('/fonts/inter-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
+/* La Belle Aurore: Divya's blue-pen hand for the doodle line style (Dec 2026).
+   Loopy, slants right, like her ballpoint. One small file, latin only. SIL OFL. */
+@font-face {
+  font-family: 'La Belle Aurore';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/la-belle-aurore.woff2') format('woff2');
+}
 @font-face {
   font-family: 'Caveat';
   font-style: normal;
@@ -116,19 +125,23 @@ footer a:focus-visible, .btn-outline-navy:focus-visible { outline-color: #fff; }
   --ink: #1d1d1d;
   --ink-mute: #5f6470;
   --ink-deep: #16180f;       /* near-black surface (took over navy's dark-bg role) */
-  --canvas: #ffffff;
-  --cream: #e7ebf5;
-  --blue-tint: #eef2fc;
-  --link: #2f5fe0;
-  --hairline: #e6e6e6;
-  --warm-line: #d6dcec;
+  /* DOODLE LINE STYLE (2026-12-16, Divya). The site moved from cool navy-tinted
+     neutrals to her sketchbook paper. Same token names, so every page follows.
+     Cards stay pure #fff so they lift off the paper. */
+  --canvas: #FAFAF4;         /* paper: the page background, always */
+  --cream: #F1F1E3;          /* deeper paper for alternating sections */
+  --blue-tint: #F5F5EB;      /* light paper tint (name kept, hue retired) */
+  --link: #2B4EAA;
+  --hairline: #E4E4D6;
+  --warm-line: #DCDCCB;
+  --pen: #2B4EAA;            /* her blue ballpoint: every handwritten note and pen mark */
+  --dot: #D24F2E;            /* red, tiny dots only. Never text, lines or big shapes */
   --on-navy-mute: #b7bfa4;   /* muted text on the near-black surfaces */
   --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
-  /* Cool navy-tinted aurora echoing the funnel (purple -> navy -> teal). */
-  --hero-bg: radial-gradient(60% 80% at 14% 8%, #e7ecff 0%, rgba(231,236,255,0) 60%),
-             radial-gradient(48% 70% at 88% 16%, #ece4ff 0%, rgba(236,228,255,0) 55%),
-             radial-gradient(62% 92% at 72% 96%, #e3eff0 0%, rgba(227,239,240,0) 60%),
-             #e7ebf5;
+  --font-pen: 'La Belle Aurore', 'Caveat', cursive;
+  /* Sketchy, slightly uneven corner set for hand-drawn frames. */
+  --sketch-radius: 18px 24px 16px 26px / 24px 16px 26px 18px;
+  --hero-bg: #FAFAF4;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background: var(--canvas);
@@ -264,32 +277,45 @@ footer { padding-bottom: 64px; }
 
 /* ===== Playful canvas accents ===== */
 .handwritten {
-  font-family: 'Caveat', cursive;
-  font-weight: 700;
-  color: var(--ink-deep);
-  line-height: 1;
+  font-family: var(--font-pen);
+  font-weight: 400;
+  color: var(--pen);
+  line-height: 1.15;
+  letter-spacing: 0;
+  /* La Belle Aurore draws small for its em box, so it runs a touch larger than
+     the inline font-size each kicker sets, and tilts like a note in a margin. */
+  font-size-adjust: 0.42;
+  display: inline-block;
+  transform: rotate(-2deg);
+  transform-origin: left center;
 }
-
+/* On the near-black bands blue pen would vanish, so the pen writes in lime there. */
 .handwritten.light { color: var(--navy); }
 
 .marker {
-  background-image: linear-gradient(101deg, rgba(219,255,0,0) 0.6%, rgba(219,255,0,0.85) 2.2%, rgba(219,255,0,0.72) 96%, rgba(219,255,0,0) 99.4%);
-  border-radius: 0.7em 0.3em 0.6em 0.2em;
+  /* Off-register lime, like a misprint: the fill sits a few px down and right of
+     the words, squarish with uneven corners. */
+  background-image: linear-gradient(100deg, rgba(219,255,0,0) 0.4%, #DBFF00 1.4%, #DBFF00 98.4%, rgba(219,255,0,0) 99.6%);
+  background-size: 100% 78%;
+  background-position: 0.12em 0.32em;
+  background-repeat: no-repeat;
+  border-radius: 0.25em 0.6em 0.2em 0.5em;
   padding: 0.04em 0.18em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
 .sticky-tag {
+  border: 2px solid var(--ink-deep);
   display: inline-block;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   padding: 7px 16px;
-  border-radius: 4px;
+  border-radius: 6px 10px 5px 9px / 9px 5px 10px 6px;
   color: #fff;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  box-shadow: 3px 4px 0 var(--ink-deep);
   white-space: nowrap;
 }
 /* Two-tone brand tags: lime fill (dark text) + near-black fill (lime text).
@@ -312,10 +338,12 @@ footer { padding-bottom: 64px; }
 }
 
 .grid-canvas {
+  /* Notebook page: faint ink grid on paper. */
+  background-color: var(--canvas);
   background-image:
-    linear-gradient(rgba(22,24,15,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(22,24,15,0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgba(22,24,15,0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,24,15,0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 .service-icon {
@@ -1107,4 +1135,108 @@ body.scrolled #nav-cta-corner {
 }
 @media (prefers-reduced-motion: reduce) {
   .availability-dot::after { animation: none; opacity: 0.3; transform: scale(1); }
+}
+
+/* =====================================================================
+   Doodle line style, site-wide (16 Dec 2026)
+   The same house style as her LinkedIn assets: paper background, ink
+   lines that look drawn by hand (the #wobble filter in Layout.astro),
+   lime set slightly off register, her blue pen for notes and ticks,
+   red only as tiny dots. Frames are drawn on a pseudo-element so the
+   wobble never touches text, and a browser without SVG filter support
+   just shows a clean ink frame.
+   ===================================================================== */
+
+/* Hand-drawn card frame. The real border goes transparent so the layout
+   doesn't shift; the ink line is drawn on ::after above the card. */
+.tier,
+.compare-card,
+.proof-strip {
+  border-color: transparent;
+  background-clip: padding-box;
+}
+.tier::after,
+.compare-card::after,
+.proof-strip::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--ink-deep);
+  border-radius: var(--sketch-radius);
+  filter: url(#wobble);
+  pointer-events: none;
+}
+.proof-strip { position: relative; overflow: visible; border-radius: var(--sketch-radius); }
+.proof-strip .proof-stat:first-child { border-radius: 18px 0 0 18px; }
+.tier, .compare-card { border-radius: var(--sketch-radius); }
+
+/* Featured and hover states: an off-register lime shadow, like a
+   highlighter pass a few px down and right, instead of a soft blur. */
+.tier:hover { box-shadow: 6px 7px 0 var(--navy); }
+.tier--featured { border-color: transparent; box-shadow: 6px 7px 0 var(--navy); }
+.tier--featured::after { border-width: 2.6px; }
+.tier--featured:hover { box-shadow: 8px 9px 0 var(--navy); }
+
+/* The dark "this is me" card keeps its ink fill, framed in lime. */
+.compare-card--me { box-shadow: 6px 7px 0 var(--navy); }
+.compare-card--me::after { border-color: var(--ink-deep); }
+
+/* Ticks and crosses become her blue pen marks: an open circle bullet with
+   a pen tick, and a pen x for the "not a fit" list. No big red shapes. */
+.tier-mark { color: var(--pen); font-family: var(--font-pen); font-weight: 400; font-size: 20px; line-height: 1.1; }
+.compare-mark {
+  background: transparent;
+  color: var(--pen);
+  border: 1.8px solid var(--pen);
+  font-family: var(--font-pen);
+  font-weight: 400;
+  font-size: 15px;
+}
+.compare-card--me .compare-mark { background: transparent; color: var(--navy); border-color: var(--navy); }
+
+/* Lead testimonial: the big quote mark is a lime pen stroke. */
+.testimonial-lead::before { font-family: var(--font-pen); color: var(--navy); opacity: 1; text-shadow: 2px 3px 0 var(--ink-deep); }
+
+/* About photo (the real photo stays): a lime ring set off register under a
+   hand-drawn ink circle. */
+.about-photo-frame {
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+  padding: 9px;
+}
+.about-photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--navy);
+  transform: translate(7px, 8px);
+}
+.about-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 2.4px solid var(--ink-deep);
+  filter: url(#wobble);
+  pointer-events: none;
+}
+.about-photo { position: relative; }
+
+/* Buttons: ink outline with an off-register ink shadow, still lime. */
+.btn-navy {
+  border: 2px solid var(--ink-deep);
+  box-shadow: 3px 4px 0 var(--ink-deep) !important;
+}
+.btn-navy:hover { box-shadow: 1px 2px 0 var(--ink-deep) !important; transform: translate(2px, 2px); }
+
+/* Doodles placed on the page by Doodle.astro. They are decoration, so they
+   hide on small screens where the layout has no room around them. */
+.doodle-spot { position: absolute; pointer-events: none; }
+@media (max-width: 900px) {
+  .doodle-spot--desk { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tier:hover, .btn-navy:hover { transform: none; }
 }

@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
+import Doodle from "../components/Doodle.astro";
 import LogoCarousel from "../components/LogoCarousel.astro";
 import pricing from "../content/pricing.json";
 import availability from "../content/availability.json";
@@ -95,7 +96,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
 
 <main>
 <!-- HERO -->
-<header id="top" class="grid-canvas" style="background:var(--hero-bg);position:relative;overflow:hidden;">
+<header id="top" class="grid-canvas" style="background-color:var(--hero-bg);position:relative;overflow:hidden;">
   <div class="hero-grid" style="max-width:1240px;margin:0 auto;padding:140px 24px 80px;display:grid;grid-template-columns:1.5fr 0.8fr;gap:48px;align-items:center;position:relative;">
     <div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
@@ -120,42 +121,56 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
       <div class="diagram-wrap">
         <svg viewBox="0 0 420 410" width="100%" height="100%" style="display:block;overflow:visible;" role="img" aria-labelledby="diagram-title">
           <title id="diagram-title">Diagram: Product, Sales, and Marketing connected by The Growth PMM as the missing function between product-market fit and scalable growth.</title>
-          <defs>
-            <filter id="hubShadow" x="-40%" y="-60%" width="180%" height="220%">
-              <feDropShadow dx="0" dy="7" stdDeviation="12" flood-color="#16180f" flood-opacity="0.16" />
-            </filter>
-          </defs>
+          <!-- Doodle line style (16 Dec 2026): hand-drawn ink lines run through the
+               page's #wobble filter, notes in her blue pen, lime fills set off
+               register, one tiny red dot. Type itself is never wobbled. -->
 
-          <!-- connectors: hub -> each team (drawn first so chips/badge sit on top) -->
-          <path d="M210,164 C210,132 210,108 210,80" fill="none" stroke="#16180f" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round" />
-          <path d="M162,212 C138,244 120,266 108,290" fill="none" stroke="#16180f" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round" />
-          <path d="M258,212 C282,244 300,266 312,290" fill="none" stroke="#16180f" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round" />
-
-          <circle cx="210" cy="80" r="3" fill="#16180f" />
-          <circle cx="108" cy="290" r="3" fill="#16180f" />
-          <circle cx="312" cy="290" r="3" fill="#16180f" />
-
-          <!-- three team chips (transparent, outline only) -->
-          <rect x="162" y="44" width="96" height="36" rx="18" fill="none" stroke="#5f6470" stroke-opacity="0.7" stroke-width="1.3" />
-          <rect x="50" y="292" width="80" height="36" rx="18" fill="none" stroke="#5f6470" stroke-opacity="0.7" stroke-width="1.3" />
-          <rect x="274" y="292" width="112" height="36" rx="18" fill="none" stroke="#5f6470" stroke-opacity="0.7" stroke-width="1.3" />
-          <text x="210" y="67" text-anchor="middle" font-family="Inter" font-size="13.5" font-weight="700" fill="#16180f">Product</text>
-          <text x="90" y="315" text-anchor="middle" font-family="Inter" font-size="13.5" font-weight="700" fill="#16180f">Sales</text>
-          <text x="330" y="315" text-anchor="middle" font-family="Inter" font-size="13.5" font-weight="700" fill="#16180f">Marketing</text>
-
-          <!-- hub: The Growth PMM (the missing piece) -->
-          <g transform="rotate(-2 210 190)">
-            <rect x="120" y="164" width="180" height="52" rx="15" fill="#DBFF00" stroke="#16180f" stroke-width="1.4" filter="url(#hubShadow)" />
-            <text x="210" y="196" text-anchor="middle" font-family="Bricolage Grotesque, Inter" font-size="19" font-weight="800" letter-spacing="-0.4" fill="#16180f">The Growth PMM</text>
+          <!-- connectors: hub -> each team, ink pen lines (drawn first so chips sit on top) -->
+          <g filter="url(#wobble)" fill="none" stroke="#16180F" stroke-width="2" stroke-linecap="round">
+            <path d="M210,164 C212,134 208,108 210,82" />
+            <path d="M162,212 C140,242 120,266 110,290" />
+            <path d="M258,212 C280,244 300,266 310,290" />
           </g>
 
-          <!-- handwritten annotation + curly two-loop hand-drawn arrow (kept clear of the pill + labels, sits in the open wedge above-right) -->
-          <text x="344" y="120" text-anchor="middle" font-family="'Caveat', cursive" font-size="23" font-weight="700" fill="#16180f" transform="rotate(-6 344 120)">the missing piece</text>
-          <path class="diagram-arrow" d="M356,134 C368,140 366,154 354,154 C344,154 346,140 358,142 C370,144 368,160 354,164 C340,168 322,168 306,167" fill="none" stroke="#16180f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" />
-          <path class="diagram-arrowhead" d="M306,167 L315,166 M306,167 L310,174" fill="none" stroke="#16180f" stroke-width="1.6" stroke-linecap="round" />
+          <!-- three team chips: hand-drawn pills -->
+          <g filter="url(#wobble)" fill="#FFFFFF" stroke="#16180F" stroke-width="2.2" stroke-linejoin="round">
+            <rect x="162" y="44" width="96" height="38" rx="19" />
+            <rect x="50" y="292" width="80" height="38" rx="19" />
+            <rect x="274" y="292" width="112" height="38" rx="19" />
+          </g>
+          <text x="210" y="68" text-anchor="middle" font-family="Inter" font-size="13.5" font-weight="700" fill="#16180F">Product</text>
+          <text x="90" y="316" text-anchor="middle" font-family="Inter" font-size="13.5" font-weight="700" fill="#16180F">Sales</text>
+          <text x="330" y="316" text-anchor="middle" font-family="Inter" font-size="13.5" font-weight="700" fill="#16180F">Marketing</text>
 
-          <!-- caption: same handwritten voice, so it reads with the annotation -->
-          <text x="210" y="384" text-anchor="middle" font-family="'Caveat', cursive" font-size="21" font-weight="700" fill="#16180f">Between product-market fit and scalable growth.</text>
+          <!-- hub: The Growth PMM (the missing piece). Lime fill sits off register,
+               5px down and right of the ink outline, like a highlighter pass. -->
+          <g transform="rotate(-2 210 190)">
+            <rect x="125" y="169" width="180" height="52" rx="14" fill="#DBFF00" />
+            <rect x="120" y="164" width="180" height="52" rx="14" fill="none" stroke="#16180F" stroke-width="2.4" filter="url(#wobble)" />
+            <text x="210" y="197" text-anchor="middle" font-family="Bricolage Grotesque, Inter" font-size="19" font-weight="800" letter-spacing="-0.4" fill="#16180F">The Growth PMM</text>
+          </g>
+
+          <!-- her blue pen note + a pen arrow that hooks back to the hub -->
+          <text x="348" y="118" text-anchor="middle" font-family="'La Belle Aurore', 'Caveat', cursive" font-size="25" fill="#2B4EAA" transform="rotate(-6 348 118)">the missing piece</text>
+          <g filter="url(#wobble)">
+            <path class="diagram-arrow" d="M356,134 C368,140 366,154 354,154 C344,154 346,140 358,142 C370,144 368,160 354,164 C340,168 322,168 308,167" fill="none" stroke="#2B4EAA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" />
+            <path class="diagram-arrowhead" d="M308,167 L318,164 M308,167 L314,175" fill="none" stroke="#2B4EAA" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+
+          <!-- small fun extras: an ink sparkle, a lime heart, one red dot -->
+          <g filter="url(#wobble)" stroke="#16180F" stroke-linecap="round" fill="none">
+            <path d="M60,96 v26 M47,109 h26 M52,101 l16,16 M68,101 l-16,16" stroke-width="2.4" />
+            <path d="M86,128 v12 M80,134 h12" stroke-width="2" />
+          </g>
+          <g transform="translate(372 222)">
+            <path d="M14,6 c-3,-7 -12,-7 -12,1 c0,7 12,13 12,13 c0,0 12,-6 12,-13 c0,-8 -9,-8 -12,-1z" fill="#DBFF00" transform="translate(3 3)" />
+            <path d="M14,6 c-3,-7 -12,-7 -12,1 c0,7 12,13 12,13 c0,0 12,-6 12,-13 c0,-8 -9,-8 -12,-1z" fill="none" stroke="#16180F" stroke-width="2.2" stroke-linejoin="round" filter="url(#wobble)" />
+          </g>
+          <circle cx="304" cy="170" r="3.6" fill="#D24F2E" />
+
+          <!-- caption in the same pen, with a pen underline under the outcome -->
+          <text x="210" y="382" text-anchor="middle" font-family="'La Belle Aurore', 'Caveat', cursive" font-size="21" fill="#2B4EAA">Between product-market fit and scalable growth.</text>
+          <path d="M240,392 Q300,398 384,388" fill="none" stroke="#2B4EAA" stroke-width="2" stroke-linecap="round" filter="url(#wobble)" />
         </svg>
       </div>
     </div>
@@ -169,6 +184,7 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
     <div class="pov-wrap">
       <h2 style="font-size:38px;font-weight:800;line-height:1.16;letter-spacing:-0.7px;margin:0;">Why I think growth is repeatable</h2>
+      <Doodle kind="pen-underline" width={250} style="margin:6px 0 0 4px;" />
       <p class="pov-lead">Every startup past product-market fit has something that works. A channel, a message, a type of customer who buys faster than the rest. <span class="marker">Most teams can't say which one,</span> so they can't do it again on purpose.</p>
       <p class="pov-body">That's the work I do. I find what's driving your growth, build your story and channels around it, and test it until the numbers hold. I've done this at Fi Money, Practo and redBus, and each time the reason customers bought was already there. Someone had to find it, prove it and write it down. If yours has gone flat, here is <a href="/growth-stalled-after-pmf/" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">why growth stalls after product-market fit</a>.</p>
     </div>
@@ -178,7 +194,8 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
 <!-- HOW WE WORK: the three tiers -->
 <section id="how-we-work" style="background:var(--cream);">
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
-    <div>
+    <div style="position:relative;">
+      <Doodle kind="sparkle" width={54} class="doodle-spot doodle-spot--desk" style="right:-6px;top:-30px;" />
       <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;text-wrap:wrap;">Fix the story. Move one number. Make it repeatable.</h2>
       <p style="font-size:18px;line-height:1.6;color:var(--ink-mute);margin:16px 0 0;">Three ways to work together. Pick the one that fits the problem in front of you, in any order. If you are still working out whether you need this, start with <a href="/fractional-head-of-product-marketing/" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">what a fractional Head of Product Marketing actually does</a>. If you need one problem fixed instead, here is how I work as a <a href="/product-marketing-consultant/" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">product marketing consultant</a>.</p>
     </div>
@@ -279,7 +296,8 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
 <!-- TESTIMONIALS -->
 <section id="testimonials" style="background:var(--canvas);">
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
-    <div>
+    <div style="position:relative;">
+      <Doodle kind="heart" width={38} class="doodle-spot doodle-spot--desk" style="right:24px;top:-18px;transform:rotate(8deg);" />
       <h2 style="font-size:42px;font-weight:800;line-height:1.14;letter-spacing:-0.9px;margin:0;text-wrap:wrap;">From founders and leaders who saw the work up close</h2>
     </div>
     <div class="testimonials">
@@ -375,8 +393,10 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
 <!-- THE FREE REPORT (soft, secondary option) -->
 <section id="report" style="background:var(--cream);">
   <div style="max-width:1240px;margin:0 auto;padding:92px 24px;">
-    <div style="text-align:center;max-width:720px;margin:0 auto;">
-      <span class="handwritten" style="font-size:24px;display:block;">not ready for a call yet?</span>
+    <div style="text-align:center;max-width:720px;margin:0 auto;position:relative;">
+      <Doodle kind="funnel" width={78} class="doodle-spot doodle-spot--desk" style="left:-120px;top:20px;transform:rotate(-6deg);" />
+      <Doodle kind="hook-arrow" width={70} class="doodle-spot doodle-spot--desk" style="left:-58px;top:120px;" />
+      <span class="handwritten" style="font-size:26px;">not ready for a call yet?</span>
       <h2 style="font-size:46px;font-weight:800;line-height:1.12;letter-spacing:-1px;margin:10px 0 0;">Start with a Growth Audit.</h2>
       <p style="font-size:18px;line-height:1.6;color:var(--ink-mute);margin:18px 0 0;text-align:center;">Before hiring your first Product Marketing leader or making another growth investment, understand what's actually limiting your growth.</p>
     </div>

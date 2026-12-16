@@ -1,0 +1,94 @@
+---
+// Hand-drawn marks from The Growth PMM line-doodle style (signed off by Divya,
+// 16 Dec 2026). Ink lines, lime off-register fills, her blue pen, tiny red dots.
+// Every mark is decorative: aria-hidden, no layout of its own (position it from
+// the parent with the style prop). Strokes run through the #wobble filter that
+// Layout.astro defines once per page.
+interface Props {
+  kind:
+    | "sparkle"      // ink plus with a small x on top, and a little one beside it
+    | "heart"        // small heart, ink outline over an off-register lime fill
+    | "squiggle"     // ink wave, a playful underline
+    | "pen-underline"// blue pen underline with an upward flick
+    | "hook-arrow"   // blue pen arrow that drops, then turns right
+    | "curve-arrow"  // blue pen arrow on a soft curve, pointing right
+    | "loop-arrow"   // ink arrow with one small loop, "comes back around"
+    | "brace"        // blue pen curly brace, opening right
+    | "funnel"       // her hatched funnel sketch with the red dot at the tip
+    | "dot";         // one tiny red dot
+  width?: number;
+  style?: string;
+  class?: string;
+}
+const { kind, width, style = "", class: cls = "" } = Astro.props;
+const INK = "#16180F", LIME = "#DBFF00", PEN = "#2B4EAA", RED = "#D24F2E";
+const box: Record<Props["kind"], [number, number]> = {
+  sparkle: [64, 54], heart: [44, 38], squiggle: [200, 20], "pen-underline": [220, 18],
+  "hook-arrow": [96, 82], "curve-arrow": [120, 48], "loop-arrow": [150, 70],
+  brace: [30, 120], funnel: [90, 104], dot: [12, 12],
+};
+const [vw, vh] = box[kind];
+const w = width ?? vw;
+const h = Math.round((w * vh) / vw);
+---
+<svg class:list={["doodle", cls]} width={w} height={h} viewBox={`0 0 ${vw} ${vh}`} fill="none" aria-hidden="true" focusable="false" style={style}>
+  <g filter="url(#wobble)" stroke-linecap="round" stroke-linejoin="round">
+    {kind === "sparkle" && (
+      <>
+        <path d={`M20,6 v34 M3,23 h34 M14,17 l12,12 M26,17 l-12,12`} stroke={INK} stroke-width="3" />
+        <path d={`M50,30 v18 M41,39 h18`} stroke={INK} stroke-width="2.6" />
+      </>
+    )}
+    {kind === "heart" && (
+      <>
+        <path d="M26,12 c-4,-10 -18,-10 -18,2 c0,10 18,20 18,20 c0,0 18,-10 18,-20 c0,-12 -14,-12 -18,-2z" transform="translate(-2,2)" fill={LIME} stroke="none" />
+        <path d="M22,10 c-4,-10 -18,-10 -18,2 c0,10 18,20 18,20 c0,0 18,-10 18,-20 c0,-12 -14,-12 -18,-2z" stroke={INK} stroke-width="3" />
+      </>
+    )}
+    {kind === "squiggle" && (
+      <path d="M4,10 q12,-10 24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0" stroke={INK} stroke-width="3.5" />
+    )}
+    {kind === "pen-underline" && (
+      <path d="M4,10 Q90,16 214,5" stroke={PEN} stroke-width="2.8" />
+    )}
+    {kind === "hook-arrow" && (
+      <>
+        <path d="M14,6 Q8,70 84,66" stroke={PEN} stroke-width="2.6" />
+        <path d="M84,66 l-13,-7 M84,66 l-12,7" stroke={PEN} stroke-width="2.6" />
+      </>
+    )}
+    {kind === "curve-arrow" && (
+      <>
+        <path d="M6,34 Q60,4 112,30" stroke={PEN} stroke-width="2.6" />
+        <path d="M112,30 l-15,-2 M112,30 l-7,-12" stroke={PEN} stroke-width="2.6" />
+      </>
+    )}
+    {kind === "loop-arrow" && (
+      <>
+        <path d="M6,52 C40,52 58,44 66,30 C74,14 58,6 50,18 C42,32 64,46 92,46 C112,46 128,42 142,34" stroke={INK} stroke-width="3" />
+        <path d="M142,34 l-14,-1 M142,34 l-8,11" stroke={INK} stroke-width="3" />
+      </>
+    )}
+    {kind === "brace" && (
+      <path d="M24,4 Q8,4 8,32 Q8,56 3,60 Q8,64 8,88 Q8,116 24,116" stroke={PEN} stroke-width="2.6" />
+    )}
+    {kind === "funnel" && (
+      <>
+        <rect x="21" y="34" width="52" height="15" rx="2" fill={LIME} stroke="none" transform="translate(4,4)" />
+        <rect x="28" y="58" width="38" height="14" rx="2" fill={LIME} stroke="none" transform="translate(4,4)" />
+        <rect x="35" y="81" width="23" height="14" rx="2" fill={LIME} stroke="none" transform="translate(4,4)" />
+        <rect x="8" y="5" width="75" height="20" rx="2" stroke={PEN} stroke-width="2.5" />
+        <path d="M15,25 l15,-20 M24,25 l15,-20 M33,25 l15,-20 M42,25 l15,-20 M51,25 l15,-20 M60,25 l15,-20 M69,25 l12,-16" stroke={PEN} stroke-width="1.8" />
+        <rect x="19" y="34" width="52" height="15" rx="2" stroke={INK} stroke-width="3" />
+        <rect x="26" y="58" width="38" height="14" rx="2" stroke={INK} stroke-width="3" />
+        <rect x="34" y="81" width="23" height="14" rx="2" stroke={INK} stroke-width="3" />
+      </>
+    )}
+  </g>
+  {kind === "funnel" && <circle cx="45.5" cy="101" r="3.2" fill={RED} />}
+  {kind === "dot" && <circle cx="6" cy="6" r="5" fill={RED} />}
+</svg>
+
+<style>
+  .doodle { display: block; pointer-events: none; flex: none; overflow: visible; }
+</style>
