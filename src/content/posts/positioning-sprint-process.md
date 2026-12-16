@@ -40,7 +40,7 @@ The conversation starts with their day. I ask them to walk me through a day in t
 - **Triggers.** What happened right before they went looking for something like you? What pushed them to use it, or to use it more?
 - **Barriers.** What nearly stopped them? For the people who said no, what did stop them?
 
-By the last call I've got a long list of triggers and barriers, in the customers' own words. Then I sort them by who owns them.
+By the last call I've got a long list of triggers and barriers, in the customers' own words. AI helps me sort the transcripts faster (more on that in [AI product marketing](/ai-product-marketing/)), but I read every quote myself. Then I sort them by who owns them.
 
 Some are messaging problems. Plenty aren't. A barrier might belong to Product, Customer Experience, Operations, Design or UI/UX, and no headline will fix it. Those go to the team that can, with the customer's words attached. Marketing keeps the rest.
 
