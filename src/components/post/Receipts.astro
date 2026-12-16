@@ -1,6 +1,6 @@
 ---
-// The proof card: a lime handwritten "proof of work" note, one bold claim,
-// then a smaller note (the element's content, written on one line). A dark
+// The proof card: one bold claim beside a round lime "proof of work"
+// rubber stamp, then a smaller note (the element's content, written on one line). A dark
 // card so the lime reads (lime is never text on a light background).
 // Every claim here must be one the homepage can source. See
 // reddit/discrepancies.md before adding numbers.
@@ -14,19 +14,14 @@ const { claim } = Astro.props;
   <div style="max-width:880px;margin:0 auto;padding:64px 24px;">
     <div class="post-proof">
       <div class="post-proof-body">
-        <span class="handwritten light post-proof-note">proof of work</span>
-        <svg class="post-proof-squiggle" viewBox="0 0 140 12" aria-hidden="true"><path d="M2 8c14-6 26 4 40-1s26-6 40 0 30 4 56-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         <p class="post-proof-claim">{claim}</p>
         <p class="post-proof-sub"><slot /></p>
       </div>
-      <div class="post-proof-stamp" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="112" height="112">
-          <defs><path id="proofRing" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
-          <circle cx="60" cy="60" r="57" fill="currentColor" class="post-proof-stamp-disc" />
-          <circle cx="60" cy="60" r="53" fill="none" stroke="var(--ink-deep)" stroke-width="1.4" />
-          <circle cx="60" cy="60" r="33" fill="none" stroke="var(--ink-deep)" stroke-width="1.4" stroke-dasharray="2.5 3" />
-          <text class="post-proof-stamp-text"><textPath href="#proofRing" textLength="280" lengthAdjust="spacing">REAL WORK · REAL NUMBERS ·</textPath></text>
-          <path d="M60 46 L63.2 56.8 L74 60 L63.2 63.2 L60 74 L56.8 63.2 L46 60 L56.8 56.8 Z" fill="var(--ink-deep)" />
+      <div class="post-proof-stamp" role="img" aria-label="Proof of work">
+        <svg viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+          <defs><path id="proofRing" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" /></defs>
+          <circle cx="60" cy="60" r="57" fill="currentColor" />
+          <text class="post-proof-stamp-text"><textPath href="#proofRing" textLength="255" lengthAdjust="spacing">PROOF OF WORK · PROOF OF WORK ·</textPath></text>
         </svg>
       </div>
     </div>
@@ -60,28 +55,13 @@ const { claim } = Astro.props;
     pointer-events: none;
   }
   .post-proof-body { position: relative; }
-  .post-proof-note {
-    display: inline-block;
-    font-size: 30px;
-    line-height: 1;
-    transform: rotate(-3deg);
-    transform-origin: left center;
-  }
-  .post-proof-squiggle {
-    display: block;
-    width: 140px;
-    height: 12px;
-    margin: 4px 0 0 4px;
-    color: var(--navy);
-    transform: rotate(-3deg);
-  }
   .post-proof-claim {
     font-size: 24px !important;
     font-weight: 700;
     line-height: 1.38 !important;
     letter-spacing: -0.3px;
     color: #fff !important;
-    margin: 20px 0 0 !important;
+    margin: 0 !important;
     text-align: left !important;
     max-width: 620px;
   }
@@ -105,7 +85,7 @@ const { claim } = Astro.props;
   .post-proof-stamp svg { display: block; }
   .post-proof-stamp-text {
     font-family: var(--font-display, inherit);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
     fill: var(--ink-deep);
@@ -113,9 +93,9 @@ const { claim } = Astro.props;
   .post-proof:hover .post-proof-stamp { transform: rotate(8deg) scale(1.04); }
   @media (max-width: 900px) {
     .post-proof { grid-template-columns: 1fr; padding: 30px 24px 32px; gap: 0; }
-    .post-proof-stamp { display: none; }
+    .post-proof-stamp { order: -1; width: 88px; height: 88px; margin-bottom: 18px; }
+    .post-proof-stamp svg { width: 88px; height: 88px; }
     .post-proof-claim { font-size: 20px !important; }
-    .post-proof-note { font-size: 26px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .post-proof-stamp { transition: none; }
