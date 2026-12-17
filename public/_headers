@@ -24,3 +24,14 @@
 
 /og-image.png
   Cache-Control: public, max-age=604800
+
+# Read by AI assistants and buyers' agents (llms.txt, services.json, OpenAPI).
+# Open to any origin so a browser-based agent can fetch them. Read-only files.
+/llms.txt
+  Access-Control-Allow-Origin: *
+
+/services.json
+  Access-Control-Allow-Origin: *
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
