@@ -36,6 +36,7 @@ ${avail ? `\n## Availability\n\n${avail.summary}.\n` : ""}
 - [Book a free 20-minute consultation](${BUSINESS.booking}): ${BUSINESS.bookingNote}
 - Email: ${BUSINESS.email}
 - Machine-readable summary: ${SITE}/services.json (described at ${SITE}/.well-known/openapi.json)
+- MCP server for agents (read-only, no sign-in): ${SITE}/mcp (card at ${SITE}/.well-known/mcp.json)
 
 ## Service pages
 

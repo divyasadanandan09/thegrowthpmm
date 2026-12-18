@@ -35,3 +35,6 @@
 
 /.well-known/*
   Access-Control-Allow-Origin: *
+
+/openapi.json
+  Access-Control-Allow-Origin: *
