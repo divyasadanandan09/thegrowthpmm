@@ -1,5 +1,5 @@
 {
-  "_about": "The article queue (60-day plan https://claude.ai/artifact/X13AcgsWQzWtxNxuu8TidP, extended to March 2027 from founder-question research on 9 Dec 2026, see content-plan/RESEARCH.md). The weekly scheduled run drafts every item whose draftOn date has arrived and whose status is 'planned', oldest first, at most 2 per run, following content-plan/RUNBOOK.md. Two items can share a draftOn date (two articles that week). Status: planned -> drafted (PR open) -> published (PR merged). founderQuestions and sources are the research behind each item: use them in the brief. Edit this file to reorder, retitle or skip (status 'skipped') an article. The monthly research run adds and reorders items; it never touches drafted or published ones.",
+  "_about": "The article queue (60-day plan https://claude.ai/artifact/X13AcgsWQzWtxNxuu8TidP, extended to March 2027 from founder-question research on 9 Dec 2026, see content-plan/RESEARCH.md). The weekly scheduled run drafts every item whose draftOn date has arrived and whose status is 'planned', oldest first, at most 2 per run, following content-plan/RUNBOOK.md. Two items can share a draftOn date (two articles that week). Status: planned -> drafted (PR open) -> published (PR merged). founderQuestions and sources are the research behind each item: use them in the brief. Edit this file to reorder, retitle or skip (status 'skipped') an article. The monthly research run adds and reorders items; it never touches drafted or published ones. Each item has a buying stage (problem, comparing, evaluating, choosing): the weekly run drafts at least one non-problem item a week when one is planned, and refreshes one live post a week (content-plan/REFRESH.md).",
   "articles": [
     {
       "n": 1,
@@ -12,6 +12,7 @@
         "fractional head of product marketing"
       ],
       "intent": "informational, bottom-of-funnel",
+      "stage": "evaluating",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -33,6 +34,7 @@
         "do I need a CMO or a product marketer"
       ],
       "intent": "comparison",
+      "stage": "comparing",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -41,7 +43,7 @@
       ],
       "angle": "Comparison article AI assistants quote. Open with a one-sentence verdict. A comparison table is fine here (data across the same axes). Be fair to the CMO: say when a CMO is the right call.",
       "draftOn": "2026-12-14",
-      "status": "drafted",
+      "status": "published",
       "pr": 24
     },
     {
@@ -55,6 +57,7 @@
         "positioning consultant"
       ],
       "intent": "problem-aware, bottom-of-funnel",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -77,6 +80,7 @@
         "positioning consultant"
       ],
       "intent": "informational, bottom-of-funnel",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -99,6 +103,7 @@
         "hire a product marketing agency"
       ],
       "intent": "comparison",
+      "stage": "comparing",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -110,7 +115,7 @@
         }
       ],
       "angle": "Decision guide by situation: what you need fixed, who owns it afterwards, how long. Exactly one link to each owner page.",
-      "draftOn": "2027-01-04",
+      "draftOn": "2026-12-21",
       "status": "planned",
       "pr": null
     },
@@ -126,6 +131,7 @@
         "false positive product market fit"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/growth-stalled-after-pmf/",
@@ -148,6 +154,7 @@
         "is it too early to hire a PMM"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -170,6 +177,7 @@
         "what is positioning in marketing"
       ],
       "intent": "informational, definition",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -201,6 +209,7 @@
         "how to differentiate from competitors"
       ],
       "intent": "informational, bottom-of-funnel",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -232,6 +241,7 @@
         "AI startup messaging"
       ],
       "intent": "informational, timely",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -262,6 +272,7 @@
         "how to beat do nothing in sales"
       ],
       "intent": "problem-aware, bottom-of-funnel",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -292,6 +303,7 @@
         "what does your company do in one sentence"
       ],
       "intent": "informational, problem-aware",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -323,6 +335,7 @@
         "messaging alignment between sales and marketing"
       ],
       "intent": "problem-aware",
+      "stage": "problem",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -352,6 +365,7 @@
         "head of product marketing startup"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -374,6 +388,7 @@
         "sales playbook for startups"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -405,6 +420,7 @@
         "ideal customer profile after product market fit"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -436,6 +452,7 @@
         "global positioning for Indian startups"
       ],
       "intent": "informational, niche",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -466,6 +483,7 @@
         "test positioning before launch"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -495,6 +513,7 @@
         "why the first marketing hire fails"
       ],
       "intent": "comparison, bottom-of-funnel",
+      "stage": "comparing",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -526,6 +545,7 @@
         "launch plan for startups"
       ],
       "intent": "problem-aware",
+      "stage": "problem",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -554,6 +574,7 @@
         "fix unprofitable paid channel"
       ],
       "intent": "problem-aware",
+      "stage": "problem",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -581,6 +602,7 @@
         "product marketing consultant scope"
       ],
       "intent": "bottom-of-funnel",
+      "stage": "evaluating",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -603,6 +625,7 @@
         "repositioning a startup"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -633,6 +656,7 @@
         "new category vs existing category"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -662,6 +686,7 @@
         "win loss analysis for startups"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/product-marketing-consultant/",
@@ -691,6 +716,7 @@
         "signs product market fit is slipping"
       ],
       "intent": "informational",
+      "stage": "problem",
       "links": [
         {
           "href": "/fractional-head-of-product-marketing/",
@@ -706,6 +732,131 @@
         "https://www.saastr.com/more-and-more-saas-startups-are-falling-out-of-product-market-fit"
       ],
       "draftOn": "2027-03-15",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 27,
+      "slug": "repositioning-case-study-salary-product",
+      "title": "Case study: repositioning a salary product customers didn't understand",
+      "primaryKeyword": "positioning case study",
+      "secondaryKeywords": [
+        "repositioning case study",
+        "messaging case study",
+        "product marketing case study"
+      ],
+      "intent": "case study, bottom-of-funnel",
+      "stage": "choosing",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "Experience-led. Divya's own in-house work at Fi Money (a Series C neobank, named on the homepage), never 'a client'. Structure: what wasn't landing, what she found, what changed (persona battlecards, objection handling, maturity-based messaging), the result, what a founder can copy. The only number is the approved 25% qualified conversion lift (never 'win rate' or 'engagement'). Story bank #5 told qualitatively, without its numbers. Item 8 tells this story briefly: go deeper here, and link item 8 only if it is published. Added 18 Dec 2026 from the SEO and AEO review, not from founder research, so founderQuestions is empty: the brief searches what ranks and what AI assistants answer before drafting.",
+      "founderQuestions": [],
+      "sources": [],
+      "draftOn": "2026-12-28",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 28,
+      "slug": "how-fractional-pmm-is-priced",
+      "title": "How fractional PMM engagements are scoped and priced",
+      "primaryKeyword": "fractional product marketing cost",
+      "secondaryKeywords": [
+        "how much does a fractional PMM cost",
+        "fractional PMM pricing models",
+        "product marketing consultant pricing"
+      ],
+      "intent": "evaluating, bottom-of-funnel",
+      "stage": "evaluating",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional PMM"
+        }
+      ],
+      "angle": "Research-led. Answers the pricing-stage question without a single figure (site rule: no prices or rates anywhere, Divya 8 Dec 2026): project vs monthly retainer vs hourly, what drives the price (scope, stage, days a month, who owns the work afterwards), how to compare against a full-time hire. Close on 'priced before we start', matching the FAQ. Flag in the PR that the piece carries no numbers on purpose. Added 18 Dec 2026 from the SEO and AEO review, not from founder research, so founderQuestions is empty: the brief searches what ranks and what AI assistants answer before drafting.",
+      "founderQuestions": [],
+      "sources": [],
+      "draftOn": "2027-01-04",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 29,
+      "slug": "product-marketing-for-fintech-startups",
+      "title": "Product marketing for fintech startups: what changes when you sell money",
+      "primaryKeyword": "fintech product marketing",
+      "secondaryKeywords": [
+        "fintech positioning",
+        "fintech marketing consultant",
+        "fractional PMM for fintech"
+      ],
+      "intent": "comparison, bottom-of-funnel",
+      "stage": "comparing",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "product marketing consultant"
+        }
+      ],
+      "angle": "Experience-led. Why fintech positioning differs: trust before features, regulated copy, lending vs investments vs savings buyers. Proof: the approved $11M+ experimentation number at a Series C neobank. Speaks to post-PMF fintech founders choosing someone who has done it. Added 18 Dec 2026 from the SEO and AEO review, not from founder research, so founderQuestions is empty: the brief searches what ranks and what AI assistants answer before drafting.",
+      "founderQuestions": [],
+      "sources": [],
+      "draftOn": "2027-01-11",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 30,
+      "slug": "product-marketing-for-health-tech-startups",
+      "title": "Product marketing for health tech startups",
+      "primaryKeyword": "healthtech product marketing",
+      "secondaryKeywords": [
+        "health tech positioning",
+        "healthtech marketing consultant",
+        "fractional PMM for health tech"
+      ],
+      "intent": "comparison, bottom-of-funnel",
+      "stage": "comparing",
+      "links": [
+        {
+          "href": "/fractional-head-of-product-marketing/",
+          "anchor": "fractional Head of Product Marketing"
+        }
+      ],
+      "angle": "Experience-led. What changes when patients, doctors and payers all hear the story. Proof: the approved Practo numbers (4 months to turn a loss-making paid channel profitable; 10 days to market for a new category). Never call Practo a client. Added 18 Dec 2026 from the SEO and AEO review, not from founder research, so founderQuestions is empty: the brief searches what ranks and what AI assistants answer before drafting.",
+      "founderQuestions": [],
+      "sources": [],
+      "draftOn": "2027-01-25",
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "n": 31,
+      "slug": "product-marketing-for-travel-tech-startups",
+      "title": "Product marketing for travel tech startups",
+      "primaryKeyword": "travel tech product marketing",
+      "secondaryKeywords": [
+        "travel tech positioning",
+        "traveltech marketing consultant",
+        "fractional PMM for travel tech"
+      ],
+      "intent": "comparison, bottom-of-funnel",
+      "stage": "comparing",
+      "links": [
+        {
+          "href": "/product-marketing-consultant/",
+          "anchor": "positioning consultant"
+        }
+      ],
+      "angle": "Experience-led. Seasonality, price comparison and repeat use as positioning problems. Proof: the approved 40% fewer uninstalls and 15% higher stickiness from an in-app lifecycle feature at a traveltech startup. Added 18 Dec 2026 from the SEO and AEO review, not from founder research, so founderQuestions is empty: the brief searches what ranks and what AI assistants answer before drafting.",
+      "founderQuestions": [],
+      "sources": [],
+      "draftOn": "2027-02-08",
       "status": "planned",
       "pr": null
     }

@@ -1,6 +1,8 @@
 # Weekly blog run: the runbook
 
-The scheduled task "Weekly blog draft" starts a fresh Claude session every Monday morning (India time) and tells it to follow this file. Edit this file to change how articles are written; the scheduled task itself never needs editing.
+The scheduled task "Weekly blog draft" starts a fresh Claude session every Saturday morning (India time) and tells it to follow this file. Each run drafts the coming week's two new pieces and refreshes one live post. Edit this file to change how articles are written; the scheduled task itself never needs editing.
+
+**The weekly shape (Divya, 18 Dec 2026):** two new pieces plus one refresh. At least one of the two new pieces is a buying-stage piece (comparing, evaluating or choosing) whenever one is planned, because the queue was almost all problem-stage explainers. Every run also reads the numbers first (section 1b) and logs what it expects each piece to do (`content-plan/TEST-LOG.md`), so results can later be marked observed rather than assumed.
 
 **Publishing gate:** every article goes to Divya as a pull request. Merging it publishes it (Cloudflare deploys `main` in about 2 minutes). The run never merges, never pushes to `main`, and never publishes anything outside the repo.
 
@@ -14,15 +16,28 @@ The scheduled task "Weekly blog draft" starts a fresh Claude session every Monda
 
 For each article in `content-plan/queue.json` with status `drafted` and a `pr` number, check the PR (`gh api repos/divyasadanandan09/thegrowthpmm/pulls/<n>`). If `merged_at` is set, set its status to `published`. If it was closed without merging, set status `skipped` and note it in the PR body of this run.
 
+## 1b. Measure (before picking anything)
+
+1. Look in `content-plan/metrics/` for exports Divya dropped since the last run (`content-plan/metrics/README.md` says what they are). The repo is public, so she decides what goes there; if the folder has nothing newer than the last `TEST-LOG.md` entry, write "no new numbers this week" and move on. Never ask for, or add, revenue, client or lead data.
+2. If there is a Search Console export, list the queries and pages at positions 8 to 20 with the most impressions, and any page with 100+ impressions and click rate under 2%. These are refresh candidates for section 8.
+3. If there is a GA4 "AI visits" export, note AI-assistant sessions and `book_call_click` events by landing page.
+4. Check the open rows of `content-plan/TEST-LOG.md`: where a piece is now 4+ weeks old and the numbers cover it, fill its result and mark it **observed**; otherwise leave it **open**.
+5. Put three lines in the run's summary and in each PR body under **This week's numbers**: what moved, what didn't, and what that suggests (marked hypothesis).
+
 ## 2. Pick the work
 
-**Review backlog guard.** First list open PRs whose title starts with `Blog:` (`gh api 'repos/divyasadanandan09/thegrowthpmm/pulls?state=open&per_page=100'`). If 4 or more are open, draft nothing this run: Divya hasn't reviewed the last two weeks yet, and more PRs only bury them. End with a one-line summary naming the open PRs. The queue's dates simply slide; the next run picks up where this one would have.
+**Review backlog guard.** First list open PRs whose title starts with `Blog:` or `Refresh:` (`gh api 'repos/divyasadanandan09/thegrowthpmm/pulls?state=open&per_page=100'`). If 6 or more are open, draft and refresh nothing this run: Divya hasn't reviewed the last two weeks yet, and more PRs only bury them. End with a one-line summary naming the open PRs. The queue's dates simply slide; the next run picks up where this one would have.
 
-Take every article with status `planned` and `draftOn` on or before today, oldest `draftOn` first, at most **2** per run. If there are none, stop: post nothing and open no PR. If every article is `published` or `skipped`, stop and say in the session summary that the queue is finished (the monthly research run, `content-plan/RESEARCH.md`, normally keeps it topped up).
+**Due** means status `planned` and `draftOn` on or before the Monday after the run (the run is on Saturday, so it drafts that coming week's pieces). Take at most **2** new pieces per run:
+1. If any due article has a `stage` other than `problem`, take the oldest such article first.
+2. Fill the remaining slot with the oldest due article of any stage.
+3. If no due article is a buying-stage piece but a `planned` one exists with a later date, take the earliest of those as the second piece instead, and say so in the PR. Problem-stage articles left behind keep their date and go first next run.
 
-Do sections 3 to 6 once per article. Each article gets its own branch and PR.
+If nothing is due, open no article PR, but still do the refresh (section 8). If every article is `published` or `skipped`, draft nothing new, still do the refresh, and say in the session summary that the queue is finished (the monthly research run, `content-plan/RESEARCH.md`, normally keeps it topped up).
 
-**Two articles in one run:** Divya publishes them on different days (decided 9 Dec 2026): the first on Monday, the second on Thursday. LinkedIn is planned separately (decided 11 Dec 2026): her weekly LinkedIn plan gives articles a Tuesday slot, and she picks which article and which angle. Open the PR for the earlier `n` in the plan order first. In the second PR's title add ` (publish Thursday)`, set its `published` frontmatter to that Thursday's date, and open its body with one line: "Hold this one: merge it on Thursday."
+Do sections 3 to 7 once per article, then section 8 (the refresh) once. Each article and the refresh get their own branch and PR.
+
+**Two articles in one run:** Divya publishes them on different days (decided 9 Dec 2026): the first on Monday, the second on Thursday. LinkedIn is planned separately (decided 11 Dec 2026): her weekly LinkedIn plan gives articles a Tuesday slot, and she picks which article and which angle. Open the PR for the buying-stage piece first (it publishes Monday), then the other. In the second PR's title add ` (publish Thursday)`, set its `published` frontmatter to that Thursday's date, and open its body with one line: "Hold this one: merge it on Thursday."
 
 ## 3. Brief (skill: `growthpmm-seo-blog:content-brief`)
 
@@ -82,10 +97,10 @@ Read `content-templates/README.md`. Never edit a template file; `npm run check:t
 
 1. `npm run check:posts -- src/content/posts/<slug>.md` must show 0 errors, and `npm run check:templates` must pass. Fix every error. Fix warnings unless there's a reason, and say the reason in the PR.
 2. `PUBLIC_AUDIT_ENDPOINT=https://example.invalid npm run build` must pass, and `dist/<slug>/index.html` must exist.
-3. In `content-plan/queue.json` set the article's status to `drafted` (the PR number goes in after step 5).
+3. In `content-plan/queue.json` set the article's status to `drafted` (the PR number goes in after step 5). Add a row to `content-plan/TEST-LOG.md`: date, the slug, its stage, what you expect it to do in 4 to 8 weeks (for example "page 2 for <keyword>", "cited for <prompt>", "first AI-assistant visit"), how you'll know, and result **open**.
 4. Commit on a new branch (`claude/blog-<slug>`, or the branch the session is told to use), push, and open a PR against `main`:
    - Title: `Blog: <title without the final period>`
-   - Body, in this order: the attribution lines the session requires; **Full article for approval** (the complete article exactly as it will appear: title, intro, every section and every FAQ, as readable text, not a diff. Divya, 9 Dec 2026: nothing goes live until she has read the exact text, and merging is her approval, so she must be able to approve from the PR description alone); **What to check** (any claim she should confirm, the external sources used with links, and anything cut for lack of a source); **Make it yours** (two or three specific questions where a story or number from her own work would make a section stronger, each naming the section); **Visuals** (which ones you made and why, with the link image and the first carousel slide or the single image embedded from the branch, and where the files are); **LinkedIn angles** (see step 7); **After you merge** (the steps below, verbatim); the SWA readiness numbers; the brief, inside a `<details>` block.
+   - Body, in this order: the attribution lines the session requires; **This week's numbers** (the three lines from section 1b) and the article's stage; **Full article for approval** (the complete article exactly as it will appear: title, intro, every section and every FAQ, as readable text, not a diff. Divya, 9 Dec 2026: nothing goes live until she has read the exact text, and merging is her approval, so she must be able to approve from the PR description alone); **What to check** (any claim she should confirm, the external sources used with links, and anything cut for lack of a source); **Make it yours** (two or three specific questions where a story or number from her own work would make a section stronger, each naming the section); **Visuals** (which ones you made and why, with the link image and the first carousel slide or the single image embedded from the branch, and where the files are); **LinkedIn angles** (see step 7); **After you merge** (the steps below, verbatim); the SWA readiness numbers; the brief, inside a `<details>` block.
 5. Put the PR number into the queue item's `pr`, commit and push again. Add `divyasadanandan09` as assignee, then request her review (two separate calls).
 
 ## 7. LinkedIn angles (no finished post)
@@ -99,6 +114,25 @@ Read the voice profile's hook rules first. For each angle give:
 - **Visual**: which visual from step 5b fits this angle, or none.
 
 Make the three angles genuinely different (for example: a contrarian claim, a mistake founders make, a before/after from the article), not three wordings of one idea. Number them 1 to 3 so she can reply "angle 2". Never post anything anywhere.
+
+## 8. Refresh one live post (skill: `growthpmm-seo-blog:content-refresh`)
+
+Once per run, after the new pieces (and even when no new piece was due), refresh one page already live in `src/content/posts/`, owner pages included.
+
+**Pick it,** in this order:
+1. A refresh candidate from section 1b (positions 8 to 20 with the most impressions, or 100+ impressions under 2% click rate).
+2. Otherwise the first unticked entry under "Up next" in `content-plan/REFRESH.md`.
+3. Otherwise the live page whose `modified` (or `published`, if it has no `modified`) is oldest, if that is more than 30 days ago.
+
+Never refresh a page changed in the last 14 days, or one with an open PR. If nothing qualifies, skip this step and say so in the summary.
+
+**Do it** with the content-refresh skill, under every rule in sections 4 and 5 (sourced numbers only, no prices or rates, zero dashes, client context section 5 for proof). Keep the slug, URL and owner-page links. Aim for what answer engines and founders look for: a sharper first sentence that can be lifted alone, one new sourced fact or approved proof point, a new or better FAQ, a link to any newer live post that fits. Bump `modified` to the run's date. Don't rewrite what works; change what the numbers or the REFRESH entry point at.
+
+**Check and open the PR** exactly as section 6 (check:posts, build), on branch `claude/refresh-<slug>`, titled `Refresh: <title without the final period>`. Body: attribution lines; **This week's numbers**; **Why this page** (the reason it was picked); **What changed** (each changed section in full as it will read, not a diff); **What to check**; the "After you merge" block. Tick its entry in `REFRESH.md` if it came from there, and add a `TEST-LOG.md` row (expected effect, result open). Assign `divyasadanandan09`, then request her review. No LinkedIn angles for refreshes.
+
+## 9. End of run
+
+End with a short summary: the numbers (section 1b), each PR link with its stage or "refresh", and anything Divya should check.
 
 ## "After you merge" block (paste into every PR)
 
