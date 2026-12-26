@@ -82,13 +82,13 @@ Your team knows too much. The name for this is the curse of knowledge: once you 
 
 So the pitch opens with what your team finds impressive, usually depth. Every feature is true. Each one is also a new thing to hold in mind before the buyer has a place to put it.
 
-I watched this happen at a Series C neobank, with a salary product sold to companies. I sat in on demos. The product had real depth, and prospects still couldn't see what made it different. The easy reading was that it needed more, so the team should build more. My read was that they had plenty of capability in front of them and no category to put it in.
+I watched this happen at a Series C neobank. We were selling a salary account as all-in-one: health insurance, free credits, zero balance and a long list of other frills. All true. Also what every bank says, so buyers had nothing to hold on to. The easy reading was that it needed more, so the team should build more. My read was that the list itself was the problem.
 
 <figure class="post-quote">
 <blockquote><p>A buyer who can't place you can't choose you.</p></blockquote>
 </figure>
 
-We ran a positioning workshop with Product and Sales, then rebuilt what the reps carried into the room: battlecards for each persona, answers to the common objections, and messaging that changed with how mature the company was and which benefits it already offered. Qualified conversion rose 25%. The product didn't change.
+The customer interviews kept coming back to one thing: cashback. So we led with it. Keep a set balance, pay through your salary account, earn cashback on what you spend. Qualified conversion went up 25%. The product didn't change.
 
 That last part is why I push back when a founder's first answer to confusion is the roadmap. If buyers can't follow what you have, another feature gives them one more thing not to follow.
 
