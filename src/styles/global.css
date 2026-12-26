@@ -323,6 +323,8 @@ footer { padding-bottom: 64px; }
 .sticky-tag.purple { background: var(--navy); color: var(--ink); transform: rotate(-3deg); }
 
 .sticky-tag.gold { background: var(--ink-deep); color: var(--navy); transform: rotate(2deg); }
+/* Hero award badge (2026-12-26): the label is wider than a small phone's hero, so let it wrap there. */
+@media (max-width: 480px) { .hero-badge { white-space: normal; max-width: 100%; } }
 
 .badge-outline {
   display: inline-flex;
