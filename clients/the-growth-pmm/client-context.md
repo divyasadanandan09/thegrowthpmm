@@ -59,7 +59,7 @@ Proof stage: **Scale** (her own track record, all public on the homepage). Only 
 |---|---|---|
 | $11M+ annual revenue generated through experimentation programs across lending, investments and savings at a Series C neobank (Fi Money) | Homepage proof strip | Y |
 | 4 months: a loss-making paid acquisition channel turned profitable, Series E healthtech startup (Practo) | Homepage | Y |
-| 25% qualified conversion lift after repositioning a B2B salary product (Fi Money) with persona battlecards, objection handling and maturity-based messaging | Homepage | Y |
+| 25% qualified conversion lift on a salary account (Fi Money): it was sold as all-in-one (health insurance, free credits, zero balance and more); customer interviews kept pointing to cashback, so the messaging led with it (keep a set balance, pay through the salary account, earn cashback) | Homepage figure; story confirmed by Divya 26 Dec 2026, matching the live positioning process post | Y |
 | 10 days to market, 0-to-1: a new category launched from scratch, city pilot then national rollout (Practo) | Homepage | Y |
 | 40% fewer uninstalls and 15% higher stickiness from an in-app lifecycle feature, traveltech startup | Homepage "Also on record" | Y |
 | 2x quarterly SQL targets through integrated demand gen across LinkedIn, Google and Meta | Homepage | Y |
