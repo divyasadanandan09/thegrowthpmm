@@ -100,15 +100,9 @@ const showAvailability = openSlots > 0 && Number.isFinite(availableUntil) && Dat
   <div class="hero-grid" style="max-width:1240px;margin:0 auto;padding:140px 24px 80px;display:grid;grid-template-columns:1.5fr 0.8fr;gap:48px;align-items:center;position:relative;">
     <div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-        <!-- Award ticker (26 Dec 2026, Divya): one badge that rotates through the
-             recognitions, Top Product Marketing Consultant 2026 first. Pure CSS
-             (global.css .award-ticker); reduced motion shows the first item only. -->
-        <div class="sticky-tag purple award-ticker">
-          <a class="award-ticker__item" href="https://www.productmarketingalliance.com/top-product-marketing-consultants-2026/" target="_blank" rel="noopener">Top Product Marketing Consultant, 2026</a>
-          <a class="award-ticker__item" href="https://www.productmarketingalliance.com/top-100-product-marketing-influencers-2026/#q-t" target="_blank" rel="noopener">Top 100 Global PMM, 2025 and 2026</a>
-          <span class="award-ticker__item">Master of Margin Award, Practo</span>
-          <span class="award-ticker__item">Spot Award, twice, Fi Money</span>
-        </div>
+        <!-- Hero badge (26 Dec 2026, Divya): Top Product Marketing Consultant 2026 only.
+             The Top 100 lists and other awards sit in the "Also recognised" line. -->
+        <a class="sticky-tag purple hero-badge" href="https://www.productmarketingalliance.com/top-product-marketing-consultants-2026/" target="_blank" rel="noopener" style="text-decoration:none;">Top Product Marketing Consultant, 2026</a>
       </div>
       <h1 class="hero-h1" style="font-size:34px;font-weight:800;line-height:1.2;letter-spacing:-0.7px;margin:0;color:var(--ink);text-align:justify;text-justify:inter-word;">I make growth <span class="marker">repeatable</span> for startups past product-market fit.</h1>
       <p class="hero-sub" style="font-size:20px;font-weight:500;line-height:1.5;color:var(--ink);margin:20px 0 0;text-align:justify;text-justify:inter-word;text-wrap:wrap;">I find what's already driving your growth, build your story and channels around it, and hand your team a system that keeps working.</p>
