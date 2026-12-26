@@ -1,0 +1,19 @@
+{
+  "slug": "customers-dont-get-it-messaging-fix",
+  "tag": "Sales messaging",
+  "linkImage": {
+    "kicker": "heard on every sales team",
+    "title": "Sales says customers ==\"don't get it\"==. The messaging fix."
+  },
+  "carousel": {
+    "slides": [
+      { "type": "cover", "kicker": "heard on every sales team", "title": "\"They just ==don't get it==.\"", "sub": "One complaint, three different problems. Only one is messaging." },
+      { "type": "point", "n": "1", "title": "They can't tell what it is.", "body": "They compare you with the wrong tool, or ask in minute 25 what you answered in minute three. Fix the message." },
+      { "type": "point", "n": "2", "title": "It doesn't do enough.", "body": "They describe you accurately, then name what's missing. No sentence fixes that. It belongs with Product." },
+      { "type": "point", "n": "3", "title": "They don't need it.", "body": "It makes sense and the pain isn't there. Look at who's being booked before you change what's being said." },
+      { "type": "list", "kicker": "the playback test", "title": "Ask: what would you tell a colleague?", "items": ["Wrong or vague answer: fix the message", "Accurate, but something's missing: fix the product", "Accurate, but no urgency: fix the targeting"], "mark": "tick" },
+      { "type": "quote", "text": "A buyer who can't place you can't choose you.", "attribution": "Divya Sadanandan" },
+      { "type": "cta", "kicker": "want the full version?", "title": "Read the full guide.", "button": "Link in the comments", "url": "thegrowthpmm.com/customers-dont-get-it-messaging-fix" }
+    ]
+  }
+}
