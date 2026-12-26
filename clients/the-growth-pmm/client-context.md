@@ -59,13 +59,14 @@ Proof stage: **Scale** (her own track record, all public on the homepage). Only 
 |---|---|---|
 | $11M+ annual revenue generated through experimentation programs across lending, investments and savings at a Series C neobank (Fi Money) | Homepage proof strip | Y |
 | 4 months: a loss-making paid acquisition channel turned profitable, Series E healthtech startup (Practo) | Homepage | Y |
-| 25% qualified conversion lift after repositioning a B2B salary product (Fi Money) with persona battlecards, objection handling and maturity-based messaging | Homepage | Y |
+| 25% qualified conversion lift on a salary account (Fi Money): it was sold as all-in-one (health insurance, free credits, zero balance and more); customer interviews kept pointing to cashback, so the messaging led with it (keep a set balance, pay through the salary account, earn cashback) | Homepage figure; story confirmed by Divya 26 Dec 2026, matching the live positioning process post | Y |
 | 10 days to market, 0-to-1: a new category launched from scratch, city pilot then national rollout (Practo) | Homepage | Y |
 | 40% fewer uninstalls and 15% higher stickiness from an in-app lifecycle feature, traveltech startup | Homepage "Also on record" | Y |
 | 2x quarterly SQL targets through integrated demand gen across LinkedIn, Google and Meta | Homepage | Y |
 | 30% faster time-to-market on new launch playbooks | Homepage | Y |
 | Top 100 Product Marketing Influencer globally, Product Marketing Alliance, 2025 | Homepage | Y |
 | 12+ years of product marketing | Homepage | Y |
+| Named on Product Marketing Alliance's Top Product Marketing Consultants 2026 and Top 100 PMM Influencers 2026 lists | Divya, 17 Dec 2026; in site schema since 26 Dec 2026 | Y |
 
 **Never use:** 7.35x (retired, unbacked). Do not describe the 25% as "win rate" or "engagement". Do not cite numbers from the CV, portfolio or `reddit/story-bank.md` unless they also appear above. Stories from the story bank may be told qualitatively (what happened, what she noticed), without their numbers.
 
