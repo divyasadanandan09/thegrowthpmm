@@ -38,3 +38,17 @@
 
 /openapi.json
   Access-Control-Allow-Origin: *
+
+# Agent discovery (Cloudflare Agent Readiness, 26 Dec 2026). The homepage tells
+# agents where the machine-readable files are (RFC 8288 Link headers), and the
+# extensionless files get their proper types, since Cloudflare would guess them.
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog", </openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/agent-skills/index.json>; rel="agent-skills"; type="application/json", </mcp/server-card>; rel="mcp-server-card"; type="application/mcp-server-card+json"
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; charset=utf-8
+
+/mcp/server-card
+  Content-Type: application/mcp-server-card+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600

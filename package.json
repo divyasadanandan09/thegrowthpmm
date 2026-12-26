@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:audit-copy && astro build",
+    "build": "npm run check:audit-copy && astro build && node scripts/build-markdown.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "sync:audit-copy": "node scripts/sync-audit-copy.mjs",
@@ -22,6 +22,7 @@
     "@astrojs/mdx": "^5.0.6",
     "@tailwindcss/vite": "^4.3.1",
     "astro": "^6.4.7",
+    "node-html-markdown": "^2.0.0",
     "tailwindcss": "^4.3.1"
   }
 }
