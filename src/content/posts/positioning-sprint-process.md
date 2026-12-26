@@ -6,6 +6,7 @@ excerpt: "The exact positioning process I run after product-market fit, with two
 tag: "Positioning"
 lede: "Most post-PMF startups tell two stories. The one that wins deals on calls, and the one on the homepage. Here's how I close that gap, step by step, so you can run it yourself."
 published: 2026-12-11
+modified: 2026-12-26
 about: "B2B positioning process"
 closing:
   kicker: "growth on purpose"
@@ -78,7 +79,7 @@ As a sprint, it's three to four weeks. The interviews take most of it.
 
 **A salary account that sounded like every other one.** At a fintech startup, we were selling a salary account as all-in-one. Health insurance, free credits, zero balance and a long list of other frills. All true. Also what every bank says.
 
-The interviews kept coming back to one thing: cashback. So we led with it. Keep a set balance, pay through your salary account, earn cashback on what you spend. Qualified conversion went up 25%.
+The interviews kept coming back to one thing: cashback. So we led with it. Keep a set balance, pay through your salary account, earn cashback on what you spend. Qualified conversion went up 25%. Here's [the full case study](/repositioning-case-study-salary-product/).
 
 **The insurance launch that never said "insurance."** At a healthtech startup, we took an insurance product from strategy to launch in 10 days. I still ran customer interviews inside that window. They told me something I couldn't ignore. Insurance, as a category, carried a negative connotation for many Indian consumers.
 
