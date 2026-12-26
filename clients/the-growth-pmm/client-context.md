@@ -66,6 +66,7 @@ Proof stage: **Scale** (her own track record, all public on the homepage). Only 
 | 30% faster time-to-market on new launch playbooks | Homepage | Y |
 | Top 100 Product Marketing Influencer globally, Product Marketing Alliance, 2025 | Homepage | Y |
 | 12+ years of product marketing | Homepage | Y |
+| Named on Product Marketing Alliance's Top Product Marketing Consultants 2026 and Top 100 PMM Influencers 2026 lists | Divya, 17 Dec 2026; in site schema since 26 Dec 2026 | Y |
 
 **Never use:** 7.35x (retired, unbacked). Do not describe the 25% as "win rate" or "engagement". Do not cite numbers from the CV, portfolio or `reddit/story-bank.md` unless they also appear above. Stories from the story bank may be told qualitatively (what happened, what she noticed), without their numbers.
 
